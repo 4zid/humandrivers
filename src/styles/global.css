@@ -1135,6 +1135,11 @@ mark {
 
 
 /* ---------- para quién (carrusel) ---------- */
+@property --a-icon-bg {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
 @property --a-ink {
   syntax: '<color>';
   inherits: true;
@@ -1191,6 +1196,7 @@ mark {
   --a-card: #fefaed;
   --a-art: #f4eedb;
   --a-soft: #b8edcb;
+  --a-icon-bg: #3c7a63;
   background: var(--verde);
   color: var(--a-ink);
   transition:
@@ -1202,7 +1208,8 @@ mark {
     --a-active-ink 0.9s var(--ease),
     --a-card 0.9s var(--ease),
     --a-art 0.9s var(--ease),
-    --a-soft 0.9s var(--ease);
+    --a-soft 0.9s var(--ease),
+    --a-icon-bg 0.9s var(--ease);
   padding: clamp(96px, 9vw, 144px) 0;
   margin-inline: clamp(0px, 1vw, 16px);
   border-radius: 40px;
@@ -1214,8 +1221,9 @@ mark {
 /* temas: Bosque, Lavanda y Pulso del manual */
 .audience[data-theme='1'] {
   --a-ink: #214c3e;
-  --a-tab-bg: rgb(33 76 62 / 0.08);
-  --a-tab-ring: rgb(33 76 62 / 0.12);
+  --a-tab-bg: rgb(255 255 255 / 0.5);
+  --a-tab-ring: rgb(255 255 255 / 0.7);
+  --a-icon-bg: #efeafd;
   --a-tab-ink: #214c3e;
   --a-active: #214c3e;
   --a-active-ink: #fefaed;
@@ -1227,6 +1235,7 @@ mark {
   --a-ink: #fefaed;
   --a-tab-bg: rgb(254 250 237 / 0.12);
   --a-tab-ring: rgb(254 250 237 / 0.16);
+  --a-icon-bg: #3d5f52;
   --a-tab-ink: #fefaed;
   --a-active: #ff6b3d;
   --a-active-ink: #1e1b22;
@@ -1321,7 +1330,7 @@ mark {
   stroke-linejoin: round;
 }
 .slider__tab {
-  --icon-bg: #3c7a63;
+  --icon-bg: var(--a-icon-bg);
   position: relative;
   display: grid;
   place-items: center;
@@ -1394,8 +1403,8 @@ mark {
 }
 .slider__tab:focus-visible,
 .slider__arrow:focus-visible {
-  outline: 3px solid var(--naranja);
-  outline-offset: 4px;
+  outline: 2px solid var(--a-ink);
+  outline-offset: 9px;
 }
 .slider__card {
   display: grid;
