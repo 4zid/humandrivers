@@ -80,6 +80,7 @@ const features = [
       <div class="nav__inner">
         <a href="#top" class="nav__logo" aria-label="Human Drive, inicio">
           <Logo class="logo" />
+          <Compass class="nav__compass" />
         </a>
         <nav class="nav__links" aria-label="Secciones">
           <a href="#que-es">Qué es</a>
@@ -93,7 +94,27 @@ const features = [
     <main id="top">
       <!-- 1. HERO -->
       <section class="hero">
-        <img class="hero__scene" src="/img/hero-scene.webp" alt="" width="2400" height="1029" fetchpriority="high" />
+        <div class="hero__scene" data-journey>
+          <img src="/img/hero-scene.webp" alt="" width="2400" height="1029" fetchpriority="high" />
+          <div class="stop is-active" style="--x:14.25%;--y:87.4%;--w:10.6%;--lift:34%" data-stop>
+            <span class="stop__pulse" aria-hidden="true"></span>
+            <svg class="stop__dial" viewBox="0 0 200 200" aria-hidden="true"><path d="M8 100A92 92 0 0 0 192 100" fill="none" stroke="#214C3E" stroke-width="8" stroke-linecap="round"/><path d="M26 100A74 74 0 0 0 174 100" fill="none" stroke="#214C3E" stroke-width="2" stroke-dasharray="3 7"/><path d="M4 100h20M176 100h20M100 176v22" stroke="#214C3E" stroke-width="5" stroke-linecap="round"/></svg>
+            <span class="stop__badge" aria-hidden="true"><Compass /></span>
+            <span class="stop__label"><span class="stop__num">1</span>Armás tu CV</span>
+          </div>
+          <div class="stop" style="--x:37.04%;--y:80.8%;--w:8.4%;--lift:8%" data-stop>
+            <span class="stop__pulse" aria-hidden="true"></span>
+            <svg class="stop__dial" viewBox="0 0 200 200" aria-hidden="true"><path d="M8 100A92 92 0 0 0 192 100" fill="none" stroke="#214C3E" stroke-width="8" stroke-linecap="round"/><path d="M26 100A74 74 0 0 0 174 100" fill="none" stroke="#214C3E" stroke-width="2" stroke-dasharray="3 7"/><path d="M4 100h20M176 100h20M100 176v22" stroke="#214C3E" stroke-width="5" stroke-linecap="round"/></svg>
+            <span class="stop__badge" aria-hidden="true"><Compass /></span>
+            <span class="stop__label"><span class="stop__num">2</span>Te preparás para entrevistas</span>
+          </div>
+          <div class="stop" style="--x:87.1%;--y:82.9%;--w:9.9%;--lift:6%" data-stop>
+            <span class="stop__pulse" aria-hidden="true"></span>
+            <svg class="stop__dial" viewBox="0 0 200 200" aria-hidden="true"><path d="M8 100A92 92 0 0 0 192 100" fill="none" stroke="#214C3E" stroke-width="8" stroke-linecap="round"/><path d="M26 100A74 74 0 0 0 174 100" fill="none" stroke="#214C3E" stroke-width="2" stroke-dasharray="3 7"/><path d="M4 100h20M176 100h20M100 176v22" stroke="#214C3E" stroke-width="5" stroke-linecap="round"/></svg>
+            <span class="stop__badge" aria-hidden="true"><Compass /></span>
+            <span class="stop__label"><span class="stop__num">3</span>Tu primer trabajo</span>
+          </div>
+        </div>
         <div class="wrap hero__center">
           <p class="proof reveal">
             <span class="proof__dot" aria-hidden="true"></span>
@@ -194,7 +215,8 @@ const features = [
       </section>
 
       <!-- 3. PARA QUIÉN -->
-      <section class="audience grainy" id="para-quien">
+      <section class="audience grainy" id="para-quien" data-theme="0">
+        <div class="audience__bg" aria-hidden="true"><span data-bg="0"></span><span data-bg="1"></span><span data-bg="2"></span></div>
         <div class="wrap">
           <div class="audience__head">
             <h2 class="h2 reveal">Si buscás tu primer trabajo, esto es para vos</h2>
@@ -417,6 +439,7 @@ const features = [
             p.setAttribute('aria-hidden', String(!on));
             p.inert = !on;
           });
+          slider.closest('.audience')?.setAttribute('data-theme', String(cur));
           if (focus) tabs[cur].focus();
         };
         tabs.forEach((t, i) => {
@@ -461,8 +484,29 @@ const features = [
         loop();
       }
 
+
+      // Recorrido del hero: las plataformas se activan en secuencia
+      const journey = document.querySelector('[data-journey]');
+      if (journey) {
+        const stops = [...journey.querySelectorAll('[data-stop]')];
+        let s = 0, jt;
+        const reduceJ = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const activate = (n) => {
+          s = (n + stops.length) % stops.length;
+          stops.forEach((el, i) => el.classList.toggle('is-active', i === s));
+        };
+        const loopJ = () => { clearInterval(jt); if (!reduceJ) jt = setInterval(() => activate(s + 1), 3200); };
+        stops.forEach((el, i) => {
+          el.addEventListener('pointerenter', () => { activate(i); clearInterval(jt); });
+          el.addEventListener('pointerleave', loopJ);
+        });
+        loopJ();
+      }
+
       const nav = document.querySelector('.nav');
-      addEventListener('scroll', () => nav?.classList.toggle('is-scrolled', scrollY > 8), { passive: true });
+      const onScroll = () => nav?.classList.toggle('is-scrolled', scrollY > 120);
+      addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
     </script>
   </body>
 </html>
