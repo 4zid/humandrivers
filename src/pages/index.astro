@@ -6,7 +6,9 @@ import Compass from '../components/Compass.astro';
 
 // Contenido tomado tal cual del doc "[Human Driver] Web_Texto_Borrador".
 // Secciones sin datos (Programas, Resultados) quedan fuera hasta tener contenido real.
-const ctaHref = '#contacto'; // TODO: reemplazar por WhatsApp / mail / formulario cuando el cliente lo pase
+const ctaHref = '#hero-email'; // los CTAs llevan al input de mail del hero
+// TODO: conectar el formulario del hero (p. ej. endpoint con Resend). Mientras esté vacío, no envía nada.
+const formAction = '';
 
 const paraQuien = [
   {
@@ -67,32 +69,48 @@ const paraQuien = [
     <main id="top">
       <!-- 1. HERO -->
       <section class="hero">
-        <div class="wrap hero__grid">
-          <div class="hero__copy">
-            <p class="proof reveal">
-              <Compass class="proof__icon" />
-              Más de 15 años conectando personas con oportunidades
-            </p>
-            <h1 class="hero__title reveal">
-              Tu primer trabajo empieza por saber <mark>quién sos</mark>
-            </h1>
-            <p class="hero__sub reveal">
-              Te acompañamos a descubrir qué te mueve, armar tu CV y prepararte para entrevistas, con
-              más de 20 años conectando talento con empresas.
-            </p>
-            <div class="hero__actions reveal">
-              <a href={ctaHref} class="btn btn--accent">
-                Quiero saber más
-                <span class="btn__arrow" aria-hidden="true">→</span>
-              </a>
-            </div>
-          </div>
-          <figure class="hero__art reveal">
+        <div class="wrap hero__center">
+          <p class="proof reveal">
+            <Compass class="proof__icon" />
+            Más de 15 años conectando personas con oportunidades
+          </p>
+          <h1 class="hero__title reveal">
+            Tu primer
+            <span class="chip">
+              <svg class="chip__icon" viewBox="0 0 40 40" aria-hidden="true">
+                <rect x="4" y="12" width="32" height="22" rx="6" fill="#214C3E" />
+                <path d="M14 12V9.5A3.5 3.5 0 0 1 17.5 6h5A3.5 3.5 0 0 1 26 9.5V12" fill="none" stroke="#214C3E" stroke-width="3.2" />
+                <rect x="4" y="19" width="32" height="5" fill="#7CCDA9" />
+                <rect x="16.5" y="17" width="7" height="9" rx="2" fill="#FEFAED" />
+              </svg>
+              trabajo
+            </span>
+            empieza por saber
+            <span class="chip chip--mark">
+              <Compass class="chip__icon chip__icon--compass" />
+              quién sos
+            </span>
+          </h1>
+          <p class="hero__sub reveal">
+            Te acompañamos a descubrir qué te mueve, armar tu CV y prepararte para entrevistas, con
+            más de 20 años conectando talento con empresas.
+          </p>
+          <form class="subscribe reveal" id="hero-form" action={formAction} method="post">
+            <label class="sr-only" for="hero-email">Tu mail</label>
+            <input id="hero-email" name="email" type="email" placeholder="Tu mail" autocomplete="email" required />
+            <button type="submit" class="btn btn--accent">
+              Quiero saber más
+              <span class="btn__arrow" aria-hidden="true">→</span>
+            </button>
+          </form>
+        </div>
+        <figure class="hero__art reveal">
+          <div class="wrap">
             <div class="frame grainy">
               <img src="/img/hero.webp" alt="Ilustración isométrica: un camino que sube entre colinas verdes hacia una ciudad" width="1800" height="1013" fetchpriority="high" />
             </div>
-          </figure>
-        </div>
+          </div>
+        </figure>
       </section>
 
       <!-- 2. QUÉ ES -->
@@ -210,6 +228,11 @@ const paraQuien = [
         );
         els.forEach((el) => io.observe(el));
       }
+      const form = document.getElementById('hero-form');
+      form?.addEventListener('submit', (e) => {
+        // Sin endpoint configurado todavía: no enviamos nada.
+        if (!form.getAttribute('action')) e.preventDefault();
+      });
       const nav = document.querySelector('.nav');
       addEventListener('scroll', () => nav?.classList.toggle('is-scrolled', scrollY > 8), { passive: true });
     </script>

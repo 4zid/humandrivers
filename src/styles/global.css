@@ -213,51 +213,135 @@ mark {
 }
 
 /* ---------- hero ---------- */
-.hero {
-  padding: 40px 0 96px;
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }
-.hero__grid {
-  display: grid;
-  grid-template-columns: 1.12fr 1fr;
-  gap: 56px;
+.hero {
+  padding: 56px 0 120px;
+}
+.hero__center {
+  display: flex;
+  flex-direction: column;
   align-items: center;
+  text-align: center;
 }
 .proof {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  margin: 0 0 28px;
-  padding: 8px 16px 8px 8px;
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--verde);
-  background: #fff;
-  border: 1px solid var(--line);
+  margin: 0 0 40px;
+  padding: 8px 18px 8px 8px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--crema);
+  background: var(--verde);
   border-radius: 999px;
-  box-shadow: 0 6px 20px -14px rgb(33 76 62 / 0.4);
+  box-shadow: 0 12px 30px -16px rgb(33 76 62 / 0.8);
 }
 .proof__icon {
-  width: 26px;
-  height: 26px;
+  width: 30px;
+  height: 30px;
   padding: 3px;
   border-radius: 50%;
-  background: var(--verde);
+  background: rgb(254 250 237 / 0.1);
 }
 .hero__title {
-  font-size: clamp(44px, 5.6vw, 76px);
-  line-height: 0.98;
+  font-size: clamp(40px, 6vw, 84px);
+  line-height: 1.12;
   letter-spacing: -0.045em;
   font-weight: 700;
   color: var(--verde);
-  margin: 0 0 28px;
-  text-wrap: balance;
+  margin: 0 0 32px;
+  max-width: 15ch;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.18em;
+  padding: 0.02em 0.28em 0.06em 0.12em;
+  margin: 0 0.04em;
+  line-height: 1;
+  border-radius: 0.36em;
+  background: #fff;
+  box-shadow:
+    inset 0 0 0 1px var(--line),
+    0 10px 24px -18px rgb(33 76 62 / 0.6);
+  vertical-align: 0.02em;
+  white-space: nowrap;
+  transform: rotate(-1.5deg);
+  transition: transform 0.4s var(--ease);
+}
+.chip--mark {
+  background: var(--menta-clara);
+  box-shadow: 0 10px 24px -18px rgb(33 76 62 / 0.6);
+  transform: rotate(1.5deg);
+}
+.chip:hover {
+  transform: rotate(0) scale(1.03);
+}
+.chip__icon {
+  width: 0.78em;
+  height: 0.78em;
+  flex: none;
+}
+.chip__icon--compass {
+  padding: 0.05em;
+  border-radius: 50%;
+  background: var(--verde);
 }
 .hero__sub {
   font-size: clamp(18px, 1.5vw, 20px);
   line-height: 1.5;
-  max-width: 40ch;
+  max-width: 46ch;
   margin: 0 0 36px;
   opacity: 0.8;
+}
+.subscribe {
+  display: flex;
+  gap: 6px;
+  width: min(100%, 480px);
+  padding: 6px;
+  background: #fff;
+  border-radius: 999px;
+  box-shadow:
+    inset 0 0 0 1px var(--line),
+    0 24px 50px -30px rgb(33 76 62 / 0.55);
+}
+.subscribe input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  padding: 0 18px;
+  font: inherit;
+  font-size: 16px;
+  color: var(--tinta);
+  outline: none;
+}
+.subscribe input::placeholder {
+  color: rgb(30 27 34 / 0.45);
+}
+.subscribe:focus-within {
+  box-shadow:
+    inset 0 0 0 2px var(--menta),
+    0 24px 50px -30px rgb(33 76 62 / 0.55);
+}
+.subscribe .btn {
+  border: 0;
+  cursor: pointer;
+  font-family: inherit;
+  white-space: nowrap;
+}
+.hero__art {
+  margin: 72px 0 0;
+}
+.hero__art .frame img {
+  aspect-ratio: 16 / 7.5;
 }
 .frame {
   overflow: hidden;
@@ -272,9 +356,6 @@ mark {
   border-radius: calc(var(--radius-lg) - 10px);
   width: 100%;
   object-fit: cover;
-}
-.hero__art .frame img {
-  aspect-ratio: 16 / 10;
 }
 .frame--dark {
   background: var(--verde-700);
@@ -530,7 +611,6 @@ mark {
 
 /* ---------- responsive ---------- */
 @media (max-width: 960px) {
-  .hero__grid,
   .about__grid,
   .founder__grid {
     grid-template-columns: 1fr;
@@ -563,6 +643,22 @@ mark {
   .proof {
     font-size: 13px;
   }
+  .hero__title {
+    line-height: 1.18;
+  }
+  .subscribe {
+    flex-direction: column;
+    border-radius: 24px;
+  }
+  .subscribe input {
+    padding: 14px 16px;
+  }
+  .subscribe .btn {
+    justify-content: center;
+  }
+  .hero__art .frame img {
+    aspect-ratio: 4 / 3;
+  }
   .audience .wrap {
     width: calc(100% - 16px);
     padding-top: 64px;
@@ -572,9 +668,6 @@ mark {
   }
 }
 
-.hero__art {
-  margin: 0;
-}
 @media (max-width: 960px) {
   .founder__photo {
     aspect-ratio: 1;
