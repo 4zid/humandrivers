@@ -226,28 +226,16 @@ mark {
   position: relative;
   overflow: hidden;
   background: #fcf8ec;
-  display: grid;
-  place-items: center;
-  min-height: min(100svh - 76px, 860px);
-  padding: 72px 0 96px;
-}
-.hero::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 80px;
-  background: linear-gradient(to bottom, transparent, var(--crema));
-  pointer-events: none;
+  padding: 72px 0 calc(min(100vw, 2000px) * 0.24);
 }
 .hero__scene {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
+  left: 50%;
+  bottom: 0;
+  translate: -50% 0;
+  width: max(100%, 1100px);
+  max-width: 2000px;
+  height: auto;
   z-index: 0;
   pointer-events: none;
 }
@@ -265,7 +253,7 @@ mark {
   align-items: center;
   gap: 8px;
   margin: 0 0 22px;
-  padding: 5px 14px 5px 6px;
+  padding: 6px 14px 6px 8px;
   font-size: 13px;
   font-weight: 500;
   color: var(--verde);
@@ -274,12 +262,13 @@ mark {
   border-radius: 999px;
   backdrop-filter: blur(6px);
 }
-.proof__icon {
-  width: 22px;
-  height: 22px;
-  padding: 2px;
+.proof__dot {
+  width: 7px;
+  height: 7px;
+  margin-left: 6px;
   border-radius: 50%;
-  background: var(--verde);
+  background: var(--menta);
+  box-shadow: 0 0 0 3px rgb(124 205 169 / 0.25);
 }
 .hero__title {
   font-size: clamp(34px, 4.2vw, 56px);
@@ -309,12 +298,10 @@ mark {
 }
 .chip--mark {
   background: var(--menta-clara);
-  box-shadow: 0 10px 24px -18px rgb(33 76 62 / 0.6);
-  transform: rotate(1.5deg);
+  box-shadow: none;
+  transform: none;
 }
-.chip:hover {
-  transform: rotate(0) scale(1.03);
-}
+
 .chip__icon {
   width: 0.78em;
   height: 0.78em;
@@ -1196,7 +1183,8 @@ mark {
     padding-top: 24px;
   }
   .proof {
-    font-size: 13px;
+    font-size: 11.5px;
+    white-space: nowrap;
   }
   .hero__title {
     line-height: 1.18;
@@ -1212,19 +1200,7 @@ mark {
     justify-content: center;
   }
   .hero {
-    min-height: 0;
-    padding: 32px 0 0;
-    display: flex;
-    flex-direction: column;
-  }
-  .hero__scene {
-    position: relative;
-    order: 2;
-    display: block;
-    width: 150%;
-    max-width: none;
-    height: auto;
-    margin: 8px 0 0 -25%;
+    padding: 32px 0 230px;
   }
   .slider__tab {
     width: 60px;
