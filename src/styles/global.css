@@ -81,7 +81,7 @@ a {
 .h2 {
   font-size: clamp(32px, 4.4vw, 52px);
   line-height: 1.05;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.015em;
   font-weight: 700;
   margin: 0 0 24px;
   text-wrap: balance;
@@ -517,7 +517,7 @@ mark {
 .hero__title {
   font-size: clamp(34px, 4.2vw, 56px);
   line-height: 1.1;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.02em;
   font-weight: 700;
   color: var(--verde);
   margin: 0 0 20px;
@@ -635,7 +635,7 @@ mark {
 .about__visual {
   position: relative;
   aspect-ratio: 1;
-  border-radius: 40px;
+  border-radius: 28px;
   overflow: hidden;
   background: var(--lavanda);
   box-shadow: 0 50px 90px -60px rgb(33 76 62 / 0.6);
@@ -824,7 +824,7 @@ mark {
   position: relative;
   width: 58%;
   padding: 22px;
-  border-radius: 24px;
+  border-radius: 18px;
   background: #fff;
   display: grid;
   gap: 12px;
@@ -887,7 +887,7 @@ mark {
   align-items: center;
   gap: 12px;
   padding: 6px 8px 6px 6px;
-  border-radius: 16px;
+  border-radius: 10px;
   color: var(--verde);
   transition: background-color var(--t-slow) var(--ease);
 }
@@ -900,7 +900,7 @@ mark {
   place-items: center;
   width: 34px;
   height: 34px;
-  border-radius: 11px;
+  border-radius: 8px;
   background: var(--crema);
 }
 .prof__ico svg {
@@ -987,7 +987,7 @@ mark {
   position: relative;
   width: 58%;
   padding: 22px;
-  border-radius: 24px;
+  border-radius: 18px;
   background: #fff;
   display: grid;
   gap: 16px;
@@ -1105,7 +1105,7 @@ mark {
 /* conversación */
 .chat {
   width: 70%;
-  border-radius: 26px;
+  border-radius: 18px;
   background: rgb(255 255 255 / 0.92);
   box-shadow:
     0 0 0 8px rgb(255 255 255 / 0.45),
@@ -1421,7 +1421,7 @@ mark {
   width: 72px;
   height: 72px;
   border: 0;
-  border-radius: 24px;
+  border-radius: 18px;
   cursor: pointer;
   color: var(--a-tab-ink);
   background: var(--a-tab-bg);
@@ -1494,7 +1494,7 @@ mark {
   display: grid;
   background: var(--a-card);
   color: var(--tinta);
-  border-radius: 40px;
+  border-radius: 32px;
   padding: clamp(20px, 3vw, 40px);
   box-shadow: 0 50px 90px -50px rgb(0 0 0 / 0.55);
 }
@@ -1543,7 +1543,7 @@ mark {
   place-items: center;
   width: 36px;
   height: 36px;
-  border-radius: 11px;
+  border-radius: 8px;
   background: var(--a-soft);
   color: var(--verde);
 }
@@ -1555,7 +1555,7 @@ mark {
   margin: 0 0 40px;
   font-size: clamp(30px, 3.6vw, 48px);
   line-height: 1.08;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.015em;
   font-weight: 700;
   color: var(--tinta);
   text-wrap: balance;
@@ -1575,7 +1575,7 @@ mark {
   gap: 18px;
 }
 .slide__art {
-  border-radius: 28px;
+  border-radius: 14px;
   background: var(--a-art);
   overflow: hidden;
 }
@@ -1603,7 +1603,7 @@ mark {
   position: relative;
   overflow: hidden;
   aspect-ratio: 4 / 5;
-  border-radius: 40px;
+  border-radius: 28px;
   display: grid;
   place-items: center;
   background:
@@ -1691,7 +1691,7 @@ mark {
   margin: 0 0 24px;
   font-size: clamp(26px, 3vw, 38px);
   line-height: 1.15;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.01em;
   font-weight: 600;
   color: var(--verde);
   text-wrap: balance;
@@ -1710,7 +1710,7 @@ mark {
   gap: 40px;
   min-height: 300px;
   padding: 28px;
-  border-radius: 28px;
+  border-radius: 20px;
   transition: transform var(--t-slow) var(--ease), box-shadow var(--t-slow) var(--ease);
 }
 .cred > * {
@@ -1751,7 +1751,7 @@ mark {
   place-items: center;
   width: 64px;
   height: 64px;
-  border-radius: 18px;
+  border-radius: 12px;
   font-size: 22px;
   font-weight: 700;
   background: var(--verde);
@@ -1766,7 +1766,7 @@ mark {
   font-size: 26px;
   line-height: 1.1;
   font-weight: 700;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.01em;
 }
 .cred__foot span {
   font-size: 17px;
@@ -1869,7 +1869,7 @@ mark {
 .closing__title {
   font-size: clamp(34px, 4.4vw, 60px);
   line-height: 1.04;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.02em;
   font-weight: 700;
   margin: 0 auto 24px;
 }
@@ -2101,13 +2101,13 @@ mark {
   .slider__tab {
     width: 60px;
     height: 60px;
-    border-radius: 20px;
+    border-radius: 14px;
   }
   .slider__tabs {
     gap: 6px;
   }
   .slider__card {
-    border-radius: 28px;
+    border-radius: 24px;
   }
 }
 
@@ -2280,7 +2280,7 @@ mark {
   .about__visual {
     order: -1;
     aspect-ratio: 5 / 4;
-    border-radius: 28px;
+    border-radius: 22px;
     margin-bottom: 20px;
   }
   .about__visual .prof,
@@ -2298,7 +2298,7 @@ mark {
     min-height: 0;
     gap: 28px;
     padding: 18px;
-    border-radius: 22px;
+    border-radius: 16px;
   }
   .cred__big {
     font-size: 48px;
@@ -2306,7 +2306,7 @@ mark {
   .cred__mono {
     width: 44px;
     height: 44px;
-    border-radius: 13px;
+    border-radius: 10px;
     font-size: 16px;
   }
   .cred__foot strong {
@@ -2332,7 +2332,7 @@ mark {
 
   /* cierre: menos aire lateral, el texto usa el ancho */
   .closing__card {
-    border-radius: 30px;
+    border-radius: 28px;
     padding: 56px 20px 24px;
   }
 }
@@ -2415,7 +2415,7 @@ mark {
     flex-direction: column;
     overflow: hidden;
     border: 0;
-    border-radius: 24px;
+    border-radius: 18px;
     background: #fff;
     box-shadow:
       inset 0 0 0 1px var(--line),
@@ -2443,7 +2443,7 @@ mark {
   .about .feature__icon {
     width: 40px;
     height: 40px;
-    border-radius: 12px;
+    border-radius: 10px;
     background: var(--menta-clara, #b8edcb);
     color: var(--verde);
   }
@@ -2510,7 +2510,7 @@ mark {
   .prof {
     padding: 16px;
     gap: 6px;
-    border-radius: 20px;
+    border-radius: 14px;
   }
   .prof__head {
     padding-bottom: 10px;
@@ -2523,7 +2523,7 @@ mark {
   .prof__ico {
     width: 28px;
     height: 28px;
-    border-radius: 9px;
+    border-radius: 7px;
   }
   .prof__ico svg {
     width: 16px;
@@ -2531,7 +2531,7 @@ mark {
   }
   .prof__row {
     padding: 4px 6px 4px 4px;
-    border-radius: 12px;
+    border-radius: 8px;
   }
   .prof__spark {
     width: 26px;
@@ -2544,7 +2544,7 @@ mark {
 @media (max-width: 560px) {
   .about__visual .chat {
     width: 78%;
-    border-radius: 20px;
+    border-radius: 14px;
   }
   .about__visual .chat__head {
     padding: 10px 14px;
@@ -2607,7 +2607,7 @@ mark {
   position: relative;
   width: 58%;
   padding: 20px;
-  border-radius: 24px;
+  border-radius: 18px;
   background: #fff;
   display: grid;
   gap: 14px;
@@ -2654,7 +2654,7 @@ mark {
   place-items: center;
   width: 30px;
   height: 30px;
-  border-radius: 10px;
+  border-radius: 8px;
   background: var(--lavanda);
   color: var(--verde);
 }
@@ -2794,5 +2794,11 @@ mark {
   }
   .proof__logos {
     font-size: 12px;
+  }
+}
+@media (max-width: 560px) {
+  .about__visual .route,
+  .about__visual .cv {
+    border-radius: 14px;
   }
 }
