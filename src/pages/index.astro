@@ -96,6 +96,7 @@ const features = [
       <section class="hero">
         <div class="hero__scene" data-journey>
           <img src="/img/hero-scene.webp" alt="" width="2400" height="1029" fetchpriority="high" />
+          <span class="hero__ext" aria-hidden="true"><img src="/img/hero-scene.webp" alt="" width="2400" height="1029" /></span>
           <div class="stop is-active" style="--x:14.25%;--y:87.4%;--w:10.6%;--lift:34%" data-stop>
             <span class="stop__pulse" aria-hidden="true"></span>
             <svg class="stop__dial" viewBox="0 0 200 200" aria-hidden="true"><path d="M8 100A92 92 0 0 0 192 100" fill="none" stroke="#214C3E" stroke-width="8" stroke-linecap="round"/><path d="M26 100A74 74 0 0 0 174 100" fill="none" stroke="#214C3E" stroke-width="2" stroke-dasharray="3 7"/><path d="M4 100h20M176 100h20M100 176v22" stroke="#214C3E" stroke-width="5" stroke-linecap="round"/></svg>
@@ -494,7 +495,17 @@ const features = [
         const activate = (n) => {
           s = (n + stops.length) % stops.length;
           stops.forEach((el, i) => el.classList.toggle('is-active', i === s));
+          pan();
         };
+        // En mobile el paisaje no entra completo: la cámara se desliza hacia la etapa activa
+        const pan = () => {
+          const W = journey.offsetWidth, vw = document.documentElement.clientWidth;
+          const x = (parseFloat(stops[s].style.getPropertyValue('--x')) / 100) * W;
+          const p = Math.min(0, Math.max(vw - W, vw / 2 - x));
+          journey.style.setProperty('--pan', p.toFixed(1) + 'px');
+        };
+        pan();
+        addEventListener('resize', pan, { passive: true });
         const loopJ = () => { clearInterval(jt); if (!reduceJ) jt = setInterval(() => activate(s + 1), 3200); };
         stops.forEach((el, i) => {
           el.addEventListener('pointerenter', () => { activate(i); clearInterval(jt); });

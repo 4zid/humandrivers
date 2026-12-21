@@ -328,6 +328,9 @@ mark {
   height: auto;
   z-index: 0;
 }
+.hero__ext {
+  display: none;
+}
 .hero__scene > img {
   display: block;
   width: 100%;
@@ -2029,7 +2032,8 @@ mark {
   .hero__scene {
     width: 900px;
     left: 0;
-    translate: -102px 0;
+    translate: var(--pan, -102px) 0;
+    transition: translate 1.6s var(--ease-io);
   }
   .slider__tab {
     width: 60px;
@@ -2152,4 +2156,119 @@ mark {
 }
 .nav__compass path:nth-child(2) {
   fill: var(--verde);
+}
+
+/* ---------- mobile: adaptaciones por sección ---------- */
+@media (max-width: 560px) {
+  /* nav: logo más liviano para que el CTA respire */
+  .nav__inner {
+    height: 58px;
+  }
+  .nav__logo,
+  .nav__logo .logo {
+    width: 80px;
+  }
+
+  /* hero: el paisaje sube y su borde se estira por debajo del dock,
+     así el tag no tapa la primera plataforma del recorrido */
+  .hero {
+    padding: 108px 0 286px;
+  }
+  .hero__scene {
+    bottom: 34px;
+  }
+  .hero__ext {
+    display: block;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(100% - 1px);
+    height: 36px;
+    overflow: hidden;
+  }
+  .hero__ext img {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: auto;
+    transform: scaleY(140);
+    transform-origin: bottom;
+  }
+  .hero__sub {
+    font-size: 16px;
+  }
+
+  /* qué es: primero el título, después la escena, después el acordeón */
+  .about__grid {
+    gap: 0;
+  }
+  .about__copy {
+    display: contents;
+  }
+  .about__copy .label-pill {
+    order: -3;
+    margin-bottom: 14px;
+  }
+  .about__copy .h2 {
+    order: -2;
+    margin-bottom: 28px;
+  }
+  .about__visual {
+    order: -1;
+    aspect-ratio: 5 / 4;
+    border-radius: 28px;
+    margin-bottom: 20px;
+  }
+  .about__visual .scene {
+    scale: 0.86;
+  }
+
+  /* fundador: credenciales lado a lado, compactas */
+  .creds {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 28px;
+  }
+  .cred {
+    min-height: 0;
+    gap: 28px;
+    padding: 18px;
+    border-radius: 22px;
+  }
+  .cred__big {
+    font-size: 48px;
+  }
+  .cred__mono {
+    width: 44px;
+    height: 44px;
+    border-radius: 13px;
+    font-size: 16px;
+  }
+  .cred__foot strong {
+    font-size: 18px;
+  }
+  .cred__foot span {
+    font-size: 13px;
+  }
+  .idcard__avatar,
+  .idcard__icon {
+    width: 46px;
+    height: 46px;
+  }
+  .idcard__text strong {
+    font-size: 16px;
+  }
+  .idcard__text span {
+    font-size: 12.5px;
+  }
+  .founder__quote {
+    font-size: 24px;
+  }
+
+  /* cierre: menos aire lateral, el texto usa el ancho */
+  .closing__card {
+    border-radius: 30px;
+    padding: 56px 20px 24px;
+  }
 }
