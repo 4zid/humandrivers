@@ -223,42 +223,72 @@ mark {
   white-space: nowrap;
 }
 .hero {
-  padding: 56px 0 120px;
+  position: relative;
+  overflow: hidden;
+  background: #fcf8ec;
+  display: grid;
+  place-items: center;
+  min-height: min(100svh - 76px, 860px);
+  padding: 72px 0 96px;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 80px;
+  background: linear-gradient(to bottom, transparent, var(--crema));
+  pointer-events: none;
+}
+.hero__scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: 0;
+  pointer-events: none;
 }
 .hero__center {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
+  max-width: 640px;
 }
 .proof {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  margin: 0 0 40px;
-  padding: 8px 18px 8px 8px;
-  font-size: 15px;
-  font-weight: 600;
-  color: var(--crema);
-  background: var(--verde);
+  gap: 8px;
+  margin: 0 0 22px;
+  padding: 5px 14px 5px 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--verde);
+  background: rgb(254 250 237 / 0.8);
+  border: 1px solid var(--line);
   border-radius: 999px;
-  box-shadow: 0 12px 30px -16px rgb(33 76 62 / 0.8);
+  backdrop-filter: blur(6px);
 }
 .proof__icon {
-  width: 30px;
-  height: 30px;
-  padding: 3px;
+  width: 22px;
+  height: 22px;
+  padding: 2px;
   border-radius: 50%;
-  background: rgb(254 250 237 / 0.1);
+  background: var(--verde);
 }
 .hero__title {
-  font-size: clamp(36px, 4.6vw, 64px);
-  line-height: 1.12;
-  letter-spacing: -0.045em;
+  font-size: clamp(34px, 4.2vw, 56px);
+  line-height: 1.1;
+  letter-spacing: -0.04em;
   font-weight: 700;
   color: var(--verde);
-  margin: 0 0 28px;
-  max-width: 17ch;
+  margin: 0 0 20px;
+  max-width: 15ch;
 }
 .chip {
   display: inline-flex;
@@ -298,8 +328,8 @@ mark {
 .hero__sub {
   font-size: clamp(18px, 1.5vw, 20px);
   line-height: 1.5;
-  max-width: 46ch;
-  margin: 0 0 36px;
+  max-width: 44ch;
+  margin: 0 0 28px;
   opacity: 0.8;
 }
 .subscribe {
@@ -337,12 +367,6 @@ mark {
   cursor: pointer;
   font-family: inherit;
   white-space: nowrap;
-}
-.hero__art {
-  margin: 72px 0 0;
-}
-.hero__art .frame img {
-  aspect-ratio: 16 / 7.5;
 }
 .frame {
   overflow: hidden;
@@ -1187,8 +1211,20 @@ mark {
   .subscribe .btn {
     justify-content: center;
   }
-  .hero__art .frame img {
-    aspect-ratio: 4 / 3;
+  .hero {
+    min-height: 0;
+    padding: 32px 0 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .hero__scene {
+    position: relative;
+    order: 2;
+    display: block;
+    width: 150%;
+    max-width: none;
+    height: auto;
+    margin: 8px 0 0 -25%;
   }
   .slider__tab {
     width: 60px;
