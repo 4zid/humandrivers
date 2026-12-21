@@ -116,7 +116,7 @@ const features = [
             Te acompañamos a descubrir qué te mueve, armar tu CV y prepararte para entrevistas, con
             más de 20 años conectando talento con empresas.
           </p>
-          <form class="subscribe reveal" id="hero-form" action={formAction} method="post">
+          <form class="subscribe reveal" id="hero-form" data-form action={formAction} method="post">
             <label class="sr-only" for="hero-email">Tu mail</label>
             <input id="hero-email" name="email" type="email" placeholder="Tu mail" autocomplete="email" required />
             <button type="submit" class="btn btn--accent">
@@ -303,15 +303,22 @@ const features = [
         <div class="wrap">
           <div class="closing__card grainy">
             <Compass class="closing__compass" />
-            <h2 class="closing__title reveal">Tu drive ya está ahí. Vamos a encontrarlo juntos</h2>
+            <h2 class="closing__title reveal">
+              <span>Tu drive ya está ahí.</span>
+              <span>Vamos a encontrarlo juntos</span>
+            </h2>
             <p class="closing__text reveal">
               Consultanos por programas y cupos disponibles. Del otro lado vas a encontrar a alguien
               que te escucha.
             </p>
-            <a href={ctaHref} class="btn btn--light reveal">
-              Quiero saber más
-              <span class="btn__arrow" aria-hidden="true">→</span>
-            </a>
+            <form class="subscribe subscribe--dark reveal" action={formAction} method="post" data-form>
+              <label class="sr-only" for="closing-email">Tu mail</label>
+              <input id="closing-email" name="email" type="email" placeholder="Tu mail" autocomplete="email" required />
+              <button type="submit" class="btn btn--light">
+                Quiero saber más
+                <span class="btn__arrow" aria-hidden="true">→</span>
+              </button>
+            </form>
           </div>
         </div>
       </section>
@@ -342,11 +349,12 @@ const features = [
         );
         els.forEach((el) => io.observe(el));
       }
-      const form = document.getElementById('hero-form');
-      form?.addEventListener('submit', (e) => {
-        // Sin endpoint configurado todavía: no enviamos nada.
-        if (!form.getAttribute('action')) e.preventDefault();
-      });
+      document.querySelectorAll('[data-form]').forEach((form) =>
+        form.addEventListener('submit', (e) => {
+          // Sin endpoint configurado todavía: no enviamos nada.
+          if (!form.getAttribute('action')) e.preventDefault();
+        })
+      );
       // Acordeón "Qué es" con autoplay
       const feat = document.querySelector('[data-feature]');
       if (feat) {
