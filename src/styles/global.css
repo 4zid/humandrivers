@@ -2539,3 +2539,42 @@ mark {
     right: -10px;
   }
 }
+
+/* mobile: escenas de "Qué es" contenidas dentro de la card + slides alineadas */
+@media (max-width: 560px) {
+  .about__visual .chat {
+    width: 78%;
+    border-radius: 20px;
+  }
+  .about__visual .chat__head {
+    padding: 10px 14px;
+  }
+  .about__visual .chat__av {
+    width: 30px;
+    height: 30px;
+  }
+  .about__visual .chat__body {
+    min-height: 0;
+    padding: 12px;
+    gap: 7px;
+  }
+  .about__visual .msg__bubble {
+    padding: 9px 11px;
+    gap: 5px;
+  }
+  .about__visual .msg__bubble i {
+    height: 7px;
+    max-width: 150px;
+  }
+  .about__visual .cv {
+    padding: 16px;
+    gap: 10px;
+  }
+  .about .features {
+    gap: 20px;
+    padding-right: 44px;
+  }
+  .about .feature {
+    flex: 0 0 calc(100vw - 64px);
+  }
+}
