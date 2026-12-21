@@ -517,18 +517,35 @@ const features = [
         document.body.append(c);
         document.documentElement.classList.add('has-cursor');
         const dot = c.querySelector('.cursor__dot'), ring = c.querySelector('.cursor__ring');
-        let mx = -100, my = -100, rx = -100, ry = -100;
+        let mx = -100, my = -100, rx = -100, ry = -100, last = null;
+        const LIGHT = '.slider__card, .subscribe:not(.subscribe--dark), .idcard, .proof, .feature, .prof, .route, .chat';
+        const DARK = '.audience, .closing__card, .footer, .cred--pulso';
+        // Estado según el elemento bajo el puntero (se recalcula al mover y al scrollear)
+        const sync = (t) => {
+          if (!t || !t.closest) return;
+          last = t;
+          const text = !!t.closest('input, textarea');
+          c.classList.toggle('is-text', text);
+          c.classList.toggle('is-link', !text && !!t.closest('a, button, [role="tab"], label, summary'));
+          c.classList.toggle('on-dark', !!t.closest(DARK) && !t.closest(LIGHT));
+        };
+        const show = (on) => c.classList.toggle('is-visible', on);
         addEventListener('pointermove', (e) => {
+          if (e.pointerType && e.pointerType !== 'mouse') return;
           mx = e.clientX; my = e.clientY;
-          c.classList.add('is-visible');
-          const t = e.target;
-          c.classList.toggle('is-text', !!t.closest?.('input, textarea'));
-          c.classList.toggle('is-link', !c.classList.contains('is-text') && !!t.closest?.('a, button, [role="tab"], label'));
-          c.classList.toggle('on-dark', !!t.closest?.('.audience, .closing__card, .footer, .cred--dark'));
+          show(true);
+          if (e.target !== last) sync(e.target);
         }, { passive: true });
-        document.addEventListener('pointerleave', () => c.classList.remove('is-visible'));
+        addEventListener('scroll', () => sync(document.elementFromPoint(mx, my)), { passive: true });
+        // salir de la ventana: el mouseout sin destino es la señal confiable
+        document.addEventListener('mouseout', (e) => { if (!e.relatedTarget) show(false); });
+        addEventListener('blur', () => { show(false); c.classList.remove('is-down'); });
         addEventListener('pointerdown', () => c.classList.add('is-down'));
-        addEventListener('pointerup', () => c.classList.remove('is-down'));
+        const up = () => c.classList.remove('is-down');
+        addEventListener('pointerup', up);
+        addEventListener('pointercancel', up);
+        // tras un click el DOM puede cambiar (tabs, acordeón): recalcular sin esperar al próximo movimiento
+        addEventListener('click', () => requestAnimationFrame(() => sync(document.elementFromPoint(mx, my))));
         const loop = () => {
           rx += (mx - rx) * 0.16; ry += (my - ry) * 0.16;
           dot.style.transform = `translate3d(${mx}px, ${my}px, 0)`;

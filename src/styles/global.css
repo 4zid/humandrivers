@@ -2164,6 +2164,8 @@ mark {
   width: 7px;
   height: 7px;
   background: var(--naranja);
+  /* borde crema: el punto no se pierde sobre botones o tabs naranjas */
+  box-shadow: 0 0 0 1.5px var(--crema);
   transition: scale var(--t-fast) var(--ease), opacity var(--t-fast) var(--ease);
 }
 .cursor__ring {
@@ -2175,7 +2177,8 @@ mark {
     height var(--t-med) var(--ease),
     background-color var(--t-med) var(--ease),
     border-color var(--t-med) var(--ease),
-    scale 0.25s var(--ease);
+    scale 0.25s var(--ease),
+    opacity var(--t-fast) var(--ease);
 }
 .cursor.is-link .cursor__ring {
   width: 56px;
@@ -2186,16 +2189,13 @@ mark {
 .cursor.is-link .cursor__dot {
   scale: 0.6;
 }
-.cursor.is-text .cursor__ring {
-  width: 4px;
-  height: 26px;
-  border-radius: 2px;
-  border-color: transparent;
-  background: var(--verde);
-}
+/* en campos de texto manda el cursor nativo (I-beam): el custom se desvanece para no duplicar */
+.cursor.is-text .cursor__ring,
 .cursor.is-text .cursor__dot {
   opacity: 0;
+  scale: 0.6;
 }
+
 .cursor.is-down .cursor__ring {
   scale: 0.82;
 }
@@ -2204,9 +2204,6 @@ mark {
 }
 .cursor.on-dark.is-link .cursor__ring {
   background: rgb(254 250 237 / 0.14);
-}
-.cursor.on-dark.is-text .cursor__ring {
-  background: var(--crema);
 }
 @media (max-width: 560px) {
   .cred {
