@@ -9,6 +9,9 @@ import Compass from '../components/Compass.astro';
 const ctaHref = '#hero-email'; // los CTAs llevan al input de mail del hero
 // TODO: conectar el formulario del hero (p. ej. endpoint con Resend). Mientras esté vacío, no envía nada.
 const formAction = '';
+// TODO: links reales del cliente
+const linkedinHref = '#';
+const websiteHref = '#';
 
 const paraQuien = [
   {
@@ -332,9 +335,25 @@ const features = [
       </section>
     </main>
 
-    <footer class="footer">
-      <div class="wrap footer__inner">
-        <Logo tone="light" class="footer__logo" />
+    <footer class="footer grainy">
+      <div class="wrap footer__top">
+        <nav class="footer__nav" aria-label="Secciones">
+          <a href="#que-es">Qué es</a>
+          <a href="#para-quien">Para quién</a>
+          <a href="#quien">Quién está detrás</a>
+          <a href="#contacto">Contacto</a>
+        </nav>
+        <div class="footer__social">
+          <!-- TODO: URLs reales de LinkedIn y sitio web (pedidas al cliente) -->
+          <a class="footer__pill" href={linkedinHref} target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a>
+          <a class="footer__pill" href={websiteHref} target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>Sitio web</a>
+        </div>
+      </div>
+      <div class="footer__stage">
+        <img class="footer__scene" src="/img/footer-scene.webp" alt="" width="2400" height="1029" loading="lazy" />
+        <a href="#" class="footer__brand" aria-label="Human Drive, volver arriba"><Logo tone="light" class="footer__logo" /></a>
+      </div>
+      <div class="wrap footer__bottom">
         <p>Orientación de carrera y talento</p>
         <p class="footer__copy">© 2026 Human Drive</p>
       </div>
