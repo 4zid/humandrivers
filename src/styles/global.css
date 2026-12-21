@@ -2117,3 +2117,6 @@ mark {
     font-size: 22px;
   }
 }
+.nav__compass path:nth-child(2) {
+  fill: var(--verde);
+}
