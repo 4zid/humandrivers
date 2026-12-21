@@ -16,18 +16,39 @@ const paraQuien = [
     alt: 'Ilustración: una persona recién egresada frente a un cruce de caminos',
     text: 'Terminaste el colegio y no sabés bien qué camino tomar',
     tag: 'El camino',
+    icon: '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4v24" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M8 8h13l4 3.5-4 3.5H8z" fill="currentColor"/><path d="M24 16H11l-4 3.5 4 3.5h13z" fill="currentColor" opacity=".55"/></svg>',
   },
   {
     img: '/img/card-2.webp',
     alt: 'Ilustración: una persona con mochila mirando a lo lejos con binoculares',
     text: 'Tenés ganas, pero no sabés qué buscar ni por dónde arrancar',
     tag: 'La búsqueda',
+    icon: '<svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6"><circle cx="9.5" cy="19.5" r="5.5"/><circle cx="22.5" cy="19.5" r="5.5"/><path d="M15 19.5h2M6 15l3-8h4l1 6M26 15l-3-8h-4l-1 6" stroke-linejoin="round"/></svg>',
   },
   {
     img: '/img/card-3.webp',
     alt: 'Ilustración: una entrevista de trabajo con un CV sobre la mesa',
     text: 'Te pone nervioso armar un CV o enfrentar una entrevista',
     tag: 'El primer paso',
+    icon: '<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="6" y="3.5" width="20" height="25" rx="4" fill="currentColor"/><circle cx="16" cy="11" r="3.2" fill="var(--icon-bg, #FEFAED)"/><path d="M11 22h10M12.5 18h7" stroke="var(--icon-bg, #FEFAED)" stroke-width="2.2" stroke-linecap="round"/></svg>',
+  },
+];
+// "Qué es": ítems armados solo con frases del doc (texto de "Qué es" + subtítulo del hero)
+const features = [
+  {
+    title: 'Descubrís tus talentos',
+    text: 'Hay algo que te enciende, aunque todavía no sepas qué es. Te ayudamos a encontrarlo y a convertirlo en tu motor.',
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/><circle cx="12" cy="12" r="3.5"/></svg>',
+  },
+  {
+    title: 'Ganás herramientas para salir al mundo laboral',
+    text: 'Armás tu CV y te preparás para entrevistas.',
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>',
+  },
+  {
+    title: 'Das tu primer paso con alguien al lado',
+    text: 'Lo humano sigue siendo lo que marca la diferencia.',
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3"/><circle cx="16.5" cy="9" r="2.5"/><path d="M3 20c0-3 2.2-5 5-5s5 2 5 5M14 15.2c.8-.3 1.6-.4 2.5-.4 2.5 0 4.5 1.8 4.5 4.5"/></svg>',
   },
 ];
 ---
@@ -115,46 +136,110 @@ const paraQuien = [
 
       <!-- 2. QUÉ ES -->
       <section class="about" id="que-es">
-        <div class="wrap about__grid">
-          <div class="about__art reveal">
-            <div class="frame frame--dark grainy">
-              <img src="/img/que-es.webp" alt="Ilustración: dos personas caminando juntas cuesta arriba hacia el sol" width="1200" height="1200" loading="lazy" />
+        <div class="wrap about__grid" data-feature>
+          <div class="about__visual grainy reveal">
+            <img class="about__bg" src="/img/que-es.webp" alt="Ilustración: dos personas caminando juntas cuesta arriba hacia el sol" width="1200" height="1200" loading="lazy" />
+
+            <!-- Mockups flotantes, uno por ítem -->
+            <div class="mock mock--talent is-active" data-mock="0" aria-hidden="true">
+              <div class="mock__compass"><Compass /></div>
+              <div class="mock__bars">
+                <span style="--w:92%"></span><span style="--w:70%"></span><span style="--w:48%"></span>
+              </div>
+            </div>
+            <div class="mock mock--cv" data-mock="1" aria-hidden="true">
+              <div class="mock__cv-head"><span class="mock__avatar"></span><span class="mock__lines"><i style="--w:70%"></i><i style="--w:45%"></i></span></div>
+              <span class="mock__label">CV</span>
+              <div class="mock__lines mock__lines--body"><i style="--w:100%"></i><i style="--w:86%"></i><i style="--w:92%"></i><i style="--w:60%"></i></div>
+              <span class="mock__check">✓</span>
+            </div>
+            <div class="mock mock--duo" data-mock="2" aria-hidden="true">
+              <div class="mock__bubble"><span class="mock__avatar mock__avatar--a"></span><span class="mock__lines"><i style="--w:90%"></i><i style="--w:60%"></i></span></div>
+              <div class="mock__bubble mock__bubble--me"><span class="mock__lines"><i style="--w:80%"></i></span><span class="mock__avatar mock__avatar--b"></span></div>
             </div>
           </div>
+
           <div class="about__copy">
-            <p class="eyebrow reveal">Qué es Human Drive</p>
+            <p class="label-pill reveal"><Compass class="label-pill__icon" /> Qué es Human Drive</p>
             <h2 class="h2 reveal">Encontrá lo que te impulsa y salí a buscarlo</h2>
-            <p class="lead reveal">
-              Hay algo que te enciende, aunque todavía no sepas qué es. En Human Drive te ayudamos a
-              encontrarlo y a convertirlo en tu motor.
-            </p>
-            <p class="body reveal">
-              Descubrís tus talentos, ganás herramientas para salir al mundo laboral y das tu primer
-              paso con alguien al lado. Lo humano sigue siendo lo que marca la diferencia.
-            </p>
+
+            <div class="features reveal">
+              {features.map((f, i) => (
+                <div class={`feature${i === 0 ? ' is-active' : ''}`} data-item={i}>
+                  <button class="feature__head" type="button" aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`feat-${i}`}>
+                    <span class="feature__icon"><Fragment set:html={f.icon} /></span>
+                    {f.title}
+                  </button>
+                  <div class="feature__body" id={`feat-${i}`}>
+                    <p>{f.text}</p>
+                  </div>
+                  <span class="feature__progress"><span></span></span>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
       <!-- 3. PARA QUIÉN -->
-      <section class="audience" id="para-quien">
+      <section class="audience grainy" id="para-quien">
         <div class="wrap">
-          <div class="section-head">
-            <p class="eyebrow eyebrow--dark reveal">Para quién es</p>
+          <div class="audience__head">
+            <p class="eyebrow eyebrow--light reveal">Para quién es</p>
             <h2 class="h2 reveal">Si buscás tu primer trabajo, esto es para vos</h2>
           </div>
-          <div class="cards">
-            {paraQuien.map((c, i) => (
-              <article class="card reveal" style={`--d:${i * 90}ms`}>
-                <div class="card__art grainy">
-                  <img src={c.img} alt={c.alt} width="1200" height="900" loading="lazy" />
-                </div>
-                <div class="card__body">
-                  <span class="card__tag">0{i + 1} · {c.tag}</span>
-                  <p class="card__text">{c.text}</p>
-                </div>
-              </article>
-            ))}
+
+          <div class="slider reveal" data-slider>
+            <div class="slider__tabs">
+              <button class="slider__arrow" type="button" data-prev aria-label="Anterior">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+              </button>
+              <div class="slider__tablist" role="tablist" aria-label="Situaciones">
+                {paraQuien.map((c, i) => (
+                  <button
+                    class="slider__tab"
+                    type="button"
+                    role="tab"
+                    id={`tab-${i}`}
+                    aria-controls={`panel-${i}`}
+                    aria-selected={i === 0 ? 'true' : 'false'}
+                    tabindex={i === 0 ? 0 : -1}
+                    aria-label={c.tag}
+                  >
+                    <Fragment set:html={c.icon} />
+                  </button>
+                ))}
+              </div>
+              <button class="slider__arrow" type="button" data-next aria-label="Siguiente">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+              </button>
+            </div>
+
+            <div class="slider__card">
+              {paraQuien.map((c, i) => (
+                <article
+                  class="slide"
+                  role="tabpanel"
+                  id={`panel-${i}`}
+                  aria-labelledby={`tab-${i}`}
+                  hidden={i !== 0}
+                >
+                  <div class="slide__copy">
+                    <p class="slide__tag">
+                      <span class="slide__tag-icon"><Fragment set:html={c.icon} /></span>
+                      {c.tag}
+                    </p>
+                    <p class="slide__text">{c.text}</p>
+                    <a href={ctaHref} class="link-cta">
+                      Quiero saber más <span aria-hidden="true">→</span>
+                    </a>
+                  </div>
+                  <div class="slide__art">
+                    <img src={c.img} alt={c.alt} width="1200" height="900" loading="lazy" />
+                  </div>
+                </article>
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -233,6 +318,55 @@ const paraQuien = [
         // Sin endpoint configurado todavía: no enviamos nada.
         if (!form.getAttribute('action')) e.preventDefault();
       });
+      // Acordeón "Qué es" con autoplay
+      const feat = document.querySelector('[data-feature]');
+      if (feat) {
+        const items = [...feat.querySelectorAll('.feature')];
+        const mocks = [...feat.querySelectorAll('[data-mock]')];
+        const DURATION = 6000;
+        const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        let idx = 0, timer;
+        const show = (n) => {
+          idx = (n + items.length) % items.length;
+          items.forEach((it, i) => {
+            it.classList.toggle('is-active', i === idx);
+            it.querySelector('.feature__head').setAttribute('aria-expanded', String(i === idx));
+          });
+          mocks.forEach((m, i) => m.classList.toggle('is-active', i === idx));
+          clearTimeout(timer);
+          if (!reduce) timer = setTimeout(() => show(idx + 1), DURATION);
+        };
+        feat.style.setProperty('--dur', DURATION + 'ms');
+        items.forEach((it, i) => it.querySelector('.feature__head').addEventListener('click', () => show(i)));
+        new IntersectionObserver(([e], o) => { if (e.isIntersecting) { show(0); o.disconnect(); } }, { threshold: 0.4 }).observe(feat);
+      }
+
+      // Carrusel "Para quién"
+      const slider = document.querySelector('[data-slider]');
+      if (slider) {
+        const tabs = [...slider.querySelectorAll('[role="tab"]')];
+        const panels = [...slider.querySelectorAll('[role="tabpanel"]')];
+        let cur = 0;
+        const go = (n, focus) => {
+          cur = (n + tabs.length) % tabs.length;
+          tabs.forEach((t, i) => {
+            t.setAttribute('aria-selected', String(i === cur));
+            t.tabIndex = i === cur ? 0 : -1;
+          });
+          panels.forEach((p, i) => (p.hidden = i !== cur));
+          if (focus) tabs[cur].focus();
+        };
+        tabs.forEach((t, i) => {
+          t.addEventListener('click', () => go(i));
+          t.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') go(cur + 1, true);
+            if (e.key === 'ArrowLeft') go(cur - 1, true);
+          });
+        });
+        slider.querySelector('[data-prev]').addEventListener('click', () => go(cur - 1));
+        slider.querySelector('[data-next]').addEventListener('click', () => go(cur + 1));
+      }
+
       const nav = document.querySelector('.nav');
       addEventListener('scroll', () => nav?.classList.toggle('is-scrolled', scrollY > 8), { passive: true });
     </script>
