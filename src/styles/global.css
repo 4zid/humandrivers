@@ -281,7 +281,7 @@ mark {
 
 /* comprimida al scrollear: brújula + CTA */
 .nav.is-scrolled .nav__inner {
-  width: 222px;
+  width: min(calc(100% - 32px), 690px);
   height: 56px;
   padding: 0 6px 0 8px;
   background: rgb(254 250 237 / 0.9);
@@ -301,18 +301,7 @@ mark {
   transform: none;
   transition-delay: 0.15s;
 }
-.nav.is-scrolled .nav__links {
-  opacity: 0;
-  visibility: hidden;
-  transition:
-    opacity var(--t-fast) var(--ease),
-    transform 0.9s var(--ease),
-    filter var(--t-fast) var(--ease),
-    visibility 0s linear var(--t-fast);
-  transform: scale(0.92);
-  filter: blur(4px);
-  pointer-events: none;
-}
+
 
 /* ---------- hero ---------- */
 .sr-only {
