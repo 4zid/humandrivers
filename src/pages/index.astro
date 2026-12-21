@@ -1,0 +1,217 @@
+---
+import '@fontsource-variable/dm-sans';
+import '../styles/global.css';
+import Logo from '../components/Logo.astro';
+import Compass from '../components/Compass.astro';
+
+// Contenido tomado tal cual del doc "[Human Driver] Web_Texto_Borrador".
+// Secciones sin datos (Programas, Resultados) quedan fuera hasta tener contenido real.
+const ctaHref = '#contacto'; // TODO: reemplazar por WhatsApp / mail / formulario cuando el cliente lo pase
+
+const paraQuien = [
+  {
+    img: '/img/card-1.webp',
+    alt: 'Ilustración: una persona recién egresada frente a un cruce de caminos',
+    text: 'Terminaste el colegio y no sabés bien qué camino tomar',
+    tag: 'El camino',
+  },
+  {
+    img: '/img/card-2.webp',
+    alt: 'Ilustración: una persona con mochila mirando a lo lejos con binoculares',
+    text: 'Tenés ganas, pero no sabés qué buscar ni por dónde arrancar',
+    tag: 'La búsqueda',
+  },
+  {
+    img: '/img/card-3.webp',
+    alt: 'Ilustración: una entrevista de trabajo con un CV sobre la mesa',
+    text: 'Te pone nervioso armar un CV o enfrentar una entrevista',
+    tag: 'El primer paso',
+  },
+];
+---
+<!doctype html>
+<html lang="es-AR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Human Drive · Orientación de carrera y talento</title>
+    <meta
+      name="description"
+      content="Te acompañamos a descubrir qué te mueve, armar tu CV y prepararte para entrevistas."
+    />
+    <meta name="theme-color" content="#214C3E" />
+  </head>
+  <body>
+    <svg class="grain-defs" aria-hidden="true" width="0" height="0">
+      <filter id="grain">
+        <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" stitchTiles="stitch" />
+        <feColorMatrix type="saturate" values="0" />
+      </filter>
+    </svg>
+
+    <header class="nav">
+      <div class="nav__inner">
+        <a href="#top" class="nav__logo" aria-label="Human Drive, inicio">
+          <Logo class="logo" />
+        </a>
+        <nav class="nav__links" aria-label="Secciones">
+          <a href="#que-es">Qué es</a>
+          <a href="#para-quien">Para quién</a>
+          <a href="#quien">Quién está detrás</a>
+        </nav>
+        <a href={ctaHref} class="btn btn--dark btn--sm">Quiero saber más</a>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- 1. HERO -->
+      <section class="hero">
+        <div class="wrap hero__grid">
+          <div class="hero__copy">
+            <p class="proof reveal">
+              <Compass class="proof__icon" />
+              Más de 15 años conectando personas con oportunidades
+            </p>
+            <h1 class="hero__title reveal">
+              Tu primer trabajo empieza por saber <mark>quién sos</mark>
+            </h1>
+            <p class="hero__sub reveal">
+              Te acompañamos a descubrir qué te mueve, armar tu CV y prepararte para entrevistas, con
+              más de 20 años conectando talento con empresas.
+            </p>
+            <div class="hero__actions reveal">
+              <a href={ctaHref} class="btn btn--accent">
+                Quiero saber más
+                <span class="btn__arrow" aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+          <figure class="hero__art reveal">
+            <div class="frame grainy">
+              <img src="/img/hero.webp" alt="Ilustración isométrica: un camino que sube entre colinas verdes hacia una ciudad" width="1800" height="1013" fetchpriority="high" />
+            </div>
+          </figure>
+        </div>
+      </section>
+
+      <!-- 2. QUÉ ES -->
+      <section class="about" id="que-es">
+        <div class="wrap about__grid">
+          <div class="about__art reveal">
+            <div class="frame frame--dark grainy">
+              <img src="/img/que-es.webp" alt="Ilustración: dos personas caminando juntas cuesta arriba hacia el sol" width="1200" height="1200" loading="lazy" />
+            </div>
+          </div>
+          <div class="about__copy">
+            <p class="eyebrow reveal">Qué es Human Drive</p>
+            <h2 class="h2 reveal">Encontrá lo que te impulsa y salí a buscarlo</h2>
+            <p class="lead reveal">
+              Hay algo que te enciende, aunque todavía no sepas qué es. En Human Drive te ayudamos a
+              encontrarlo y a convertirlo en tu motor.
+            </p>
+            <p class="body reveal">
+              Descubrís tus talentos, ganás herramientas para salir al mundo laboral y das tu primer
+              paso con alguien al lado. Lo humano sigue siendo lo que marca la diferencia.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. PARA QUIÉN -->
+      <section class="audience" id="para-quien">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="eyebrow eyebrow--dark reveal">Para quién es</p>
+            <h2 class="h2 reveal">Si buscás tu primer trabajo, esto es para vos</h2>
+          </div>
+          <div class="cards">
+            {paraQuien.map((c, i) => (
+              <article class="card reveal" style={`--d:${i * 90}ms`}>
+                <div class="card__art grainy">
+                  <img src={c.img} alt={c.alt} width="1200" height="900" loading="lazy" />
+                </div>
+                <div class="card__body">
+                  <span class="card__tag">0{i + 1} · {c.tag}</span>
+                  <p class="card__text">{c.text}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. QUIÉN ESTÁ DETRÁS -->
+      <section class="founder" id="quien">
+        <div class="wrap founder__grid">
+          <div class="founder__photo reveal grainy" aria-hidden="true">
+            <!-- TODO: reemplazar por la foto de Ignacio (pedida al cliente) -->
+            <span class="founder__mono">hd<span class="dot">.</span></span>
+          </div>
+          <div class="founder__copy">
+            <p class="eyebrow eyebrow--dark reveal">Quién está detrás</p>
+            <blockquote class="founder__quote reveal">
+              “Sé lo que buscan las empresas, y hoy quiero ayudarte a dar tu primer paso, de persona a
+              persona.”
+            </blockquote>
+            <p class="body body--ink reveal">
+              Hace más de 15 años que trabajo en recursos humanos. Pasé por Accenture y Korn Ferry,
+              seleccioné talento para empresas como Uber y Slack y cofundé TalentCross.
+            </p>
+            <p class="founder__name reveal">
+              <strong>Ignacio Diorio</strong>
+              <span>Fundador de Human Drive</span>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. CIERRE + CONTACTO -->
+      <section class="closing" id="contacto">
+        <div class="wrap">
+          <div class="closing__card grainy">
+            <Compass class="closing__compass" />
+            <h2 class="closing__title reveal">Tu drive ya está ahí. Vamos a encontrarlo juntos</h2>
+            <p class="closing__text reveal">
+              Consultanos por programas y cupos disponibles. Del otro lado vas a encontrar a alguien
+              que te escucha.
+            </p>
+            <a href={ctaHref} class="btn btn--light reveal">
+              Quiero saber más
+              <span class="btn__arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap footer__inner">
+        <Logo tone="light" class="footer__logo" />
+        <p>Orientación de carrera y talento</p>
+        <p class="footer__copy">© 2026 Human Drive</p>
+      </div>
+    </footer>
+
+    <script>
+      const els = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        els.forEach((el) => el.classList.add('is-in'));
+      } else {
+        const io = new IntersectionObserver(
+          (entries) =>
+            entries.forEach((e) => {
+              if (e.isIntersecting) {
+                e.target.classList.add('is-in');
+                io.unobserve(e.target);
+              }
+            }),
+          { rootMargin: '0px 0px -8% 0px' }
+        );
+        els.forEach((el) => io.observe(el));
+      }
+      const nav = document.querySelector('.nav');
+      addEventListener('scroll', () => nav?.classList.toggle('is-scrolled', scrollY > 8), { passive: true });
+    </script>
+  </body>
+</html>
