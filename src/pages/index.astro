@@ -112,7 +112,6 @@ const features = [
             <input id="hero-email" name="email" type="email" placeholder="Tu mail" autocomplete="email" required />
             <button type="submit" class="btn btn--accent">
               Quiero saber más
-              <span class="btn__arrow" aria-hidden="true">→</span>
             </button>
           </form>
         </div>
@@ -201,11 +200,10 @@ const features = [
             <div class="slider__card">
               {paraQuien.map((c, i) => (
                 <article
-                  class="slide"
                   role="tabpanel"
                   id={`panel-${i}`}
                   aria-labelledby={`tab-${i}`}
-                  hidden={i !== 0}
+                  class:list={["slide", { "is-active": i === 0 }]} aria-hidden={i !== 0 ? "true" : "false"} inert={i !== 0}
                 >
                   <div class="slide__copy">
                     <p class="slide__tag">
@@ -374,7 +372,12 @@ const features = [
             t.setAttribute('aria-selected', String(i === cur));
             t.tabIndex = i === cur ? 0 : -1;
           });
-          panels.forEach((p, i) => (p.hidden = i !== cur));
+          panels.forEach((p, i) => {
+            const on = i === cur;
+            p.classList.toggle('is-active', on);
+            p.setAttribute('aria-hidden', String(!on));
+            p.inert = !on;
+          });
           if (focus) tabs[cur].focus();
         };
         tabs.forEach((t, i) => {
@@ -386,6 +389,37 @@ const features = [
         });
         slider.querySelector('[data-prev]').addEventListener('click', () => go(cur - 1));
         slider.querySelector('[data-next]').addEventListener('click', () => go(cur + 1));
+      }
+
+
+      // Cursor custom: punto + anillo con inercia
+      if (matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const c = document.createElement('div');
+        c.className = 'cursor';
+        c.setAttribute('aria-hidden', 'true');
+        c.innerHTML = '<span class="cursor__ring"></span><span class="cursor__dot"></span>';
+        document.body.append(c);
+        document.documentElement.classList.add('has-cursor');
+        const dot = c.querySelector('.cursor__dot'), ring = c.querySelector('.cursor__ring');
+        let mx = -100, my = -100, rx = -100, ry = -100;
+        addEventListener('pointermove', (e) => {
+          mx = e.clientX; my = e.clientY;
+          c.classList.add('is-visible');
+          const t = e.target;
+          c.classList.toggle('is-text', !!t.closest?.('input, textarea'));
+          c.classList.toggle('is-link', !c.classList.contains('is-text') && !!t.closest?.('a, button, [role="tab"], label'));
+          c.classList.toggle('on-dark', !!t.closest?.('.audience, .closing__card, .footer, .cred--dark'));
+        }, { passive: true });
+        document.addEventListener('pointerleave', () => c.classList.remove('is-visible'));
+        addEventListener('pointerdown', () => c.classList.add('is-down'));
+        addEventListener('pointerup', () => c.classList.remove('is-down'));
+        const loop = () => {
+          rx += (mx - rx) * 0.16; ry += (my - ry) * 0.16;
+          dot.style.transform = `translate3d(${mx}px, ${my}px, 0)`;
+          ring.style.transform = `translate3d(${rx}px, ${ry}px, 0)`;
+          requestAnimationFrame(loop);
+        };
+        loop();
       }
 
       const nav = document.querySelector('.nav');
