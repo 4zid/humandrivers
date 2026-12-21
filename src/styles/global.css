@@ -290,14 +290,15 @@ mark {
   font-weight: 700;
   color: var(--verde);
   margin: 0 0 20px;
-  max-width: 15ch;
+  max-width: 24ch;
+  text-wrap: balance;
 }
 .chip {
   display: inline-flex;
   align-items: center;
   gap: 0.18em;
   padding: 0.02em 0.28em 0.06em 0.12em;
-  margin: 0 0.04em;
+  margin: 0 0.04em 0 0.16em;
   line-height: 1;
   border-radius: 0.36em;
   background: #fff;
