@@ -2272,3 +2272,22 @@ mark {
     padding: 56px 20px 24px;
   }
 }
+
+/* desktop: el hero ocupa todo el viewport y el dock queda pegado al borde inferior de la pantalla */
+@media (min-width: 961px) {
+  .hero {
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+  }
+  .hero__center {
+    margin-block: auto;
+    width: 100%;
+  }
+}
+@media (min-width: 961px) and (max-height: 780px) {
+  .hero {
+    padding-top: 118px;
+  }
+}
