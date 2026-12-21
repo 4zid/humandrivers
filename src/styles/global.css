@@ -15,6 +15,7 @@
   --radius-lg: 28px;
   --radius-md: 20px;
   --wrap: 1200px;
+  --section: clamp(104px, 11vw, 176px);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-io: cubic-bezier(0.65, 0, 0.35, 1);
   --t-fast: 0.45s;
@@ -392,7 +393,7 @@ mark {
 
 /* ---------- qué es (acordeón + visual) ---------- */
 .about {
-  padding: 40px 0 140px;
+  padding: var(--section) 0;
 }
 .about__grid {
   display: grid;
@@ -679,7 +680,7 @@ mark {
     radial-gradient(60% 50% at 0% 60%, rgb(124 205 169 / 0.35) 0%, transparent 70%),
     linear-gradient(180deg, var(--verde) 0%, #2d6b56 100%);
   color: var(--crema);
-  padding: 112px 0 120px;
+  padding: clamp(96px, 9vw, 144px) 0;
   margin-inline: clamp(0px, 1vw, 16px);
   border-radius: 40px;
 }
@@ -912,7 +913,7 @@ mark {
 
 /* ---------- quién está detrás ---------- */
 .founder {
-  padding: 140px 0;
+  padding: var(--section) 0;
 }
 .founder__grid {
   display: grid;
@@ -1092,7 +1093,7 @@ mark {
 
 /* ---------- cierre (gradiente "Pulso" del manual) ---------- */
 .closing {
-  padding: 0 0 120px;
+  padding: 0 0 var(--section);
 }
 .closing__card {
   --grain: 0.4;
@@ -1233,7 +1234,7 @@ mark {
     margin-left: auto;
   }
   .founder {
-    padding: 88px 0;
+    padding: var(--section) 0;
   }
   .about {
     padding-bottom: 96px;
