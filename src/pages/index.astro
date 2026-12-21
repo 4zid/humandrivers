@@ -407,16 +407,37 @@ const features = [
         const DURATION = 6000;
         const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
         let idx = 0, timer;
-        const show = (n) => {
+        const show = (n, scroll = true) => {
           idx = (n + items.length) % items.length;
           items.forEach((it, i) => {
             it.classList.toggle('is-active', i === idx);
             it.querySelector('.feature__head').setAttribute('aria-expanded', String(i === idx));
           });
           mocks.forEach((m, i) => m.classList.toggle('is-active', i === idx));
+          if (scroll && mqSlides.matches) {
+            const track = items[0].parentElement;
+            const it = items[idx];
+            syncing = true;
+            track.scrollTo({ left: it.offsetLeft - track.offsetLeft - parseFloat(getComputedStyle(track).paddingLeft), behavior: reduce ? 'auto' : 'smooth' });
+            clearTimeout(syncT); syncT = setTimeout(() => (syncing = false), 700);
+          }
           clearTimeout(timer);
           if (!reduce) timer = setTimeout(() => show(idx + 1), DURATION);
         };
+        // En mobile el acordeón es un slider: al deslizar, la escena sigue a la slide visible
+        const mqSlides = matchMedia('(max-width: 560px)');
+        let syncing = false, syncT, scrollT;
+        const trackEl = items[0].parentElement;
+        trackEl.addEventListener('scroll', () => {
+          if (!mqSlides.matches || syncing) return;
+          clearTimeout(scrollT);
+          scrollT = setTimeout(() => {
+            const mid = trackEl.scrollLeft + trackEl.clientWidth / 2;
+            let best = 0, bd = Infinity;
+            items.forEach((it, i) => { const c = it.offsetLeft - trackEl.offsetLeft + it.offsetWidth / 2; const d = Math.abs(c - mid); if (d < bd) { bd = d; best = i; } });
+            if (best !== idx) show(best, false); else { clearTimeout(timer); if (!reduce) timer = setTimeout(() => show(idx + 1), DURATION); }
+          }, 120);
+        }, { passive: true });
         feat.style.setProperty('--dur', DURATION + 'ms');
         items.forEach((it, i) => it.querySelector('.feature__head').addEventListener('click', () => show(i)));
         new IntersectionObserver(([e], o) => { if (e.isIntersecting) { show(0); o.disconnect(); } }, { threshold: 0.4 }).observe(feat);

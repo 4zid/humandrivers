@@ -2291,3 +2291,122 @@ mark {
     padding-top: 118px;
   }
 }
+
+/* mobile: el hero entra completo en la pantalla visible (barras del navegador incluidas) */
+@media (max-width: 560px) {
+  .hero {
+    height: 100vh;
+    height: 100svh;
+    min-height: 600px;
+    padding: 96px 0 0;
+  }
+  .hero__scene {
+    width: clamp(640px, calc((100svh - 400px) * 2.33), 900px);
+  }
+  .hero__title {
+    font-size: 32px;
+    margin-bottom: 14px;
+  }
+  .hero__sub {
+    font-size: 15px;
+    line-height: 1.5;
+    margin-bottom: 22px;
+  }
+  /* el form vuelve a ser una sola píldora: ocupa la mitad de alto */
+  .hero .subscribe {
+    flex-direction: row;
+    border-radius: 999px;
+    width: 100%;
+  }
+  .hero .subscribe input {
+    padding: 0 6px 0 14px;
+    font-size: 15px;
+  }
+  .hero .subscribe .btn {
+    padding: 11px 16px;
+    font-size: 14px;
+  }
+}
+
+/* mobile: "Qué es" pasa de acordeón a slides deslizables */
+@media (max-width: 560px) {
+  .about .features {
+    display: flex;
+    gap: 12px;
+    margin-inline: -20px;
+    padding: 4px 20px 8px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 20px;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+  .about .features::-webkit-scrollbar {
+    display: none;
+  }
+  .about .feature {
+    flex: 0 0 84%;
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 0;
+    border-radius: 24px;
+    background: #fff;
+    box-shadow:
+      inset 0 0 0 1px var(--line),
+      0 24px 40px -32px rgb(33 76 62 / 0.45);
+    opacity: 0.55;
+    transform: scale(0.97);
+    transition:
+      opacity var(--t-slow) var(--ease),
+      transform var(--t-slow) var(--ease);
+  }
+  .about .feature.is-active {
+    opacity: 1;
+    transform: none;
+  }
+  .about .feature__head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 22px 22px 10px;
+    font-size: 19px;
+    line-height: 1.25;
+    color: var(--tinta);
+    pointer-events: none;
+  }
+  .about .feature__icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: var(--menta-clara, #b8edcb);
+    color: var(--verde);
+  }
+  .about .feature__icon svg {
+    width: 22px;
+    height: 22px;
+  }
+  .about .feature__body {
+    grid-template-rows: 1fr;
+    flex: 1;
+  }
+  .about .feature__body p {
+    opacity: 1;
+    transform: none;
+    padding: 0 22px 26px;
+    font-size: 15.5px;
+    line-height: 1.5;
+  }
+  .about .feature__progress {
+    left: 22px;
+    right: 22px;
+    bottom: 12px;
+    height: 3px;
+    border-radius: 3px;
+    background: var(--line);
+  }
+  .about .feature__progress span {
+    border-radius: 3px;
+  }
+}
