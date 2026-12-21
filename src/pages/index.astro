@@ -185,7 +185,6 @@ const features = [
       <section class="audience grainy" id="para-quien">
         <div class="wrap">
           <div class="audience__head">
-            <p class="eyebrow eyebrow--light reveal">Para quién es</p>
             <h2 class="h2 reveal">Si buscás tu primer trabajo, esto es para vos</h2>
           </div>
 
@@ -247,12 +246,21 @@ const features = [
       <!-- 6. QUIÉN ESTÁ DETRÁS -->
       <section class="founder" id="quien">
         <div class="wrap founder__grid">
-          <div class="founder__photo reveal grainy" aria-hidden="true">
-            <!-- TODO: reemplazar por la foto de Ignacio (pedida al cliente) -->
-            <span class="founder__mono">hd<span class="dot">.</span></span>
+          <div class="founder__visual reveal">
+            <div class="founder__photo grainy" aria-hidden="true">
+              <!-- TODO: reemplazar por la foto de Ignacio (pedida al cliente) -->
+              <span class="founder__mono">hd<span class="dot">.</span></span>
+            </div>
+            <div class="idcard">
+              <span class="idcard__icon"><Compass /></span>
+              <span class="idcard__text">
+                <strong>Ignacio Diorio</strong>
+                <span>Fundador de Human Drive</span>
+              </span>
+            </div>
           </div>
+
           <div class="founder__copy">
-            <p class="eyebrow eyebrow--dark reveal">Quién está detrás</p>
             <blockquote class="founder__quote reveal">
               “Sé lo que buscan las empresas, y hoy quiero ayudarte a dar tu primer paso, de persona a
               persona.”
@@ -261,10 +269,31 @@ const features = [
               Hace más de 15 años que trabajo en recursos humanos. Pasé por Accenture y Korn Ferry,
               seleccioné talento para empresas como Uber y Slack y cofundé TalentCross.
             </p>
-            <p class="founder__name reveal">
-              <strong>Ignacio Diorio</strong>
-              <span>Fundador de Human Drive</span>
-            </p>
+
+            <div class="creds reveal">
+              <div class="cred cred--stat">
+                <span class="cred__big">+15</span>
+                <span class="cred__label">años en recursos humanos</span>
+              </div>
+              <div class="cred cred--dark">
+                <span class="cred__title">Cofundador</span>
+                <span class="org org--light"><span class="org__mono" aria-hidden="true">TC</span>TalentCross</span>
+              </div>
+              <div class="cred">
+                <span class="cred__title">Pasó por</span>
+                <div class="cred__orgs">
+                  <span class="org"><svg class="org__mark" viewBox="0 0 24 24" aria-hidden="true"><path d="m.66 16.95 13.242-4.926L.66 6.852V0l22.68 9.132v5.682L.66 24Z"/></svg>Accenture</span>
+                  <span class="org"><span class="org__mono" aria-hidden="true">KF</span>Korn Ferry</span>
+                </div>
+              </div>
+              <div class="cred">
+                <span class="cred__title">Seleccionó talento para</span>
+                <div class="cred__orgs">
+                  <span class="org"><svg class="org__mark org__mark--wide" viewBox="0 7.6 24 8.8" role="img" aria-label="Uber"><path d="M0 7.97v4.958c0 1.867 1.302 3.101 3 3.101.826 0 1.562-.316 2.094-.87v.736H6.27V7.97H5.082v4.888c0 1.257-.85 2.106-1.947 2.106-1.11 0-1.946-.827-1.946-2.106V7.971H0zm7.44 0v7.925h1.13v-.725c.521.532 1.257.86 2.06.86a3.006 3.006 0 0 0 3.034-3.01 3.01 3.01 0 0 0-3.033-3.024 2.86 2.86 0 0 0-2.049.861V7.971H7.439zm9.869 2.038c-1.687 0-2.965 1.37-2.965 3 0 1.72 1.334 3.01 3.066 3.01 1.053 0 1.913-.463 2.49-1.233l-.826-.611c-.43.577-.996.847-1.664.847-.973 0-1.753-.7-1.912-1.64h4.697v-.373c0-1.72-1.222-3-2.886-3zm6.295.068c-.634 0-1.098.294-1.381.758v-.713h-1.131v5.774h1.142V12.61c0-.894.544-1.47 1.291-1.47H24v-1.065h-.396zm-6.319.928c.85 0 1.564.588 1.756 1.47H15.52c.203-.882.916-1.47 1.765-1.47zm-6.732.012c1.086 0 1.98.883 1.98 2.004a1.993 1.993 0 0 1-1.98 2.001A1.989 1.989 0 0 1 8.56 13.02a1.99 1.99 0 0 1 1.992-2.004z"/></svg></span>
+                  <span class="org"><svg class="org__mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.042 15.165a2.528 2.528 0 0 1-2.52 2.523A2.528 2.528 0 0 1 0 15.165a2.527 2.527 0 0 1 2.522-2.52h2.52v2.52zM6.313 15.165a2.527 2.527 0 0 1 2.521-2.52 2.527 2.527 0 0 1 2.521 2.52v6.313A2.528 2.528 0 0 1 8.834 24a2.528 2.528 0 0 1-2.521-2.522v-6.313zM8.834 5.042a2.528 2.528 0 0 1-2.521-2.52A2.528 2.528 0 0 1 8.834 0a2.528 2.528 0 0 1 2.521 2.522v2.52H8.834zM8.834 6.313a2.528 2.528 0 0 1 2.521 2.521 2.528 2.528 0 0 1-2.521 2.521H2.522A2.528 2.528 0 0 1 0 8.834a2.528 2.528 0 0 1 2.522-2.521h6.312zM18.956 8.834a2.528 2.528 0 0 1 2.522-2.521A2.528 2.528 0 0 1 24 8.834a2.528 2.528 0 0 1-2.522 2.521h-2.522V8.834zM17.688 8.834a2.528 2.528 0 0 1-2.523 2.521 2.527 2.527 0 0 1-2.52-2.521V2.522A2.527 2.527 0 0 1 15.165 0a2.528 2.528 0 0 1 2.523 2.522v6.312zM15.165 18.956a2.528 2.528 0 0 1 2.523 2.522A2.528 2.528 0 0 1 15.165 24a2.527 2.527 0 0 1-2.52-2.522v-2.522h2.52zM15.165 17.688a2.527 2.527 0 0 1-2.52-2.523 2.526 2.526 0 0 1 2.52-2.52h6.313A2.527 2.527 0 0 1 24 15.165a2.528 2.528 0 0 1-2.522 2.523h-6.313z"/></svg>Slack</span>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>

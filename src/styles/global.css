@@ -252,13 +252,13 @@ mark {
   background: rgb(254 250 237 / 0.1);
 }
 .hero__title {
-  font-size: clamp(40px, 6vw, 84px);
+  font-size: clamp(36px, 4.6vw, 64px);
   line-height: 1.12;
   letter-spacing: -0.045em;
   font-weight: 700;
   color: var(--verde);
-  margin: 0 0 32px;
-  max-width: 15ch;
+  margin: 0 0 28px;
+  max-width: 17ch;
 }
 .chip {
   display: inline-flex;
@@ -841,18 +841,21 @@ mark {
 
 /* ---------- quién está detrás ---------- */
 .founder {
-  padding: 120px 0;
+  padding: 140px 0;
 }
 .founder__grid {
   display: grid;
-  grid-template-columns: 0.8fr 1fr;
-  gap: 72px;
+  grid-template-columns: 0.85fr 1fr;
+  gap: clamp(40px, 6vw, 88px);
   align-items: center;
+}
+.founder__visual {
+  position: relative;
+  padding-bottom: 40px;
 }
 .founder__photo {
   aspect-ratio: 4 / 5;
-  border-radius: var(--radius-lg);
-  overflow: hidden;
+  border-radius: 40px;
   display: grid;
   place-items: center;
   background:
@@ -870,8 +873,47 @@ mark {
 .founder__mono .dot {
   color: var(--naranja);
 }
+.idcard {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  translate: -50% 0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 24px 14px 14px;
+  white-space: nowrap;
+  background: #fff;
+  border-radius: 22px;
+  box-shadow:
+    0 0 0 6px rgb(255 255 255 / 0.5),
+    0 30px 60px -30px rgb(33 76 62 / 0.55);
+  rotate: -2deg;
+}
+.idcard__icon {
+  width: 48px;
+  height: 48px;
+  padding: 6px;
+  border-radius: 14px;
+  background: var(--verde);
+}
+.idcard__icon svg {
+  width: 100%;
+  height: 100%;
+}
+.idcard__text {
+  display: grid;
+}
+.idcard__text strong {
+  font-size: 18px;
+  color: var(--verde);
+}
+.idcard__text span {
+  font-size: 14px;
+  opacity: 0.65;
+}
 .founder__quote {
-  margin: 0 0 28px;
+  margin: 0 0 24px;
   font-size: clamp(26px, 3vw, 38px);
   line-height: 1.15;
   letter-spacing: -0.025em;
@@ -879,21 +921,102 @@ mark {
   color: var(--verde);
   text-wrap: balance;
 }
-.founder__name {
+.creds {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 36px;
+}
+.cred {
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  margin: 28px 0 0;
-  padding-top: 24px;
-  border-top: 1px solid var(--line);
+  justify-content: space-between;
+  gap: 18px;
+  min-height: 132px;
+  padding: 20px;
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px var(--line);
+  transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease);
 }
-.founder__name strong {
-  font-size: 18px;
+.cred:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    inset 0 0 0 1px var(--line),
+    0 24px 40px -28px rgb(33 76 62 / 0.5);
+}
+.cred--stat {
+  background: var(--menta-clara);
+  box-shadow: none;
+}
+.cred--dark {
+  background: var(--verde);
+  color: var(--crema);
+  box-shadow: none;
+}
+.cred__big {
+  font-size: 56px;
+  line-height: 0.9;
+  font-weight: 700;
+  letter-spacing: -0.05em;
   color: var(--verde);
 }
-.founder__name span {
+.cred__label,
+.cred__title {
   font-size: 15px;
-  opacity: 0.65;
+  font-weight: 500;
+  color: rgb(30 27 34 / 0.65);
+}
+.cred--stat .cred__label {
+  color: var(--verde);
+}
+.cred--dark .cred__title {
+  color: var(--crema-80);
+}
+.cred__orgs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+.org {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--verde);
+}
+.org--light {
+  font-size: 22px;
+  color: var(--crema);
+}
+.org__mark {
+  width: 22px;
+  height: 22px;
+  fill: currentColor;
+}
+.org__mark--wide {
+  width: 54px;
+  height: 20px;
+}
+.org__mono {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  font-size: 11px;
+  letter-spacing: 0;
+  background: var(--verde);
+  color: var(--crema);
+}
+.org--light .org__mono {
+  width: 32px;
+  height: 32px;
+  font-size: 13px;
+  background: var(--naranja);
+  color: var(--tinta);
 }
 
 /* ---------- cierre ---------- */
@@ -1060,8 +1183,19 @@ mark {
 }
 
 @media (max-width: 960px) {
+  .founder__visual {
+    max-width: 360px;
+  }
   .founder__photo {
     aspect-ratio: 1;
-    max-width: 320px;
+  }
+}
+
+@media (max-width: 560px) {
+  .creds {
+    grid-template-columns: 1fr;
+  }
+  .cred {
+    min-height: 0;
   }
 }
