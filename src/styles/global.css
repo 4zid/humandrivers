@@ -996,99 +996,138 @@ mark {
 .creds {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  margin-top: 36px;
+  gap: 16px;
+  margin-top: 40px;
 }
 .cred {
+  position: relative;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 18px;
-  min-height: 132px;
-  padding: 20px;
-  border-radius: 22px;
-  background: #fff;
-  box-shadow: inset 0 0 0 1px var(--line);
+  gap: 40px;
+  min-height: 300px;
+  padding: 28px;
+  border-radius: 28px;
   transition: transform var(--t-slow) var(--ease), box-shadow var(--t-slow) var(--ease);
 }
+.cred > * {
+  position: relative;
+  z-index: 2;
+}
 .cred:hover {
-  transform: translateY(-3px);
-  box-shadow:
-    inset 0 0 0 1px var(--line),
-    0 24px 40px -28px rgb(33 76 62 / 0.5);
+  transform: translateY(-4px);
+  box-shadow: 0 30px 50px -32px rgb(33 76 62 / 0.55);
 }
-.cred--stat {
-  background: var(--menta-clara);
-  box-shadow: none;
-}
-.cred--dark {
-  background: var(--verde);
+/* gradiente "Pulso" del manual */
+.cred--pulso {
+  --grain: 0.38;
   color: var(--crema);
-  box-shadow: none;
+  background:
+    radial-gradient(70% 55% at 100% 100%, #ff6b3d 0%, rgb(255 107 61 / 0.45) 35%, transparent 72%),
+    radial-gradient(80% 60% at 0% 0%, rgb(124 205 169 / 0.28) 0%, transparent 70%),
+    linear-gradient(160deg, #2a5a49 0%, var(--verde) 45%, #1c4134 100%);
+}
+/* gradiente "Lavanda" del manual */
+.cred--lavanda {
+  --grain: 0.3;
+  color: var(--tinta);
+  background:
+    radial-gradient(60% 50% at 10% 35%, rgb(124 205 169 / 0.55) 0%, transparent 70%),
+    radial-gradient(55% 45% at 90% 90%, rgb(184 237 203 / 0.7) 0%, transparent 70%),
+    radial-gradient(60% 50% at 70% 50%, rgb(255 255 255 / 0.55) 0%, transparent 70%),
+    linear-gradient(170deg, #cbc6f2 0%, #d5c9fa 50%, #cfd3f3 100%);
 }
 .cred__big {
-  font-size: 56px;
-  line-height: 0.9;
+  font-size: clamp(64px, 6vw, 88px);
+  line-height: 0.85;
   font-weight: 700;
   letter-spacing: -0.05em;
-  color: var(--verde);
 }
-.cred__label,
-.cred__title {
-  font-size: 15px;
-  font-weight: 500;
-  color: rgb(30 27 34 / 0.65);
-}
-.cred--stat .cred__label {
-  color: var(--verde);
-}
-.cred--dark .cred__title {
-  color: var(--crema-80);
-}
-.cred__orgs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 16px;
-}
-.org {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 17px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  color: var(--verde);
-}
-.org--light {
-  font-size: 22px;
-  color: var(--crema);
-}
-.org__mark {
-  width: 22px;
-  height: 22px;
-  fill: currentColor;
-}
-.org__mark--wide {
-  width: 54px;
-  height: 20px;
-}
-.org__mono {
+.cred__mono {
   display: grid;
   place-items: center;
-  width: 26px;
-  height: 26px;
-  border-radius: 8px;
-  font-size: 11px;
-  letter-spacing: 0;
+  width: 64px;
+  height: 64px;
+  border-radius: 18px;
+  font-size: 22px;
+  font-weight: 700;
   background: var(--verde);
   color: var(--crema);
 }
-.org--light .org__mono {
-  width: 32px;
-  height: 32px;
-  font-size: 13px;
-  background: var(--naranja);
-  color: var(--tinta);
+.cred__foot {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.cred__foot strong {
+  font-size: 26px;
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.cred__foot span {
+  font-size: 17px;
+  opacity: 0.8;
+}
+
+/* ---------- ticker de logos ---------- */
+.ticker {
+  margin-top: clamp(72px, 8vw, 120px);
+  overflow: hidden;
+  -webkit-mask: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+  mask: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+}
+.ticker__track {
+  display: flex;
+  width: max-content;
+  animation: ticker 38s linear infinite;
+}
+.ticker__group {
+  display: flex;
+  align-items: center;
+  gap: clamp(56px, 7vw, 104px);
+  padding-right: clamp(56px, 7vw, 104px);
+}
+@keyframes ticker {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.logo-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: rgb(33 76 62 / 0.55);
+  white-space: nowrap;
+  transition: color var(--t-med) var(--ease);
+}
+.logo-item:hover {
+  color: var(--verde);
+}
+.logo-item__mark {
+  width: 26px;
+  height: 26px;
+  fill: currentColor;
+}
+.logo-item__uber {
+  width: 72px;
+  height: 26px;
+  fill: currentColor;
+}
+.logo-item__word {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+.logo-item__word--serif {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ticker__track {
+    animation: none;
+  }
 }
 
 /* ---------- cierre (gradiente "Pulso" del manual) ---------- */
@@ -1384,4 +1423,13 @@ mark {
 }
 .cursor.on-dark.is-text .cursor__ring {
   background: var(--crema);
+}
+@media (max-width: 560px) {
+  .cred {
+    min-height: 210px;
+    padding: 24px;
+  }
+  .logo-item__word {
+    font-size: 22px;
+  }
 }
