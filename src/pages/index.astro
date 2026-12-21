@@ -120,25 +120,51 @@ const features = [
       <!-- 2. QUÉ ES -->
       <section class="about" id="que-es">
         <div class="wrap about__grid" data-feature>
-          <div class="about__visual grainy reveal">
-            <img class="about__bg" src="/img/que-es.webp" alt="Ilustración: dos personas caminando juntas cuesta arriba hacia el sol" width="1200" height="1200" loading="lazy" />
+          <div class="about__visual grainy reveal" aria-hidden="true">
+            <!-- Escena 1: descubrir talentos, se expanden desde la brújula -->
+            <div class="scene scene--talent is-active" data-mock="0">
+              <svg class="talent__lines" viewBox="0 0 400 400" preserveAspectRatio="none">
+                <path d="M200 200 L92 104" /><path d="M200 200 L312 96" /><path d="M200 200 L84 300" /><path d="M200 200 L318 306" />
+              </svg>
+              <div class="talent__core"><Compass /></div>
+              <div class="talent__chip" style="--x:23%;--y:26%;--i:0"><span class="talent__ico"><svg viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></svg></span><i style="--w:56px"></i></div>
+              <div class="talent__chip" style="--x:78%;--y:24%;--i:1"><span class="talent__ico"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span><i style="--w:44px"></i></div>
+              <div class="talent__chip" style="--x:21%;--y:75%;--i:2"><span class="talent__ico"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><path d="M16 4.8a3.2 3.2 0 0 1 0 6.4M18 14.8c1.9.7 3 2.6 3 5.2"/></svg></span><i style="--w:50px"></i></div>
+              <div class="talent__chip talent__chip--found" style="--x:79%;--y:76%;--i:3"><span class="talent__ico"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg></span><i style="--w:62px"></i></div>
+            </div>
 
-            <!-- Mockups flotantes, uno por ítem -->
-            <div class="mock mock--talent is-active" data-mock="0" aria-hidden="true">
-              <div class="mock__compass"><Compass /></div>
-              <div class="mock__bars">
-                <span style="--w:92%"></span><span style="--w:70%"></span><span style="--w:48%"></span>
+            <!-- Escena 2: armado del CV -->
+            <div class="scene scene--cv" data-mock="1">
+              <div class="cv">
+                <div class="cv__head">
+                  <span class="cv__avatar"></span>
+                  <span class="cv__name"><i style="--w:70%"></i><i style="--w:42%"></i></span>
+                </div>
+                <div class="cv__block" style="--i:0"><b></b><i style="--w:100%"></i><i style="--w:88%"></i></div>
+                <div class="cv__block" style="--i:1"><b></b><i style="--w:94%"></i><i style="--w:72%"></i></div>
+                <div class="cv__tags" style="--i:2"><span></span><span></span><span></span></div>
+                <span class="cv__check"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+              </div>
+              <div class="cv__tool">
+                <span class="cv__cursor"></span>
               </div>
             </div>
-            <div class="mock mock--cv" data-mock="1" aria-hidden="true">
-              <div class="mock__cv-head"><span class="mock__avatar"></span><span class="mock__lines"><i style="--w:70%"></i><i style="--w:45%"></i></span></div>
-              <span class="mock__label">CV</span>
-              <div class="mock__lines mock__lines--body"><i style="--w:100%"></i><i style="--w:86%"></i><i style="--w:92%"></i><i style="--w:60%"></i></div>
-              <span class="mock__check">✓</span>
-            </div>
-            <div class="mock mock--duo" data-mock="2" aria-hidden="true">
-              <div class="mock__bubble"><span class="mock__avatar mock__avatar--a"></span><span class="mock__lines"><i style="--w:90%"></i><i style="--w:60%"></i></span></div>
-              <div class="mock__bubble mock__bubble--me"><span class="mock__lines"><i style="--w:80%"></i></span><span class="mock__avatar mock__avatar--b"></span></div>
+
+            <!-- Escena 3: conversación con el acompañante -->
+            <div class="scene scene--chat" data-mock="2">
+              <div class="chat">
+                <div class="chat__head">
+                  <span class="chat__avatars"><span class="chat__av chat__av--hd"><Compass /></span><span class="chat__av chat__av--b"></span></span>
+                  <span class="chat__title"><i style="--w:96px"></i><i style="--w:60px"></i></span>
+                  <span class="chat__live"></span>
+                </div>
+                <div class="chat__body">
+                  <div class="msg msg--in" style="--i:0"><span class="msg__typing"><b></b><b></b><b></b></span><span class="msg__bubble"><i style="--w:150px"></i><i style="--w:110px"></i></span></div>
+                  <div class="msg msg--out" style="--i:1"><span class="msg__typing"><b></b><b></b><b></b></span><span class="msg__bubble"><i style="--w:120px"></i></span></div>
+                  <div class="msg msg--in" style="--i:2"><span class="msg__typing"><b></b><b></b><b></b></span><span class="msg__bubble"><i style="--w:170px"></i><i style="--w:90px"></i></span></div>
+                  <div class="msg msg--out" style="--i:3"><span class="msg__typing"><b></b><b></b><b></b></span><span class="msg__bubble msg__bubble--accent"><i style="--w:70px"></i><span class="msg__heart"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span></span></div>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -234,11 +260,13 @@ const features = [
               <span class="founder__mono">hd<span class="dot">.</span></span>
             </div>
             <div class="idcard">
-              <span class="idcard__icon"><Compass /></span>
+              <!-- TODO: avatar con la foto de Ignacio -->
+              <span class="idcard__avatar" aria-hidden="true">ID</span>
               <span class="idcard__text">
                 <strong>Ignacio Diorio</strong>
                 <span>Fundador de Human Drive</span>
               </span>
+              <span class="idcard__icon" aria-hidden="true"><Compass /></span>
             </div>
           </div>
 
