@@ -1,5 +1,6 @@
 ---
-// Versión alternativa de la landing (/alternative y /alternative/es).
+// Landing oficial (/ y /es/). Antes era la versión alternativa; /alternative redirige acá.
+// La landing anterior quedó en src/components/Landing.astro (sin página), por si hay que recuperarla.
 // Usa los mismos textos que la landing principal: src/i18n/strings.ts.
 import '@fontsource-variable/dm-sans/opsz.css';
 import '../../styles/alternative.css';
@@ -12,7 +13,8 @@ import { strings, type Lang } from '../../i18n/strings';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = strings[lang];
-const paths = { en: '/alternative', es: '/alternative/es' };
+const paths = { en: '/', es: '/es/' };
+const site = 'https://humandrivers.vercel.app';
 
 // TODO: conectar el formulario (mismo pendiente que la landing principal). Vacío = no envía nada.
 const formAction = '';
@@ -40,24 +42,28 @@ const career = [
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <!-- versión de prueba: fuera de los buscadores -->
-    <meta name="robots" content="noindex" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{t.title}</title>
     <meta name="description" content={t.desc} />
     <meta name="theme-color" content="#214C3E" />
+    <link rel="canonical" href={`${site}${t.path}`} />
+    <link rel="alternate" hreflang="en" href={`${site}/`} />
+    <link rel="alternate" hreflang="es" href={`${site}/es/`} />
+    <link rel="alternate" hreflang="x-default" href={`${site}/`} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Human Drive" />
+    <meta property="og:locale" content={t.ogLocale} />
+    <meta property="og:url" content={`${site}${t.path}`} />
     <meta property="og:title" content={t.ogTitle} />
     <meta property="og:description" content={t.desc} />
-    <meta property="og:image" content="https://humandrivers.vercel.app/og.jpg" />
-    {lang === 'en' && (
-      <script is:inline>
-        // Mismo criterio que la landing principal: primero lo que eligió la persona, después el idioma del navegador.
-        (function () {
-          var m = /(?:^|;\s*)hd_lang=(en|es)/.exec(document.cookie);
-          if ((m ? m[1] : (navigator.language || '').slice(0, 2)) === 'es') location.replace('/alternative/es' + location.hash);
-        })();
-      </script>
-    )}
+    <meta property="og:image" content={`${site}/og.jpg`} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={t.ogAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={t.ogTitle} />
+    <meta name="twitter:description" content={t.desc} />
+    <meta name="twitter:image" content={`${site}/og.jpg`} />
   </head>
   <body>
     <header class="top">
