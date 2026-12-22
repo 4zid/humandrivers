@@ -3154,3 +3154,98 @@ mark {
 
 /* Input text optically centred: the bottom padding is larger to make room for the button ledge */
 .subscribe input { margin-bottom: -3px; padding-top: 1px; line-height: 1.2; }
+
+/* mobile: "Qué es" es una sola caja. Título, bajada, escena y slides viven en el mismo contenedor */
+@media (max-width: 560px) {
+  .about__grid {
+    background: #fff;
+    border-radius: 28px;
+    padding: 26px 20px 8px;
+    overflow: hidden;
+    box-shadow:
+      inset 0 0 0 1px var(--line),
+      0 40px 70px -50px rgb(33 76 62 / 0.5);
+  }
+  .about__copy .h2 {
+    font-size: 30px;
+  }
+  .about__lead {
+    margin-bottom: 20px;
+  }
+  .about__visual {
+    border-radius: 18px;
+    margin-bottom: 6px;
+    box-shadow: none;
+  }
+  .about .features {
+    gap: 40px;
+    margin-inline: -20px;
+    padding: 0 20px;
+    scroll-padding-inline: 20px;
+  }
+  .about .feature {
+    flex: 0 0 100%;
+    background: transparent;
+    box-shadow: none;
+    border-radius: 0;
+    overflow: visible;
+    transform: none;
+    opacity: 0;
+  }
+  .about .feature.is-active {
+    opacity: 1;
+  }
+  .about .feature__head {
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 0 8px;
+    font-size: 19px;
+  }
+  .about .feature__icon {
+    width: 36px;
+    height: 36px;
+    flex: none;
+  }
+  .about .feature__body p {
+    padding: 0 0 26px;
+  }
+  .about .feature__progress {
+    left: 0;
+    right: 0;
+    bottom: 14px;
+  }
+}
+
+/* mobile: títulos de "Para quién" más chicos para que tabs + card entren en pantalla */
+@media (max-width: 560px) {
+  .slide__text {
+    font-size: clamp(21px, 6vw, 24px);
+    line-height: 1.18;
+    margin-bottom: 18px;
+  }
+  .slider__card {
+    padding: 14px;
+  }
+  .slide {
+    gap: 14px;
+  }
+  .slide__copy {
+    padding: 4px 8px 10px;
+  }
+  .slide__tag {
+    margin-bottom: 12px;
+    font-size: 16px;
+  }
+  .slide__tag-icon {
+    width: 32px;
+    height: 32px;
+  }
+  .slide__art img {
+    aspect-ratio: 16 / 10;
+  }
+  .link-cta {
+    font-size: 16px;
+    padding-bottom: 6px;
+  }
+}
