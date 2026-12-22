@@ -459,25 +459,32 @@ const trustCos = [
           v.append(cl);
           it.prepend(v);
         });
-        // borde de progreso (mobile): recorre tab + cuello + card, empezando arriba al centro hacia la izquierda
+        // borde de progreso (mobile): dos trazos salen del centro izquierdo (arriba y abajo) y se juntan a la derecha
         const NS = 'http://www.w3.org/2000/svg';
         items.forEach((it) => {
           const svg = document.createElementNS(NS, 'svg');
           svg.setAttribute('class', 'feature__ring');
           svg.setAttribute('aria-hidden', 'true');
-          svg.innerHTML = '<path class="feature__ring-base" pathLength="1"/><path class="feature__ring-fill" pathLength="1"/>';
+          svg.innerHTML = '<path class="feature__ring-base"/><path class="feature__ring-base"/><path class="feature__ring-fill" pathLength="1"/><path class="feature__ring-fill" pathLength="1"/>';
           it.append(svg);
         });
-        const ringPath = (w, h) => {
-          const c = w / 2, r = 24, R = 19, T = -84, B = -22;
-          return `M${c},${T} H${c - 12} A${R},${R} 0 0 0 ${c - 31},${T + R} V${B - R} A${R},${R} 0 0 0 ${c - 12},${B} H${c - 11} V-14 A16,14 0 0 1 ${c - 28},0 H${r} A${r},${r} 0 0 0 0,${r} V${h - r} A${r},${r} 0 0 0 ${r},${h} H${w - r} A${r},${r} 0 0 0 ${w},${h - r} V${r} A${r},${r} 0 0 0 ${w - r},0 H${c + 28} A16,14 0 0 1 ${c + 11},-14 V${B} H${c + 12} A${R},${R} 0 0 0 ${c + 31},${B - R} V${T + R} A${R},${R} 0 0 0 ${c + 12},${T} Z`;
+        const half = (w, h, dir, inN, outN) => {
+          // dir -1: por arriba, 1: por abajo. inN/outN: hay cuello de entrada/salida
+          const r = 24, m = h / 2, n = 22, e = m + dir * n, s = dir < 0 ? 1 : 0;
+          const y0 = dir < 0 ? r : h - r, yc = dir < 0 ? 0 : h;
+          let d = inN ? `M-6,${m + dir * 10} A6,12 0 0 ${s} 0,${e}` : `M0,${m}`;
+          d += ` V${y0} A${r},${r} 0 0 ${s} ${r},${yc} H${w - r} A${r},${r} 0 0 ${s} ${w},${y0}`;
+          d += outN ? ` V${e} A6,12 0 0 ${s} ${w + 6},${m + dir * 10}` : ` V${m}`;
+          return d;
         };
-        const drawRings = () => items.forEach((it) => {
+        const drawRings = () => items.forEach((it, i) => {
           const w = it.offsetWidth, h = it.offsetHeight;
           if (!w) return;
           const svg = it.querySelector('.feature__ring');
-          svg.setAttribute('viewBox', `-2 -86 ${w + 4} ${h + 88}`);
-          svg.querySelectorAll('path').forEach((pa) => pa.setAttribute('d', ringPath(w, h)));
+          svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+          const inN = i > 0, outN = i < items.length - 1;
+          const ps = svg.querySelectorAll('path');
+          [-1, 1, -1, 1].forEach((dir, k) => ps[k].setAttribute('d', half(w, h, dir, inN, outN)));
         });
         new ResizeObserver(drawRings).observe(items[0]);
         drawRings();
