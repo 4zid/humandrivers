@@ -3155,52 +3155,63 @@ mark {
 /* Input text optically centred: the bottom padding is larger to make room for the button ledge */
 .subscribe input { margin-bottom: -3px; padding-top: 1px; line-height: 1.2; }
 
-/* mobile: "Qué es" es una sola caja. Título, bajada, escena y slides viven en el mismo contenedor */
+/* mobile: "Qué es" = título suelto + carrusel de cards separadas, cada una con su escena, título y texto */
+.feature__visual {
+  display: none;
+}
 @media (max-width: 560px) {
-  .about__grid {
-    background: #fff;
-    border-radius: 28px;
-    padding: 26px 20px 8px;
-    overflow: hidden;
-    box-shadow:
-      inset 0 0 0 1px var(--line),
-      0 40px 70px -50px rgb(33 76 62 / 0.5);
+  .about__grid > .about__visual {
+    display: none;
   }
   .about__copy .h2 {
     font-size: 30px;
   }
   .about__lead {
-    margin-bottom: 20px;
-  }
-  .about__visual {
-    border-radius: 18px;
-    margin-bottom: 6px;
-    box-shadow: none;
+    margin-bottom: 22px;
   }
   .about .features {
-    gap: 40px;
+    gap: 12px;
     margin-inline: -20px;
-    padding: 0 20px;
+    padding: 0 20px 36px;
+    margin-bottom: -36px;
     scroll-padding-inline: 20px;
   }
   .about .feature {
-    flex: 0 0 100%;
-    background: transparent;
-    box-shadow: none;
-    border-radius: 0;
-    overflow: visible;
-    transform: none;
-    opacity: 0;
+    flex: 0 0 84%;
+    padding: 10px;
+    border-radius: 24px;
+    background: #fff;
+    overflow: hidden;
+    box-shadow:
+      inset 0 0 0 1px var(--line),
+      0 24px 40px -30px rgb(33 76 62 / 0.45);
+    opacity: 0.6;
+    transform: scale(0.97);
   }
   .about .feature.is-active {
     opacity: 1;
+    transform: none;
+  }
+  .feature__visual {
+    display: block;
+    position: relative;
+    aspect-ratio: 1;
+    border-radius: 16px;
+    margin: 0;
+    box-shadow: none;
+  }
+  .feature__visual .prof,
+  .feature__visual .cv,
+  .feature__visual .route,
+  .feature__visual .chat {
+    width: 78%;
   }
   .about .feature__head {
     flex-direction: row;
     align-items: center;
     gap: 12px;
-    padding: 18px 0 8px;
-    font-size: 19px;
+    padding: 18px 10px 8px;
+    font-size: 18px;
   }
   .about .feature__icon {
     width: 36px;
@@ -3208,12 +3219,13 @@ mark {
     flex: none;
   }
   .about .feature__body p {
-    padding: 0 0 26px;
+    padding: 0 10px 30px;
+    font-size: 15px;
   }
   .about .feature__progress {
-    left: 0;
-    right: 0;
-    bottom: 14px;
+    left: 20px;
+    right: 20px;
+    bottom: 16px;
   }
 }
 
@@ -3256,5 +3268,35 @@ mark {
     font-size: clamp(20px, 6.7vw, 28px);
     line-height: 1.12;
     white-space: nowrap;
+  }
+}
+@media (max-width: 560px) {
+  /* la card que asoma ya muestra su escena; la animación corre al quedar activa */
+  .feature__visual .scene {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* mobile: ritmo vertical parejo entre secciones */
+@media (max-width: 560px) {
+  :root {
+    --section: 72px;
+  }
+  .about {
+    padding: 72px 0 64px;
+  }
+  .audience {
+    padding-top: 64px;
+    padding-bottom: 64px;
+  }
+  .founder {
+    padding: 72px 0 56px;
+  }
+  .ticker {
+    margin-top: 48px;
+  }
+  .finale {
+    margin-top: 56px;
   }
 }

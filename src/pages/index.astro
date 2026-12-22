@@ -447,6 +447,18 @@ const trustCos = [
       const feat = document.querySelector('[data-feature]');
       if (feat) {
         const items = [...feat.querySelectorAll('.feature')];
+        // cada card del carrusel mobile lleva su propia copia de la escena
+        items.forEach((it, i) => {
+          const src = feat.querySelector(`.about__visual [data-mock="${i}"]`);
+          if (!src) return;
+          const v = document.createElement('div');
+          v.className = 'feature__visual about__visual grainy';
+          v.setAttribute('aria-hidden', 'true');
+          const cl = src.cloneNode(true);
+          cl.classList.remove('is-active');
+          v.append(cl);
+          it.prepend(v);
+        });
         const mocks = [...feat.querySelectorAll('[data-mock]')];
         const DURATION = 6000;
         const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -457,7 +469,7 @@ const trustCos = [
             it.classList.toggle('is-active', i === idx);
             it.querySelector('.feature__head').setAttribute('aria-expanded', String(i === idx));
           });
-          mocks.forEach((m, i) => m.classList.toggle('is-active', i === idx));
+          mocks.forEach((m) => m.classList.toggle('is-active', +m.dataset.mock === idx));
           if (scroll && mqSlides.matches) {
             const track = items[0].parentElement;
             const it = items[idx];
