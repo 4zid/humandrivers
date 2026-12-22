@@ -3311,3 +3311,87 @@ mark {
     font-size: 16px;
   }
 }
+
+/* ---------- switch de idioma (EN / ES) ---------- */
+.nav__end {
+  margin-left: auto;
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.lang {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 3px;
+  border-radius: 12px;
+  background: rgb(33 76 62 / 0.07);
+  box-shadow: inset 0 0 0 1px rgb(33 76 62 / 0.06);
+}
+.lang__opt {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  min-width: 36px;
+  height: 30px;
+  padding: 0 8px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  color: rgb(33 76 62 / 0.55);
+  transition: color var(--t-med) var(--ease);
+}
+.lang__opt:hover {
+  color: var(--verde);
+}
+.lang__opt.is-on {
+  color: var(--verde);
+}
+.lang__knob {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 3px;
+  width: calc(50% - 3px);
+  border-radius: 9px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgb(33 76 62 / 0.12), 0 4px 10px -4px rgb(33 76 62 / 0.25);
+  transition: translate 0.5s var(--ease);
+}
+.lang:has(.lang__opt:last-of-type.is-on) .lang__knob {
+  translate: 100% 0;
+}
+/* al tocar, la perilla se desliza antes de navegar */
+.lang.is-going-es .lang__knob {
+  translate: 100% 0;
+}
+.lang.is-going-en .lang__knob {
+  translate: 0 0;
+}
+.lang.is-going-es .lang__opt[data-lang='es'],
+.lang.is-going-en .lang__opt[data-lang='en'] {
+  color: var(--verde);
+}
+.lang.is-going-es .lang__opt[data-lang='en'],
+.lang.is-going-en .lang__opt[data-lang='es'] {
+  color: rgb(33 76 62 / 0.55);
+}
+.lang__opt:focus-visible {
+  outline: 2px solid var(--verde);
+  outline-offset: 2px;
+}
+@media (max-width: 560px) {
+  .nav__end {
+    gap: 8px;
+  }
+  .lang__opt {
+    min-width: 32px;
+    height: 32px;
+    padding: 0 6px;
+    font-size: 12px;
+  }
+}
