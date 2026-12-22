@@ -3395,3 +3395,20 @@ mark {
     font-size: 12px;
   }
 }
+
+/* botón de la nav: sombra suave más corta para que no la recorte el contenedor de la barra */
+.nav .btn {
+  box-shadow:
+    0 var(--ledge) 0 var(--edge),
+    0 calc(var(--ledge) + 3px) 8px -5px rgb(30 27 34 / 0.32);
+}
+.nav .btn:hover {
+  box-shadow:
+    0 calc(var(--ledge) + 1px) 0 var(--edge),
+    0 calc(var(--ledge) + 4px) 9px -5px rgb(30 27 34 / 0.36);
+}
+.nav .btn:active {
+  box-shadow:
+    0 1px 0 var(--edge),
+    0 3px 6px -5px rgb(30 27 34 / 0.3);
+}
