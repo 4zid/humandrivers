@@ -369,7 +369,7 @@ mark {
   content: '';
   position: absolute;
   inset: -30% -10%;
-  cursor: pointer;
+  cursor: var(--cur-link, pointer);
 }
 .stop__dial,
 .stop__pulse {
@@ -620,7 +620,7 @@ mark {
   border-radius: 14px;
   font-size: 15px;
   border: 0;
-  cursor: pointer;
+  cursor: var(--cur-link, pointer);
   font-family: inherit;
   white-space: nowrap;
 }
@@ -699,7 +699,7 @@ mark {
   letter-spacing: -0.01em;
   text-align: left;
   color: rgb(30 27 34 / 0.4);
-  cursor: pointer;
+  cursor: var(--cur-link, pointer);
   transition: color var(--t-med) var(--ease);
 }
 .feature__head:hover,
@@ -1416,7 +1416,7 @@ mark {
   border-radius: 50%;
   background: transparent;
   color: var(--a-ink);
-  cursor: pointer;
+  cursor: var(--cur-link, pointer);
   transition: background-color var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);
 }
 .slider__arrow:active {
@@ -1443,7 +1443,7 @@ mark {
   height: 72px;
   border: 0;
   border-radius: 18px;
-  cursor: pointer;
+  cursor: var(--cur-link, pointer);
   color: var(--a-tab-ink);
   background: var(--a-tab-bg);
   box-shadow: inset 0 0 0 4px var(--a-tab-ring);
@@ -2062,9 +2062,6 @@ mark {
   *::after {
     transition-duration: 0.01ms !important;
   }
-  .cursor {
-    display: none;
-  }
 }
 
 /* ---------- responsive ---------- */
@@ -2159,81 +2156,20 @@ mark {
   }
 }
 
-/* ---------- cursor custom ---------- */
+/* ---------- cursor de marca: nativo vía CSS (sin JS, nunca se pierde) ---------- */
 @media (hover: hover) and (pointer: fine) {
-  .has-cursor,
-  .has-cursor * {
-    cursor: none !important;
+  :root {
+    --cur-link: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23B8EDCB' fill-opacity='.55' stroke='%23214C3E' stroke-opacity='.35' stroke-width='1.5'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23FF6B3D' stroke='%23FEFAED' stroke-width='1.5'/%3E%3C/svg%3E") 16 16, pointer;
   }
-  .has-cursor input,
-  .has-cursor textarea {
-    cursor: text !important;
+  html {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12' fill='none' stroke='%23FEFAED' stroke-width='3' opacity='.7'/%3E%3Ccircle cx='16' cy='16' r='12' fill='none' stroke='%23214C3E' stroke-opacity='.5' stroke-width='1.5'/%3E%3Ccircle cx='16' cy='16' r='4.5' fill='%23FF6B3D' stroke='%23FEFAED' stroke-width='1.5'/%3E%3C/svg%3E") 16 16, auto;
   }
-}
-.cursor {
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 999;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity var(--t-fast) var(--ease);
-}
-.cursor.is-visible {
-  opacity: 1;
-}
-.cursor__dot,
-.cursor__ring {
-  position: absolute;
-  top: 0;
-  left: 0;
-  border-radius: 50%;
-  translate: -50% -50%;
-}
-.cursor__dot {
-  width: 7px;
-  height: 7px;
-  background: var(--naranja);
-  /* borde crema: el punto no se pierde sobre botones o tabs naranjas */
-  box-shadow: 0 0 0 1.5px var(--crema);
-  transition: scale var(--t-fast) var(--ease), opacity var(--t-fast) var(--ease);
-}
-.cursor__ring {
-  width: 34px;
-  height: 34px;
-  border: 1.5px solid rgb(33 76 62 / 0.45);
-  transition:
-    width var(--t-med) var(--ease),
-    height var(--t-med) var(--ease),
-    background-color var(--t-med) var(--ease),
-    border-color var(--t-med) var(--ease),
-    scale 0.25s var(--ease),
-    opacity var(--t-fast) var(--ease);
-}
-.cursor.is-link .cursor__ring {
-  width: 56px;
-  height: 56px;
-  background: rgb(184 237 203 / 0.35);
-  border-color: rgb(33 76 62 / 0.2);
-}
-.cursor.is-link .cursor__dot {
-  scale: 0.6;
-}
-/* en campos de texto manda el cursor nativo (I-beam): el custom se desvanece para no duplicar */
-.cursor.is-text .cursor__ring,
-.cursor.is-text .cursor__dot {
-  opacity: 0;
-  scale: 0.6;
-}
-
-.cursor.is-down .cursor__ring {
-  scale: 0.82;
-}
-.cursor.on-dark .cursor__ring {
-  border-color: rgb(254 250 237 / 0.6);
-}
-.cursor.on-dark.is-link .cursor__ring {
-  background: rgb(254 250 237 / 0.14);
+  a, button, [role="tab"], label, summary, .co-tile {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23B8EDCB' fill-opacity='.55' stroke='%23214C3E' stroke-opacity='.35' stroke-width='1.5'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23FF6B3D' stroke='%23FEFAED' stroke-width='1.5'/%3E%3C/svg%3E") 16 16, pointer;
+  }
+  input, textarea {
+    cursor: text;
+  }
 }
 @media (max-width: 560px) {
   .cred {
