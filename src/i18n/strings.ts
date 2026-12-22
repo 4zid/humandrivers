@@ -42,6 +42,15 @@ export const strings = {
       { tag: 'Líderes', text: 'Líderes que quieren sumar perfiles clave en Estados Unidos, Canadá y Latam', alt: 'Ilustración: una persona con mochila mirando a lo lejos con binoculares' },
       { tag: 'Jóvenes', text: 'Jóvenes que quieren descubrir su vocación y dar sus primeros pasos laborales', alt: 'Ilustración: una persona recién egresada frente a un cruce de caminos' },
     ],
+    // Sección empresas: textos del doc "HumanDrives.com" del cliente (home + página de servicios)
+    bizTitle: 'Tech assists. Humans define.',
+    bizSub: 'Impulsamos tu crecimiento con liderazgo estratégico y talento auténtico.',
+    bizCta: 'Agenda tu diagnóstico gratis',
+    biz: [
+      { name: 'Fractional Practitioners', tag: 'Liderazgo senior sin la carga full-time', text: 'Ideal para startups y scale-ups que necesitan CFOs y CHROs expertos a demanda, con planes personalizados para impulsar tu negocio.' },
+      { name: 'Forward Deployed Recruiters', tag: 'Tu reclutador, en tu equipo, para todo el ciclo', text: 'Más que un proveedor externo, un aliado inmerso en tu cultura y procesos.' },
+      { name: 'Head Hunting', tag: 'Talento validado por ejecutivos para roles clave', text: 'Sourcing tecnológico junto con entrevista personalizada y validación de expertos CFO/CHRO.', sectors: ['Finanzas', 'Tecnología', 'Comercial'] },
+    ],
     founderRole: 'Fundador de Human Drive',
     quote: '“Sé lo que buscan las empresas y lo que necesita cada persona para dar su próximo paso.”',
     bio: (a: string, k: string, u: string, s: string, t: string) =>
@@ -93,6 +102,15 @@ export const strings = {
       { tag: 'Companies', text: 'Companies looking for talent vetted by people, not just by filters', alt: 'Illustration: a job interview with a resume on the table' },
       { tag: 'Leaders', text: 'Leaders who want to add key profiles in the US, Canada and Latin America', alt: 'Illustration: a person with a backpack looking into the distance through binoculars' },
       { tag: 'Young people', text: 'Young people who want to discover their calling and take their first career steps', alt: 'Illustration: a recent graduate standing at a crossroads' },
+    ],
+    // Companies section: copy from the client's "HumanDrives.com" doc (English version)
+    bizTitle: 'Tech assists. Humans define.',
+    bizSub: 'Talent acquisition and strategic leadership that put people first.',
+    bizCta: 'Book your free diagnostic',
+    biz: [
+      { name: 'Fractional Practitioners', tag: 'Senior leadership, without the full-time commitment', text: 'Ideal for startups and scale-ups that need expert CFOs and CHROs on demand, delivering tailored plans to drive your business forward.' },
+      { name: 'Forward Deployed Recruiters', tag: 'Your recruiter, embedded in your team, covering the full cycle', text: 'More than an external provider, a teammate fully aligned with your culture and processes.' },
+      { name: 'Head Hunting', tag: 'Executive-validated talent for key roles', text: 'Tech-powered sourcing combined with personalized interviews and CFO/CHRO expert validation.', sectors: ['Finance', 'Technology', 'Sales'] },
     ],
     founderRole: 'Founder of Human Drive',
     quote: '“I know what companies look for and what each person needs to take their next step.”',
