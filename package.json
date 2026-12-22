@@ -11,5 +11,8 @@
   "dependencies": {
     "@fontsource-variable/dm-sans": "^5.3.1",
     "astro": "^7.5.2"
+  },
+  "devDependencies": {
+    "wrangler": "^4.177.0"
   }
 }

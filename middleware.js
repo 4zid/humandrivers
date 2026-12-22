@@ -1,4 +1,5 @@
 // Vercel Routing Middleware: elige el idioma inicial según el país del visitante.
+// Si cambiás la lista de países, cambiala también en cloudflare/worker.js.
 // Prioridad: 1) lo que la persona eligió en el switch (cookie hd_lang), 2) país hispanohablante -> /es/, 3) inglés.
 export const config = { matcher: '/' };
 
