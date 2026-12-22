@@ -2996,3 +2996,112 @@ mark {
   background-size: 100% 100%;
   outline: none;
 }
+
+/* cartel al inicio del camino: el logo real va sobre el tablero vacío de la ilustración */
+.sign {
+  position: absolute;
+  left: 4.75%;
+  top: 87.5%;
+  width: 2.7%;
+  translate: -50% -50%;
+  rotate: -5deg;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+.sign__logo {
+  width: 100%;
+  height: auto;
+}
+
+/* ---------- logos del dock: apilados y torcidos; al hover se ordenan en fila ----------
+   El layout reserva siempre la fila ordenada; el apilado es solo transform,
+   así el dock no cambia de ancho y el logo no se escapa del puntero. */
+.proof__logos {
+  gap: 8px;
+}
+.co-tile {
+  --tilt: 0deg;
+  --stack: 0px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: #fff;
+  box-shadow:
+    0 0 0 2px var(--crema),
+    0 6px 14px -8px rgb(33 76 62 / 0.5);
+  transform: translateX(var(--stack)) rotate(var(--tilt));
+  text-decoration: none;
+  transition:
+    transform 0.75s var(--ease),
+    box-shadow 0.5s var(--ease);
+}
+.co-tile:nth-child(1) {
+  --stack: 17px;
+}
+.co-tile:nth-child(3) {
+  --stack: -17px;
+}
+.co-tile img {
+  width: 62%;
+  height: 62%;
+  display: block;
+}
+.co-tile__mono {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--bg);
+  color: var(--fg);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+/* hover sobre el grupo: se enderezan y se separan */
+.proof__logos:hover .co-tile,
+.proof__logos:focus-within .co-tile {
+  transform: none;
+}
+.proof__logos .co-tile:hover,
+.proof__logos .co-tile:focus-visible {
+  transform: translateY(-3px);
+  outline: none;
+  z-index: 2;
+}
+/* cartelito con el nombre */
+.co-tile::after {
+  content: attr(data-name);
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  translate: -50% 4px;
+  padding: 5px 9px;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--verde);
+  box-shadow: 0 8px 20px -10px rgb(30 27 34 / 0.45);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.35s var(--ease),
+    translate 0.45s var(--ease);
+}
+.co-tile:hover::after,
+.co-tile:focus-visible::after {
+  opacity: 1;
+  translate: -50% 0;
+}
+/* táctil: sin hover, quedan ordenadas */
+@media (hover: none) {
+  .co-tile {
+    transform: none;
+  }
+}

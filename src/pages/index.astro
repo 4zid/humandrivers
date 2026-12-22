@@ -57,6 +57,12 @@ const features = [
     icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3"/><circle cx="16.5" cy="9" r="2.5"/><path d="M3 20c0-3 2.2-5 5-5s5 2 5 5M14 15.2c.8-.3 1.6-.4 2.5-.4 2.5 0 4.5 1.8 4.5 4.5"/></svg>',
   },
 ];
+// Empresas del dock del hero. TODO: logos oficiales y URLs de ReiseHub y Kiin (pedidos a Lauti)
+const trustCos = [
+  { name: 'ReiseHub', mono: 'R', bg: '#D5C9FA', fg: '#214C3E', tilt: '-9deg', href: null, img: null },
+  { name: 'Kiin', mono: 'K', bg: '#B8EDCB', fg: '#214C3E', tilt: '6deg', href: null, img: null },
+  { name: 'TalentCross', mono: '', bg: '', fg: '', tilt: '-4deg', href: 'https://talentcross.it', img: '/img/talentcross-symbol.svg' },
+];
 ---
 <!doctype html>
 <html lang="es-AR">
@@ -116,6 +122,7 @@ const features = [
         <div class="hero__scene" data-journey>
           <img src="/img/hero-scene.webp" alt="" width="2400" height="1029" fetchpriority="high" />
           <span class="hero__ext" aria-hidden="true"><img src="/img/hero-scene.webp" alt="" width="2400" height="1029" /></span>
+          <span class="sign" aria-hidden="true"><Logo class="sign__logo" /></span>
           <div class="stop is-active" style="--x:14.25%;--y:87.4%;--w:10.6%;--lift:34%" data-stop>
             <span class="stop__pulse" aria-hidden="true"></span>
             <svg class="stop__dial" viewBox="0 0 200 200" aria-hidden="true"><path d="M8 100A92 92 0 0 0 192 100" fill="none" stroke="#214C3E" stroke-width="8" stroke-linecap="round"/><path d="M26 100A74 74 0 0 0 174 100" fill="none" stroke="#214C3E" stroke-width="2" stroke-dasharray="3 7"/><path d="M4 100h20M176 100h20M100 176v22" stroke="#214C3E" stroke-width="5" stroke-linecap="round"/></svg>
@@ -128,7 +135,7 @@ const features = [
             <span class="stop__badge" aria-hidden="true"><Compass /></span>
             <span class="stop__label"><span class="stop__num">2</span>Oportunidades</span>
           </div>
-          <div class="stop" style="--x:87.1%;--y:82.9%;--w:9.9%;--lift:6%" data-stop>
+          <div class="stop" style="--x:86.8%;--y:56.6%;--w:9.4%;--lift:6%" data-stop>
             <span class="stop__pulse" aria-hidden="true"></span>
             <svg class="stop__dial" viewBox="0 0 200 200" aria-hidden="true"><path d="M8 100A92 92 0 0 0 192 100" fill="none" stroke="#214C3E" stroke-width="8" stroke-linecap="round"/><path d="M26 100A74 74 0 0 0 174 100" fill="none" stroke="#214C3E" stroke-width="2" stroke-dasharray="3 7"/><path d="M4 100h20M176 100h20M100 176v22" stroke="#214C3E" stroke-width="5" stroke-linecap="round"/></svg>
             <span class="stop__badge" aria-hidden="true"><Compass /></span>
@@ -159,10 +166,20 @@ const features = [
           <span class="proof__dot" aria-hidden="true"></span>
           <span class="proof__text">Empresas que ya confían en nuestro criterio</span>
           <span class="proof__logos">
-            <!-- TODO: reemplazar por los logos oficiales de ReiseHub, Kiin y TalentCross -->
-            <span class="proof__logo">ReiseHub</span>
-            <span class="proof__logo">Kiin</span>
-            <span class="proof__logo">TalentCross</span>
+            {trustCos.map((c) => {
+              const Tag = c.href ? 'a' : 'span';
+              return (
+                <Tag
+                  class="co-tile"
+                  style={`--tilt:${c.tilt}`}
+                  {...(c.href ? { href: c.href, target: '_blank', rel: 'noopener' } : {})}
+                  aria-label={c.name}
+                  data-name={c.name}
+                >
+                  {c.img ? <img src={c.img} alt="" width="20" height="20" /> : <span class="co-tile__mono" style={`--bg:${c.bg};--fg:${c.fg}`}>{c.mono}</span>}
+                </Tag>
+              );
+            })}
           </span>
         </p>
       </section>
