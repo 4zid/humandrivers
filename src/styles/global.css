@@ -2831,3 +2831,146 @@ mark {
     border-radius: 14px;
   }
 }
+
+/* ---------- súper sección final: CTA + footer en una sola escena ----------
+   Fondo verde a todo el ancho, el CTA en el "cielo" y el camino de la ilustración
+   lleva a la bandera justo debajo del formulario. Logo, redes y legales cierran abajo. */
+.finale {
+  --grain: 0.3;
+  --finale-bg: #264c41;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  margin-top: var(--section);
+  border-radius: 40px 40px 0 0;
+  background: var(--finale-bg);
+  color: var(--crema-80);
+  font-size: 14px;
+}
+.finale .footer__bottom p {
+  margin: 0;
+}
+.finale__glow {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(50% 40% at 8% 0%, rgb(124 205 169 / 0.28) 0%, transparent 70%),
+    radial-gradient(40% 30% at 92% 4%, rgb(213 201 250 / 0.12) 0%, transparent 70%);
+}
+.finale__cta {
+  position: relative;
+  z-index: 3;
+  padding-top: clamp(88px, 10vw, 150px);
+  text-align: center;
+  color: var(--crema);
+}
+.finale__cta .closing__text {
+  margin-bottom: 36px;
+}
+.finale__land {
+  position: relative;
+  z-index: 1;
+  /* la ilustración sube por detrás del CTA: su cielo vacío es el fondo del texto */
+  /* la bandera del camino queda justo debajo del formulario */
+  margin: calc(-0.2 * min(100vw, 1760px)) auto 0;
+  aspect-ratio: 2400 / 1028;
+  width: min(100%, 1760px);
+}
+.finale__scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 100%;
+  -webkit-mask:
+    linear-gradient(180deg, transparent 0%, #000 14%, #000 82%, transparent 100%),
+    linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask:
+    linear-gradient(180deg, transparent 0%, #000 14%, #000 82%, transparent 100%) intersect,
+    linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
+}
+.finale__brand {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-block: 8px 20px;
+}
+.finale .footer__bottom {
+  position: relative;
+  z-index: 3;
+  border-top: 1px solid rgb(254 250 237 / 0.14);
+  padding: 16px 0 22px;
+}
+
+@media (max-width: 760px) {
+  .finale {
+    border-radius: 28px 28px 0 0;
+  }
+  .finale__land {
+    margin-top: -40px;
+    aspect-ratio: auto;
+    width: 100%;
+    height: 300px;
+  }
+  .finale__scene {
+    object-position: 46% 100%;
+    -webkit-mask: linear-gradient(180deg, transparent 0%, #000 14%, #000 82%, transparent 100%);
+    mask: linear-gradient(180deg, transparent 0%, #000 14%, #000 82%, transparent 100%);
+  }
+  .finale__brand {
+    flex-direction: column;
+    gap: 18px;
+    padding-bottom: 24px;
+  }
+}
+
+/* ---------- aparición con máscara (fotos y cards) ----------
+   Como en los sitios de estudios de arquitectura: una cortina descubre la pieza
+   de arriba hacia abajo mientras el contenido se asienta desde una escala apenas mayor.
+   Los -20% laterales dejan respirar sombras y anillos una vez abierta. */
+.mask {
+  --mask-ease: cubic-bezier(0.7, 0, 0.16, 1);
+  clip-path: inset(-20% -20% 100% -20%);
+  transform: scale(1.035);
+  transform-origin: 50% 0;
+  transition:
+    clip-path 1.5s var(--mask-ease) var(--d, 0ms),
+    transform 1.9s var(--ease) var(--d, 0ms);
+}
+.mask.is-in {
+  clip-path: inset(-20% -20% -20% -20%);
+  transform: none;
+}
+.finale__land.mask .finale__scene {
+  transform: scale(1.08);
+  transform-origin: 50% 70%;
+  transition: transform 2.4s var(--ease) var(--d, 0ms);
+}
+.finale__land.mask.is-in .finale__scene {
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mask,
+  .mask.is-in {
+    clip-path: none;
+    transform: none;
+    transition: none;
+  }
+}
+/* las credenciales conservan su hover después de aparecer */
+.cred.mask {
+  transition:
+    clip-path 1.5s var(--mask-ease) var(--d, 0ms),
+    transform var(--t-slow) var(--ease),
+    box-shadow var(--t-slow) var(--ease);
+}
+.cred.mask.is-in:hover {
+  transform: translateY(-4px);
+}

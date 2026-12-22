@@ -170,7 +170,7 @@ const features = [
       <!-- 2. QUÉ ES -->
       <section class="about" id="que-es">
         <div class="wrap about__grid" data-feature>
-          <div class="about__visual grainy reveal" aria-hidden="true">
+          <div class="about__visual grainy mask" aria-hidden="true">
             <!-- Escena 1: descubrir talentos, se expanden desde la brújula -->
             <div class="scene scene--talent is-active" data-mock="0">
               <div class="prof">
@@ -282,7 +282,7 @@ const features = [
               </button>
             </div>
 
-            <div class="slider__card">
+            <div class="slider__card mask">
               {paraQuien.map((c, i) => (
                 <article
                   role="tabpanel"
@@ -313,12 +313,12 @@ const features = [
       <!-- 6. QUIÉN ESTÁ DETRÁS -->
       <section class="founder" id="quien">
         <div class="wrap founder__grid">
-          <div class="founder__visual reveal">
-            <div class="founder__photo grainy" aria-hidden="true">
+          <div class="founder__visual">
+            <div class="founder__photo grainy mask" aria-hidden="true">
               <!-- TODO: reemplazar por la foto de Ignacio (pedida al cliente) -->
               <span class="founder__mono">hd<span class="dot">.</span></span>
             </div>
-            <div class="idcard">
+            <div class="idcard reveal" style="--d: 500ms">
               <!-- TODO: avatar con la foto de Ignacio -->
               <span class="idcard__avatar" aria-hidden="true">ID</span>
               <span class="idcard__text">
@@ -338,15 +338,15 @@ const features = [
               seleccioné talento para empresas como Uber y Slack y cofundé TalentCross.
             </p>
 
-            <div class="creds reveal">
-              <div class="cred cred--pulso grainy">
+            <div class="creds">
+              <div class="cred cred--pulso grainy mask" style="--d: 120ms">
                 <span class="cred__big">20</span>
                 <span class="cred__foot">
                   <strong>Años</strong>
                   <span>conectando personas con oportunidades</span>
                 </span>
               </div>
-              <div class="cred cred--lavanda grainy">
+              <div class="cred cred--lavanda grainy mask" style="--d: 280ms">
                 <span class="cred__mono cred__mono--logo"><img src="/img/talentcross-symbol.svg" alt="TalentCross" width="40" height="40" loading="lazy" /></span>
                 <span class="cred__foot">
                   <strong>Cofundador</strong>
@@ -364,42 +364,39 @@ const features = [
         </div>
       </section>
 
-      <!-- 7. CIERRE + CONTACTO -->
-      <section class="closing" id="contacto">
-        <div class="wrap">
-          <div class="closing__card grainy">
-            <Compass class="closing__compass" />
-            <h2 class="closing__title reveal">
-              <span>Tu drive ya está ahí.</span>
-              <span>Vamos a encontrarlo juntos</span>
-            </h2>
-            <p class="closing__text reveal">
-              Consultanos por programas y cupos disponibles. Del otro lado vas a encontrar a alguien
-              que te escucha.
-            </p>
-            <form class="subscribe subscribe--dark reveal" action={formAction} method="post" data-form>
-              <label class="sr-only" for="closing-email">Tu mail</label>
-              <input id="closing-email" name="email" type="email" placeholder="Tu mail" autocomplete="email" required />
-              <button type="submit" class="btn btn--light">
-                Quiero saber más
-                <span class="btn__arrow" aria-hidden="true">→</span>
-              </button>
-            </form>
-          </div>
-        </div>
-      </section>
     </main>
 
-    <footer class="footer grainy">
-      <div class="footer__stage">
-        <img class="footer__scene" src="/img/footer-scene.webp" alt="" width="2400" height="1029" loading="lazy" />
-        <div class="footer__center">
-          <a href="#" class="footer__brand" aria-label="Human Drive, volver arriba"><Logo tone="light" class="footer__logo" /></a>
-          <div class="footer__social">
-            <!-- TODO: URLs reales de LinkedIn e Instagram (pedidas al cliente) -->
-            <a class="footer__pill" href={linkedinHref} target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a>
-            <a class="footer__pill" href={instagramHref} target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="0.6" fill="currentColor"/></svg>Instagram</a>
-          </div>
+    <!-- 7. CIERRE + CONTACTO + FOOTER: una sola súper sección -->
+    <footer class="finale grainy" id="contacto">
+      <div class="finale__glow" aria-hidden="true"></div>
+      <div class="wrap finale__cta">
+        <Compass class="closing__compass" />
+        <h2 class="closing__title reveal">
+          <span>Tu drive ya está ahí.</span>
+          <span>Vamos a encontrarlo juntos</span>
+        </h2>
+        <p class="closing__text reveal">
+          Consultanos por programas y cupos disponibles. Del otro lado vas a encontrar a alguien
+          que te escucha.
+        </p>
+        <form class="subscribe subscribe--dark reveal" action={formAction} method="post" data-form>
+          <label class="sr-only" for="closing-email">Tu mail</label>
+          <input id="closing-email" name="email" type="email" placeholder="Tu mail" autocomplete="email" required />
+          <button type="submit" class="btn btn--light">
+            Quiero saber más
+            <span class="btn__arrow" aria-hidden="true">→</span>
+          </button>
+        </form>
+      </div>
+      <div class="finale__land mask">
+        <img class="finale__scene" src="/img/finale-scene.webp" alt="" width="2400" height="1028" loading="lazy" />
+      </div>
+      <div class="wrap finale__brand">
+        <a href="#" class="footer__brand" aria-label="Human Drive, volver arriba"><Logo tone="light" class="footer__logo" /></a>
+        <div class="footer__social">
+          <!-- TODO: URLs reales de LinkedIn e Instagram (pedidas al cliente) -->
+          <a class="footer__pill" href={linkedinHref} target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a>
+          <a class="footer__pill" href={instagramHref} target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="0.6" fill="currentColor"/></svg>Instagram</a>
         </div>
       </div>
       <div class="wrap footer__bottom">
@@ -409,7 +406,7 @@ const features = [
     </footer>
 
     <script>
-      const els = document.querySelectorAll('.reveal');
+      const els = document.querySelectorAll('.reveal, .mask');
       if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) {
         els.forEach((el) => el.classList.add('is-in'));
       } else {
@@ -519,7 +516,7 @@ const features = [
         const dot = c.querySelector('.cursor__dot'), ring = c.querySelector('.cursor__ring');
         let mx = -100, my = -100, rx = -100, ry = -100, last = null;
         const LIGHT = '.slider__card, .subscribe:not(.subscribe--dark), .idcard, .proof, .feature, .prof, .route, .chat';
-        const DARK = '.audience, .closing__card, .footer, .cred--pulso';
+        const DARK = '.audience, .finale, .cred--pulso';
         // Estado según el elemento bajo el puntero (se recalcula al mover y al scrollear)
         const sync = (t) => {
           if (!t || !t.closest) return;
