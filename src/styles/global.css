@@ -3300,3 +3300,94 @@ mark {
     margin-top: 56px;
   }
 }
+
+/* mobile: cada card de "Qué es" lleva su ícono conectado arriba (como "Para quién")
+   y el progreso es el borde que se va completando alrededor de tab + card */
+.feature__ring {
+  display: none;
+}
+@media (max-width: 560px) {
+  .about .features {
+    padding-top: 88px;
+  }
+  .about .feature {
+    position: relative;
+    overflow: visible;
+    box-shadow: 0 24px 40px -30px rgb(33 76 62 / 0.45);
+  }
+  .about .feature__icon {
+    position: absolute;
+    top: -79px;
+    left: 50%;
+    translate: -50% 0;
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    box-shadow: 0 0 0 5px #fff;
+  }
+  .about .feature__icon svg {
+    width: 26px;
+    height: 26px;
+  }
+  .about .feature::before,
+  .about .feature::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    translate: -50% 0;
+    background: #fff;
+    pointer-events: none;
+  }
+  .about .feature::before {
+    top: -23px;
+    width: 24px;
+    height: 10px;
+  }
+  .about .feature::after {
+    top: -14px;
+    width: 56px;
+    height: 14px;
+    -webkit-mask:
+      radial-gradient(circle 16px at 0 0, transparent 97%, #000) left / 50% 100% no-repeat,
+      radial-gradient(circle 16px at 100% 0, transparent 97%, #000) right / 50% 100% no-repeat;
+    mask:
+      radial-gradient(circle 16px at 0 0, transparent 97%, #000) left / 50% 100% no-repeat,
+      radial-gradient(circle 16px at 100% 0, transparent 97%, #000) right / 50% 100% no-repeat;
+  }
+  .about .feature__head {
+    padding: 18px 10px 8px;
+  }
+  .about .feature__progress {
+    display: none;
+  }
+  .feature__ring {
+    display: block;
+    position: absolute;
+    left: -2px;
+    top: -86px;
+    width: calc(100% + 4px);
+    height: calc(100% + 88px);
+    overflow: visible;
+    pointer-events: none;
+    z-index: 3;
+  }
+  .feature__ring path {
+    fill: none;
+    stroke-width: 1.5;
+    stroke-linejoin: round;
+  }
+  .feature__ring-base {
+    stroke: var(--line);
+  }
+  .feature__ring-fill {
+    stroke: var(--verde);
+    stroke-width: 2.5;
+    stroke-dasharray: 1 1;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset 0.4s var(--ease);
+  }
+  .about .feature.is-active .feature__ring-fill {
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset var(--dur, 6000ms) linear;
+  }
+}
