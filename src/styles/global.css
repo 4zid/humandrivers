@@ -3301,35 +3301,61 @@ mark {
   }
 }
 
-/* mobile: las cards de "Qué es" se conectan entre sí por el centro de sus lados (cuello curvo)
-   y el progreso es el borde: dos trazos salen del lado izquierdo, uno por arriba y otro por abajo,
-   y se juntan en el lado derecho, donde la conexión pasa a la card siguiente */
+/* mobile: cada card de "Qué es" lleva su ícono conectado arriba (como "Para quién")
+   y el progreso es el borde que se va completando alrededor de tab + card */
 .feature__ring {
   display: none;
 }
 @media (max-width: 560px) {
+  .about .features {
+    padding-top: 88px;
+  }
   .about .feature {
     position: relative;
     overflow: visible;
-    transform: none;
     box-shadow: 0 24px 40px -30px rgb(33 76 62 / 0.45);
   }
-  .about .feature:not(:last-child)::after {
+  .about .feature__icon {
+    position: absolute;
+    top: -79px;
+    left: 50%;
+    translate: -50% 0;
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    box-shadow: 0 0 0 5px #fff;
+  }
+  .about .feature__icon svg {
+    width: 26px;
+    height: 26px;
+  }
+  .about .feature::before,
+  .about .feature::after {
     content: '';
     position: absolute;
-    top: 50%;
-    right: -12px;
-    width: 12px;
-    height: 44px;
-    translate: 0 -50%;
+    left: 50%;
+    translate: -50% 0;
     background: #fff;
     pointer-events: none;
+  }
+  .about .feature::before {
+    top: -23px;
+    width: 24px;
+    height: 10px;
+  }
+  .about .feature::after {
+    top: -14px;
+    width: 56px;
+    height: 14px;
     -webkit-mask:
-      radial-gradient(ellipse 6px 12px at 50% 0, transparent 97%, #000) top / 100% 50% no-repeat,
-      radial-gradient(ellipse 6px 12px at 50% 100%, transparent 97%, #000) bottom / 100% 50% no-repeat;
+      radial-gradient(circle 16px at 0 0, transparent 97%, #000) left / 50% 100% no-repeat,
+      radial-gradient(circle 16px at 100% 0, transparent 97%, #000) right / 50% 100% no-repeat;
     mask:
-      radial-gradient(ellipse 6px 12px at 50% 0, transparent 97%, #000) top / 100% 50% no-repeat,
-      radial-gradient(ellipse 6px 12px at 50% 100%, transparent 97%, #000) bottom / 100% 50% no-repeat;
+      radial-gradient(circle 16px at 0 0, transparent 97%, #000) left / 50% 100% no-repeat,
+      radial-gradient(circle 16px at 100% 0, transparent 97%, #000) right / 50% 100% no-repeat;
+  }
+  .about .feature__head {
+    padding: 18px 10px 8px;
   }
   .about .feature__progress {
     display: none;
@@ -3337,9 +3363,10 @@ mark {
   .feature__ring {
     display: block;
     position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
+    left: -2px;
+    top: -86px;
+    width: calc(100% + 4px);
+    height: calc(100% + 88px);
     overflow: visible;
     pointer-events: none;
     z-index: 3;
@@ -3347,7 +3374,7 @@ mark {
   .feature__ring path {
     fill: none;
     stroke-width: 1.5;
-    stroke-linecap: round;
+    stroke-linejoin: round;
   }
   .feature__ring-base {
     stroke: var(--line);
