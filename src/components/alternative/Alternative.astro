@@ -25,7 +25,8 @@ const trust = [
   { name: 'ReiseHub', href: 'https://reisehub.ar/', img: '/img/reise-symbol.png', tile: '#1E1B22' },
   { name: 'TalentCross', href: 'https://talentcross.it', img: '/img/talentcross-symbol.svg', tile: '#fff' },
 ];
-const audience = ['companies', 'leaders', 'young'].map((art, i) => ({ ...t.cards[i], art }));
+// orden de las tarjetas: estudiantes, personas curiosas, padres
+const audience = ['young', 'leaders', 'companies'].map((art, i) => ({ ...t.cards[i], art }));
 const career = [
   { name: 'Accenture', href: 'https://www.accenture.com' },
   { name: 'Korn Ferry', href: 'https://www.kornferry.com' },
@@ -87,7 +88,7 @@ const career = [
       <section class="duo" id="inicio" data-theme="verde" data-scene>
         <div class="duo__pin">
           <h1 class="display" data-rise>
-            <Words text={t.h1} />{' '}<span class="hl"><Words text={t.h1Mark} from={6} /></span>
+            <Words text={t.h1} />{' '}<span class="hl"><Words text={t.h1Mark} from={t.h1.split(' ').length} /></span>
           </h1>
           <Scene>
             <path class="ln" d={line.drift} pathLength="1" data-draw data-from="0.15" data-to="1" data-head />
@@ -98,7 +99,7 @@ const career = [
           <form class="mail" action={formAction} method="post" data-form data-pass>
             <label class="sr-only" for="alt-email">{t.email}</label>
             <input id="alt-email" name="email" type="email" placeholder={t.email} autocomplete="email" required />
-            <button type="submit" class="pill pill--accent">{t.cta}</button>
+            <button type="submit" class="pill pill--accent">{t.ctaInterview}</button>
           </form>
           <div data-pass>
             <p class="note">{t.proof}</p>
@@ -116,9 +117,32 @@ const career = [
         </div>
       </section>
 
+      <section class="duo duo--biz" id="empresas" data-theme="verde" data-scene>
+        <div class="duo__pin">
+          <h2 class="display" data-rise><Words text={t.bizTitle} /></h2>
+          <Scene>
+            <path class="ln" d={line.calm} pathLength="1" data-draw data-from="0.05" data-to="0.95" data-head />
+          </Scene>
+        </div>
+        <div class="duo__flow">
+          <div data-pass>
+            <p class="big">{t.bizSub}</p>
+            <a class="pill pill--accent biz__cta" href="#contacto">{t.bizCta}</a>
+          </div>
+          {t.biz.map((b) => (
+            <div class="svc" data-pass>
+              <p class="name">{b.name}</p>
+              <p class="svc__tag">{b.tag}</p>
+              <p class="svc__text">{b.text}</p>
+              {b.sectors && <p class="svc__chips">{b.sectors.map((x) => <span>{x}</span>)}</p>}
+            </div>
+          ))}
+        </div>
+      </section>
+
       <section class="intro" id="que-es" data-theme="crema">
         <h2 class="display display--xl" data-rise><Words text={t.aboutTitle} /></h2>
-        <p class="big intro__lead" data-pass>{t.aboutLead}</p>
+        {t.aboutLead && <p class="big intro__lead" data-pass>{t.aboutLead}</p>}
       </section>
 
       <section class="duo duo--idea" data-theme="crema" data-scene>
@@ -159,6 +183,16 @@ const career = [
         <div class="duo__flow"><p class="big" data-pass>{t.features[2].text}</p></div>
       </section>
 
+      <section class="duo duo--idea" data-theme="crema" data-scene>
+        <div class="duo__pin">
+          <h3 class="display" data-rise><Words text={t.features[3].title} /></h3>
+          <Scene>
+            <path class="ln" d={line.drift} pathLength="1" data-draw data-from="0.05" data-to="0.95" data-head />
+          </Scene>
+        </div>
+        <div class="duo__flow"><p class="big" data-pass>{t.features[3].text}</p></div>
+      </section>
+
       <section class="intro" id="para-quien" data-theme="lavanda">
         <h2 class="display display--xl" data-rise><Words text={t.audienceTitle} /></h2>
       </section>
@@ -180,6 +214,29 @@ const career = [
           </div>
         </section>
       ))}
+
+      <section class="duo duo--steps" id="como-funciona" data-theme="crema" data-scene>
+        <div class="duo__pin">
+          <h2 class="display" data-rise><Words text={t.stepsTitle} /></h2>
+          <Scene>
+            <path class="ln ln--dots" d={line.wheelGhost} data-fade data-from="0.2" data-to="0.5" />
+            <path class="ln" d={line.wheel} pathLength="1" data-draw data-from="0" data-to="0.95" data-head />
+          </Scene>
+        </div>
+        <div class="duo__flow">
+          <ol class="steps" data-pass>
+            {t.steps.map((st, i) => (
+              <li><span class="steps__n">{String(i + 1).padStart(2, '0')}</span>{st}</li>
+            ))}
+          </ol>
+          <div data-pass>
+            <p class="note">{t.benefitsTitle}</p>
+            <ul class="steps steps--benefits">
+              {t.benefits.map((b) => <li><span class="steps__n" aria-hidden="true">✓</span>{b}</li>)}
+            </ul>
+          </div>
+        </div>
+      </section>
 
       <section class="duo duo--founder" id="quien" data-theme="crema" data-scene>
         <div class="duo__pin">
@@ -220,7 +277,7 @@ const career = [
             <form class="mail" action={formAction} method="post" data-form>
               <label class="sr-only" for="alt-email-2">{t.email}</label>
               <input id="alt-email-2" name="email" type="email" placeholder={t.email} autocomplete="email" required />
-              <button type="submit" class="pill pill--accent">{t.cta}</button>
+              <button type="submit" class="pill pill--accent">{t.ctaInterview}</button>
             </form>
           </div>
         </div>

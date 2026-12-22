@@ -202,3 +202,18 @@ ul { list-style: none; }
   .word > span, .hl { transition: none; }
   .cue svg { animation: none; }
 }
+
+/* ---------- empresas (B2B) y cómo funciona ---------- */
+.biz__cta { margin-top: 40px; }
+.svc { border-top: 1.5px solid var(--hair); padding-top: 26px; }
+.svc__tag { margin-top: 10px; font-size: clamp(19px, 1.5vw, 26px); font-weight: 600; color: var(--menta-clara, #B8EDCB); }
+[data-theme="crema"] .svc__tag, [data-theme="lavanda"] .svc__tag { color: var(--fg); }
+.svc__text { margin-top: 14px; font-size: clamp(18px, 1.35vw, 22px); line-height: 1.45; opacity: 0.82; max-width: 40ch; }
+.svc__chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+.svc__chips span { padding: 6px 14px; border: 1.5px solid var(--hair); border-radius: 99px; font-size: 15px; font-weight: 600; }
+.steps { list-style: none; padding: 0; margin: 0; border-top: 1.5px solid var(--hair); }
+.note + .steps { margin-top: 20px; }
+.steps li { display: flex; align-items: baseline; gap: 20px; padding: 20px 0; border-bottom: 1.5px solid var(--hair); font-size: clamp(22px, 2vw, 34px); font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; transition: padding-left 0.8s var(--ease), border-color 0.8s var(--ease); }
+.steps li:hover { padding-left: 18px; border-color: var(--fg); }
+.steps__n { flex: none; min-width: 2.2em; font-size: 0.6em; font-weight: 700; color: var(--naranja); letter-spacing: 0.02em; }
+.steps--benefits li { font-size: clamp(19px, 1.5vw, 26px); }
