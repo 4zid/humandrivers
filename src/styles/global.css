@@ -3215,3 +3215,6 @@ mark {
   padding-left: 0;
   border-left: 0;
 }
+
+/* Input text optically centred: the bottom padding is larger to make room for the button ledge */
+.subscribe input { margin-bottom: -3px; padding-top: 1px; line-height: 1.2; }
