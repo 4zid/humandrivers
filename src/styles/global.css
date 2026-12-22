@@ -1778,6 +1778,15 @@ mark {
   background: var(--verde);
   color: var(--crema);
 }
+.cred__mono--logo {
+  background: #fff;
+  box-shadow: 0 10px 24px -16px rgb(33 76 62 / 0.45);
+}
+.cred__mono--logo img {
+  width: 58%;
+  height: 58%;
+  display: block;
+}
 .cred__foot {
   display: flex;
   flex-direction: column;
