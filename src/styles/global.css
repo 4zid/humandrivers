@@ -3443,3 +3443,10 @@ mark {
     line-height: 1.12;
   }
 }
+
+/* barra comprimida: fondo casi opaco para que el contenido de atrás no compita con los links */
+.nav.is-scrolled .nav__inner {
+  background: rgb(254 250 237 / 0.96);
+  backdrop-filter: blur(22px) saturate(1.2);
+  -webkit-backdrop-filter: blur(22px) saturate(1.2);
+}
