@@ -3300,3 +3300,14 @@ mark {
     margin-top: 56px;
   }
 }
+
+/* iOS hace zoom al enfocar campos con texto < 16px */
+@media (max-width: 960px) {
+  input,
+  textarea,
+  select,
+  .subscribe input,
+  .hero .subscribe input {
+    font-size: 16px;
+  }
+}
