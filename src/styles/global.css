@@ -1601,9 +1601,11 @@ mark {
   overflow: hidden;
 }
 .slide__art img {
+  display: block;
   width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
+  object-position: center bottom;
   mix-blend-mode: multiply;
 }
 
