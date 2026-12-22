@@ -1,0 +1,243 @@
+---
+// Versión alternativa de la landing (/alternative y /alternative/es).
+// Usa los mismos textos que la landing principal: src/i18n/strings.ts.
+import '@fontsource-variable/dm-sans/opsz.css';
+import '../../styles/alternative.css';
+import Logo from '../Logo.astro';
+import Scene from './Scene.astro';
+import Words from './Words.astro';
+import * as line from './lines';
+import { strings, type Lang } from '../../i18n/strings';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = strings[lang];
+const paths = { en: '/alternative', es: '/alternative/es' };
+
+// TODO: conectar el formulario (mismo pendiente que la landing principal). Vacío = no envía nada.
+const formAction = '';
+// TODO: links reales del cliente
+const linkedinHref = '#';
+const instagramHref = '#';
+
+const trust = [
+  { name: 'Kiin', href: 'https://kiin.ai/es', img: '/img/kiin-symbol.png', tile: '#fff' },
+  { name: 'ReiseHub', href: 'https://reisehub.ar/', img: '/img/reise-symbol.png', tile: '#1E1B22' },
+  { name: 'TalentCross', href: 'https://talentcross.it', img: '/img/talentcross-symbol.svg', tile: '#fff' },
+];
+const audience = ['companies', 'leaders', 'young'].map((art, i) => ({ ...t.cards[i], art }));
+const career = [
+  { name: 'Accenture', href: 'https://www.accenture.com' },
+  { name: 'Korn Ferry', href: 'https://www.kornferry.com' },
+  { name: 'Uber', href: 'https://www.uber.com' },
+  { name: 'Slack', href: 'https://slack.com' },
+  { name: 'TalentCross', href: 'https://talentcross.it', note: t.cofounder },
+];
+---
+<!doctype html>
+<html lang={t.htmlLang} data-theme="verde">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- versión de prueba: fuera de los buscadores -->
+    <meta name="robots" content="noindex" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{t.title}</title>
+    <meta name="description" content={t.desc} />
+    <meta name="theme-color" content="#214C3E" />
+    <meta property="og:title" content={t.ogTitle} />
+    <meta property="og:description" content={t.desc} />
+    <meta property="og:image" content="https://humandrivers.vercel.app/og.jpg" />
+    {lang === 'en' && (
+      <script is:inline>
+        // Mismo criterio que la landing principal: primero lo que eligió la persona, después el idioma del navegador.
+        (function () {
+          var m = /(?:^|;\s*)hd_lang=(en|es)/.exec(document.cookie);
+          if ((m ? m[1] : (navigator.language || '').slice(0, 2)) === 'es') location.replace('/alternative/es' + location.hash);
+        })();
+      </script>
+    )}
+  </head>
+  <body>
+    <header class="top">
+      <a href="#top" class="mark" aria-label={t.navHome} data-mark><Logo tone="light" /></a>
+      <div class="top__end">
+        <nav class="top__links" aria-label={t.navSections}>
+          <a href="#que-es">{t.navAbout}</a>
+          <a href="#para-quien">{t.navAudience}</a>
+          <a href="#quien">{t.navFounder}</a>
+        </nav>
+        <div class="lang" role="group" aria-label={t.langLabel}>
+          {(['en', 'es'] as const).map((l) => (
+            <a href={paths[l]} lang={l} hreflang={l} data-lang={l} aria-current={l === lang ? 'true' : undefined}>{l.toUpperCase()}</a>
+          ))}
+        </div>
+        <a href="#contacto" class="pill top__cta">{t.cta}</a>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero" data-theme="verde" data-hero>
+        <svg class="hero__line" fill="none" aria-hidden="true"><path pathLength="1" /></svg>
+        <a class="cue" href="#inicio" aria-label={t.navAbout}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6.5 13.5 12 19l5.5-5.5" /></svg>
+        </a>
+      </section>
+
+      <section class="duo" id="inicio" data-theme="verde" data-scene>
+        <div class="duo__pin">
+          <h1 class="display" data-rise>
+            <Words text={t.h1} />{' '}<span class="hl"><Words text={t.h1Mark} from={6} /></span>
+          </h1>
+          <Scene>
+            <path class="ln" d={line.drift} pathLength="1" data-draw data-from="0.15" data-to="1" data-head />
+          </Scene>
+        </div>
+        <div class="duo__flow">
+          <p class="big" data-pass>{t.sub}</p>
+          <form class="mail" action={formAction} method="post" data-form data-pass>
+            <label class="sr-only" for="alt-email">{t.email}</label>
+            <input id="alt-email" name="email" type="email" placeholder={t.email} autocomplete="email" required />
+            <button type="submit" class="pill pill--accent">{t.cta}</button>
+          </form>
+          <div data-pass>
+            <p class="note">{t.proof}</p>
+            <ul class="rows">
+              {trust.map((c) => (
+                <li>
+                  <a href={c.href} target="_blank" rel="noopener">
+                    <span class="rows__tile" style={`background:${c.tile}`}><img src={c.img} alt="" width="26" height="26" loading="lazy" /></span>
+                    {c.name}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="intro" id="que-es" data-theme="crema">
+        <h2 class="display display--xl" data-rise><Words text={t.aboutTitle} /></h2>
+        <p class="big intro__lead" data-pass>{t.aboutLead}</p>
+      </section>
+
+      <section class="duo duo--idea" data-theme="crema" data-scene>
+        <div class="duo__pin">
+          <h3 class="display" data-rise><Words text={t.features[0].title} /></h3>
+          <Scene>
+            <path class="ln" d={line.impulse} pathLength="1" data-draw data-from="0.05" data-to="0.92" data-head />
+          </Scene>
+        </div>
+        <div class="duo__flow"><p class="big" data-pass>{t.features[0].text}</p></div>
+      </section>
+
+      <section class="duo duo--idea" data-theme="crema" data-scene>
+        <div class="duo__pin">
+          <h3 class="display" data-rise><Words text={t.features[1].title} /></h3>
+          <Scene>
+            <path class="ln ln--dots" d={line.wheelGhost} data-fade data-from="0.4" data-to="0.6" />
+            <g data-turn="150" style="transform-origin:720px 280px">
+              <circle class="ln ln--fg" cx="720" cy="280" r="44" pathLength="1" data-draw data-from="0.3" data-to="0.45" />
+              <path class="ln ln--fg" d="M676 280H520" pathLength="1" data-draw data-from="0.38" data-to="0.52" />
+              <path class="ln ln--fg" d="M764 280H920" pathLength="1" data-draw data-from="0.38" data-to="0.52" />
+              <path class="ln ln--fg" d="M720 324V480" pathLength="1" data-draw data-from="0.38" data-to="0.52" />
+            </g>
+            <path class="ln" d={line.wheel} pathLength="1" data-draw data-from="0" data-to="0.95" data-head />
+          </Scene>
+        </div>
+        <div class="duo__flow"><p class="big" data-pass>{t.features[1].text}</p></div>
+      </section>
+
+      <section class="duo duo--idea" data-theme="crema" data-scene>
+        <div class="duo__pin">
+          <h3 class="display" data-rise><Words text={t.features[2].title} /></h3>
+          <Scene>
+            <path class="ln ln--fg" d={line.strandB} pathLength="1" data-draw data-from="0.05" data-to="0.95" />
+            <path class="ln" d={line.strandA} pathLength="1" data-draw data-from="0.05" data-to="0.95" data-head />
+          </Scene>
+        </div>
+        <div class="duo__flow"><p class="big" data-pass>{t.features[2].text}</p></div>
+      </section>
+
+      <section class="intro" id="para-quien" data-theme="lavanda">
+        <h2 class="display display--xl" data-rise><Words text={t.audienceTitle} /></h2>
+      </section>
+
+      {audience.map((c) => (
+        <section class="who" data-theme="lavanda">
+          <div class="who__left">
+            <h3 class="display who__title" data-rise><Words text={c.tag} /></h3>
+            <figure class="who__panel" data-panel>
+              <img class="who__ink" src={`/img/alternative/${c.art}-ink.svg`} alt={c.alt} width="900" height="1200" loading="lazy" />
+              <img class="who__route" src={`/img/alternative/${c.art}-route.svg`} alt="" width="900" height="1200" loading="lazy" />
+            </figure>
+          </div>
+          <div class="who__right">
+            <div class="who__text">
+              <p class="big">{c.text}</p>
+              <a class="pill" href="#contacto">{t.cta}</a>
+            </div>
+          </div>
+        </section>
+      ))}
+
+      <section class="duo duo--founder" id="quien" data-theme="crema" data-scene>
+        <div class="duo__pin">
+          <blockquote class="display display--quote" data-rise><Words text={t.quote} /></blockquote>
+          <Scene>
+            <path class="ln" d={line.calm} pathLength="1" data-draw data-from="0.1" data-to="1" data-head />
+          </Scene>
+        </div>
+        <div class="duo__flow">
+          <div data-pass>
+            <p class="name">Ignacio Diorio</p>
+            <p class="note">{t.founderRole}</p>
+            <p class="big big--bio">{t.bio('Accenture', 'Korn Ferry', 'Uber', 'Slack', 'TalentCross')}</p>
+          </div>
+          <p class="years" data-pass><span class="years__n">20</span> <span class="years__t">{t.years.toLowerCase()} {t.yearsText}</span></p>
+          <ul class="rows" aria-label={t.ticker} data-pass>
+            {career.map((c) => (
+              <li><a href={c.href} target="_blank" rel="noopener">{c.name}{c.note && <span class="rows__note">{c.note}</span>}</a></li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section class="duo duo--end" id="contacto" data-theme="verde" data-scene>
+        <div class="duo__pin">
+          <h2 class="display" data-rise><Words text={t.closing1} /><br /><Words text={t.closing2} from={5} /></h2>
+          <Scene>
+            <g class="needle" data-needle style="transform-origin:720px 310px">
+              <path d="M720 186 748 310H692Z" fill="#FF6B3D" />
+              <path d="M720 434 748 310H692Z" fill="#FEFAED" />
+            </g>
+            <path class="ln" d={line.arrival} pathLength="1" data-draw data-from="0" data-to="0.8" data-head />
+          </Scene>
+        </div>
+        <div class="duo__flow">
+          <div data-pass>
+            <p class="big">{t.closingText}</p>
+            <form class="mail" action={formAction} method="post" data-form>
+              <label class="sr-only" for="alt-email-2">{t.email}</label>
+              <input id="alt-email-2" name="email" type="email" placeholder={t.email} autocomplete="email" required />
+              <button type="submit" class="pill pill--accent">{t.cta}</button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="outro" data-theme="verde" data-outro>
+      <div class="outro__info">
+        <p>{t.tagline}</p>
+        <p class="outro__social">
+          <a href={linkedinHref}>LinkedIn</a>
+          <a href={instagramHref}>Instagram</a>
+        </p>
+        <p>© 2026 Human Drive</p>
+      </div>
+    </footer>
+
+    <script src="../../scripts/alternative.ts"></script>
+  </body>
+</html>

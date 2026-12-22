@@ -1,0 +1,6 @@
+---
+// Título partido en palabras que suben desde una máscara. El texto real queda para lectores de pantalla.
+interface Props { text: string; from?: number }
+const { text, from = 0 } = Astro.props;
+---
+<span class="sr-only">{text}</span><span class="words" aria-hidden="true">{text.split(' ').map((w, i) => <Fragment><span class="word"><span style={`--i:${i + from}`}>{w}</span></span>{' '}</Fragment>)}</span>
