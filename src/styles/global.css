@@ -120,16 +120,24 @@ mark {
   -webkit-box-decoration-break: clone;
 }
 
-/* ---------- botones ---------- */
+/* ---------- botones ----------
+   Estilo "tecla": color plano + canto inferior sólido más oscuro que da volumen.
+   Al hacer hover sube apenas y el canto crece; al presionar se hunde. */
 .btn {
+  --ledge: 4px;
+  --edge: rgb(0 0 0 / 0.25);
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  padding: 16px 26px;
-  border-radius: 999px;
+  padding: 15px 24px;
+  border-radius: 14px;
   font-weight: 600;
   font-size: 16px;
+  line-height: 1.2;
   text-decoration: none;
+  box-shadow:
+    0 var(--ledge) 0 var(--edge),
+    0 calc(var(--ledge) + 8px) 18px -10px rgb(30 27 34 / 0.35);
   transition:
     transform var(--t-med) var(--ease),
     box-shadow var(--t-med) var(--ease),
@@ -138,11 +146,17 @@ mark {
   will-change: transform;
 }
 .btn:hover {
-  transform: translateY(-2px);
+  transform: translateY(-1px);
+  box-shadow:
+    0 calc(var(--ledge) + 1px) 0 var(--edge),
+    0 calc(var(--ledge) + 12px) 22px -10px rgb(30 27 34 / 0.38);
 }
 .btn:active {
-  transform: translateY(0) scale(0.97);
-  transition-duration: 0.2s;
+  transform: translateY(calc(var(--ledge) - 1px));
+  box-shadow:
+    0 1px 0 var(--edge),
+    0 4px 10px -8px rgb(30 27 34 / 0.3);
+  transition-duration: 0.12s;
 }
 .btn:focus-visible {
   outline: 3px solid var(--menta);
@@ -151,10 +165,10 @@ mark {
 .btn__arrow {
   display: inline-grid;
   place-items: center;
-  width: 28px;
-  height: 28px;
-  margin-right: -10px;
-  border-radius: 50%;
+  width: 26px;
+  height: 26px;
+  margin-right: -8px;
+  border-radius: 8px;
   background: rgb(255 255 255 / 0.18);
   transition: transform var(--t-med) var(--ease);
 }
@@ -162,18 +176,20 @@ mark {
   transform: translateX(3px);
 }
 .btn--accent {
+  --edge: #c4462a;
   background: var(--naranja);
   color: var(--tinta);
-  box-shadow: 0 10px 30px -12px rgb(255 107 61 / 0.7);
 }
 .btn--accent .btn__arrow {
   background: rgb(30 27 34 / 0.1);
 }
 .btn--dark {
+  --edge: #12302a;
   background: var(--verde);
   color: var(--crema);
 }
 .btn--light {
+  --edge: #cfc5a3;
   background: var(--crema);
   color: var(--verde);
 }
@@ -182,7 +198,9 @@ mark {
   color: var(--crema);
 }
 .btn--sm {
-  padding: 11px 18px;
+  --ledge: 3px;
+  padding: 10px 16px;
+  border-radius: 11px;
   font-size: 14px;
 }
 
@@ -568,10 +586,10 @@ mark {
   display: flex;
   gap: 6px;
   width: min(100%, 400px);
-  padding: 5px;
+  padding: 6px 6px 9px;
   transition: box-shadow var(--t-med) var(--ease), background-color var(--t-med) var(--ease);
   background: #fff;
-  border-radius: 999px;
+  border-radius: 20px;
   box-shadow:
     inset 0 0 0 1px var(--line),
     0 24px 50px -30px rgb(33 76 62 / 0.55);
@@ -597,6 +615,7 @@ mark {
 }
 .subscribe .btn {
   padding: 12px 20px;
+  border-radius: 14px;
   font-size: 15px;
   border: 0;
   cursor: pointer;
@@ -2081,7 +2100,7 @@ mark {
   }
   .subscribe {
     flex-direction: column;
-    border-radius: 24px;
+    border-radius: 20px;
   }
   .subscribe input {
     padding: 14px 16px;
@@ -2376,7 +2395,7 @@ mark {
   /* el form vuelve a ser una sola píldora: ocupa la mitad de alto */
   .hero .subscribe {
     flex-direction: row;
-    border-radius: 999px;
+    border-radius: 18px;
     width: 100%;
   }
   .hero .subscribe input {
@@ -2385,6 +2404,7 @@ mark {
   }
   .hero .subscribe .btn {
     padding: 11px 16px;
+    border-radius: 12px;
     font-size: 14px;
   }
 }
@@ -2487,7 +2507,7 @@ mark {
   /* cierre: el form también es una sola píldora, sin flecha */
   .subscribe--dark {
     flex-direction: row;
-    border-radius: 999px;
+    border-radius: 18px;
     width: 100%;
   }
   .subscribe--dark input {
@@ -2496,6 +2516,7 @@ mark {
   }
   .subscribe--dark .btn {
     padding: 11px 16px;
+    border-radius: 12px;
     font-size: 14px;
   }
   .subscribe--dark .btn__arrow {
