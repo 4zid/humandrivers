@@ -3249,3 +3249,12 @@ mark {
     padding-bottom: 6px;
   }
 }
+
+/* mobile: el título del cierre entra en dos líneas */
+@media (max-width: 560px) {
+  .closing__title {
+    font-size: clamp(20px, 6.7vw, 28px);
+    line-height: 1.12;
+    white-space: nowrap;
+  }
+}
