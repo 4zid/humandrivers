@@ -1,670 +1,305 @@
 ---
-import '@fontsource-variable/dm-sans';
-import '../styles/global.css';
+// Landing (/ y /es/). La versión anterior se puede recuperar desde el historial de git.
+// Textos en src/i18n/strings.ts.
+import '@fontsource-variable/dm-sans/opsz.css';
+import '../styles/landing.css';
 import Logo from './Logo.astro';
-import Compass from './Compass.astro';
+import Scene from './Scene.astro';
+import Words from './Words.astro';
+import * as line from './lines';
 import { strings, type Lang } from '../i18n/strings';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = strings[lang];
-const other: Lang = lang === 'en' ? 'es' : 'en';
+const paths = { en: '/', es: '/es/' };
+const site = 'https://humandrivers.vercel.app';
 
-// Contenido tomado tal cual del doc "[Human Driver] Web_Texto_Borrador".
-// Secciones sin datos (Programas, Resultados) quedan fuera hasta tener contenido real.
-const ctaHref = '#hero-email'; // los CTAs llevan al input de mail del hero
-// TODO: conectar el formulario del hero (p. ej. endpoint con Resend). Mientras esté vacío, no envía nada.
+// TODO: conectar el formulario (mismo pendiente que la landing principal). Vacío = no envía nada.
 const formAction = '';
 // TODO: links reales del cliente
 const linkedinHref = '#';
 const instagramHref = '#';
 
-const paraQuien = [
-  {
-    theme: 0,
-    img: '/img/card-1.webp',
-    alt: t.cards[0].alt,
-    text: t.cards[0].text,
-    tag: t.cards[0].tag,
-    icon: '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4v24" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M8 8h13l4 3.5-4 3.5H8z" fill="currentColor"/><path d="M24 16H11l-4 3.5 4 3.5h13z" fill="currentColor" opacity=".55"/></svg>',
-  },
-  {
-    theme: 1,
-    img: '/img/card-2.webp',
-    alt: t.cards[1].alt,
-    text: t.cards[1].text,
-    tag: t.cards[1].tag,
-    icon: '<svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6"><circle cx="9.5" cy="19.5" r="5.5"/><circle cx="22.5" cy="19.5" r="5.5"/><path d="M15 19.5h2M6 15l3-8h4l1 6M26 15l-3-8h-4l-1 6" stroke-linejoin="round"/></svg>',
-  },
-  {
-    theme: 2,
-    img: '/img/card-3.webp',
-    alt: t.cards[2].alt,
-    text: t.cards[2].text,
-    tag: t.cards[2].tag,
-    icon: '<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="11.5" cy="9" r="4.5" fill="currentColor"/><path d="M3 28c0-5.2 3.8-9 8.5-9s8.5 3.8 8.5 9z" fill="currentColor"/><circle cx="22.5" cy="14" r="3.2" fill="currentColor" opacity=".55"/><path d="M17 28c.3-4 2.6-7 5.5-7s5.2 3 5.5 7z" fill="currentColor" opacity=".55"/></svg>',
-  },
+const trust = [
+  { name: 'Kiin', href: 'https://kiin.ai/es', img: '/img/kiin-symbol.png', tile: '#fff' },
+  { name: 'ReiseHub', href: 'https://reisehub.ar/', img: '/img/reise-symbol.png', tile: '#1E1B22' },
+  { name: 'TalentCross', href: 'https://talentcross.it', img: '/img/talentcross-symbol.svg', tile: '#fff' },
 ];
-const bizIcons = [
-  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7.5" r="3.5"/><path d="M5 20c.8-3.6 3.6-6 7-6s6.2 2.4 7 6"/><path d="M12 14v3"/></svg>',
-  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3"/><circle cx="16.5" cy="9.5" r="2.5"/><path d="M2.5 19.5c.6-3 2.8-5 5.5-5s4.9 2 5.5 5M14 14.6c.8-.4 1.6-.6 2.5-.6 2.3 0 4.2 1.7 4.7 4.5"/></svg>',
-  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/><path d="m8.6 11 1.7 1.7 3.2-3.4"/></svg>',
-];
-// "Qué es": ítems armados solo con frases del doc (texto de "Qué es" + subtítulo del hero)
-const fIcons = [
-  // evaluaciones
-  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/><circle cx="12" cy="12" r="3.5"/></svg>',
-  // talleres y coaching
-  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3"/><circle cx="16.5" cy="9" r="2.5"/><path d="M3 20c0-3 2.2-5 5-5s5 2 5 5M14 15.2c.8-.3 1.6-.4 2.5-.4 2.5 0 4.5 1.8 4.5 4.5"/></svg>',
-  // orientación educativa y laboral
-  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg>',
-  // planificación de carrera
-  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h11l-2 3.5 2 3.5H5"/></svg>',
-];
-const features = t.features.map((f, i) => ({ ...f, icon: fIcons[i] }));
-// Empresas de la pastilla del hero
-const trustCos = [
-  { name: 'Kiin', tilt: '-9deg', href: 'https://kiin.ai/es', img: '/img/kiin-symbol.png', tile: '#fff' },
-  { name: 'ReiseHub', tilt: '6deg', href: 'https://reisehub.ar/', img: '/img/reise-symbol.png', tile: '#1E1B22' },
-  { name: 'TalentCross', tilt: '-4deg', href: 'https://talentcross.it', img: '/img/talentcross-symbol.svg', tile: '#fff' },
+// orden de las tarjetas: estudiantes, personas curiosas, padres
+const audience = ['young', 'leaders', 'companies'].map((art, i) => ({ ...t.cards[i], art }));
+const career = [
+  { name: 'Accenture', href: 'https://www.accenture.com' },
+  { name: 'Korn Ferry', href: 'https://www.kornferry.com' },
+  { name: 'Uber', href: 'https://www.uber.com' },
+  { name: 'Slack', href: 'https://slack.com' },
+  { name: 'TalentCross', href: 'https://talentcross.it', note: t.cofounder },
 ];
 ---
 <!doctype html>
-<html lang={t.htmlLang}>
+<html lang={t.htmlLang} data-theme="verde">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{t.title}</title>
-    <meta
-      name="description"
-      content={t.desc}
-    />
+    <meta name="description" content={t.desc} />
     <meta name="theme-color" content="#214C3E" />
-    <!-- preview para compartir (WhatsApp, LinkedIn, redes) -->
-    <link rel="canonical" href={`https://humandrivers.vercel.app${t.path}`} />
-    <link rel="alternate" hreflang="en" href="https://humandrivers.vercel.app/" />
-    <link rel="alternate" hreflang="es" href="https://humandrivers.vercel.app/es/" />
-    <link rel="alternate" hreflang="x-default" href="https://humandrivers.vercel.app/" />
+    <link rel="canonical" href={`${site}${t.path}`} />
+    <link rel="alternate" hreflang="en" href={`${site}/`} />
+    <link rel="alternate" hreflang="es" href={`${site}/es/`} />
+    <link rel="alternate" hreflang="x-default" href={`${site}/`} />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Human Drive" />
     <meta property="og:locale" content={t.ogLocale} />
-    <meta property="og:url" content={`https://humandrivers.vercel.app${t.path}`} />
+    <meta property="og:url" content={`${site}${t.path}`} />
     <meta property="og:title" content={t.ogTitle} />
     <meta property="og:description" content={t.desc} />
-    <meta property="og:image" content="https://humandrivers.vercel.app/og.jpg" />
+    <meta property="og:image" content={`${site}/og.jpg`} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={t.ogAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={t.ogTitle} />
     <meta name="twitter:description" content={t.desc} />
-    <meta name="twitter:image" content="https://humandrivers.vercel.app/og.jpg" />
+    <meta name="twitter:image" content={`${site}/og.jpg`} />
   </head>
   <body>
-    <svg class="grain-defs" aria-hidden="true" width="0" height="0">
-      <filter id="grain">
-        <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" stitchTiles="stitch" />
-        <feColorMatrix type="saturate" values="0" />
-      </filter>
-    </svg>
-
-    <header class="nav">
-      <div class="nav__inner">
-        <a href="#top" class="nav__logo" aria-label={t.navHome}>
-          <Logo class="logo" />
-          <Compass class="nav__compass" />
-        </a>
-        <nav class="nav__links" aria-label={t.navSections}>
+    <header class="top">
+      <a href="#top" class="mark" aria-label={t.navHome} data-mark><Logo tone="light" /></a>
+      <div class="top__end">
+        <nav class="top__links" aria-label={t.navSections}>
           <a href="#que-es">{t.navAbout}</a>
           <a href="#para-quien">{t.navAudience}</a>
           <a href="#quien">{t.navFounder}</a>
         </nav>
-        <div class="nav__end">
-          <div class="lang" role="group" aria-label={t.langLabel}>
-            <a href="/" class:list={['lang__opt', { 'is-on': lang === 'en' }]} hreflang="en" lang="en" data-lang="en" aria-current={lang === 'en' ? 'true' : undefined}>EN</a>
-            <a href="/es/" class:list={['lang__opt', { 'is-on': lang === 'es' }]} hreflang="es" lang="es" data-lang="es" aria-current={lang === 'es' ? 'true' : undefined}>ES</a>
-            <span class="lang__knob" aria-hidden="true"></span>
-          </div>
-          <a href={ctaHref} class="btn btn--dark btn--sm">{t.cta}</a>
+        <div class="lang" role="group" aria-label={t.langLabel}>
+          {(['en', 'es'] as const).map((l) => (
+            <a href={paths[l]} lang={l} hreflang={l} data-lang={l} aria-current={l === lang ? 'true' : undefined}>{l.toUpperCase()}</a>
+          ))}
         </div>
+        <a href="#contacto" class="pill top__cta">{t.cta}</a>
       </div>
     </header>
 
     <main id="top">
-      <!-- 1. HERO -->
-      <section class="hero">
-        <div class="hero__scene" data-journey>
-          <img src="/img/hero-scene.webp" alt="" width="2400" height="1029" fetchpriority="high" />
-          <span class="hero__ext" aria-hidden="true"><img src="/img/hero-scene.webp" alt="" width="2400" height="1029" /></span>
-          <div class="stop is-active" style="--x:14.25%;--y:87.4%;--w:10.6%;--lift:34%" data-stop>
-            <span class="stop__pulse" aria-hidden="true"></span>
-            <svg class="stop__dial" viewBox="0 0 200 200" aria-hidden="true"><path d="M8 100A92 92 0 0 0 192 100" fill="none" stroke="#214C3E" stroke-width="8" stroke-linecap="round"/><path d="M26 100A74 74 0 0 0 174 100" fill="none" stroke="#214C3E" stroke-width="2" stroke-dasharray="3 7"/><path d="M4 100h20M176 100h20M100 176v22" stroke="#214C3E" stroke-width="5" stroke-linecap="round"/></svg>
-            <span class="stop__badge" aria-hidden="true"><Compass /></span>
-            <span class="stop__label"><span class="stop__num">1</span>{t.stops[0]}</span>
-          </div>
-          <div class="stop" style="--x:37.04%;--y:80.8%;--w:8.4%;--lift:8%" data-stop>
-            <span class="stop__pulse" aria-hidden="true"></span>
-            <svg class="stop__dial" viewBox="0 0 200 200" aria-hidden="true"><path d="M8 100A92 92 0 0 0 192 100" fill="none" stroke="#214C3E" stroke-width="8" stroke-linecap="round"/><path d="M26 100A74 74 0 0 0 174 100" fill="none" stroke="#214C3E" stroke-width="2" stroke-dasharray="3 7"/><path d="M4 100h20M176 100h20M100 176v22" stroke="#214C3E" stroke-width="5" stroke-linecap="round"/></svg>
-            <span class="stop__badge" aria-hidden="true"><Compass /></span>
-            <span class="stop__label"><span class="stop__num">2</span>{t.stops[1]}</span>
-          </div>
-          <div class="stop" style="--x:86.8%;--y:56.6%;--w:9.4%;--lift:6%" data-stop>
-            <span class="stop__pulse" aria-hidden="true"></span>
-            <svg class="stop__dial" viewBox="0 0 200 200" aria-hidden="true"><path d="M8 100A92 92 0 0 0 192 100" fill="none" stroke="#214C3E" stroke-width="8" stroke-linecap="round"/><path d="M26 100A74 74 0 0 0 174 100" fill="none" stroke="#214C3E" stroke-width="2" stroke-dasharray="3 7"/><path d="M4 100h20M176 100h20M100 176v22" stroke="#214C3E" stroke-width="5" stroke-linecap="round"/></svg>
-            <span class="stop__badge" aria-hidden="true"><Compass /></span>
-            <span class="stop__label"><span class="stop__num">3</span>{t.stops[2]}</span>
-          </div>
-        </div>
-        <div class="wrap hero__center">
-          <p class="proof">
-            <span class="proof__text">{t.proof}</span>
-            <span class="proof__logos">
-              {trustCos.map((c) => {
-                const Tag = c.href ? 'a' : 'span';
-                return (
-                  <Tag
-                    class="co-tile"
-                    style={`--tilt:${c.tilt};--tile:${c.tile}`}
-                    {...(c.href ? { href: c.href, target: '_blank', rel: 'noopener' } : {})}
-                    aria-label={c.name}
-                    data-name={c.name}
-                  >
-                    <img src={c.img} alt="" width="20" height="20" />
-                  </Tag>
-                );
-              })}
-            </span>
-          </p>
-          <h1 class="hero__title reveal">
-            {t.h1}
-            <span class="chip chip--mark">
-              <Compass class="chip__icon chip__icon--compass" />
-              {t.h1Mark}
-            </span>
+      <section class="hero" data-theme="verde" data-hero>
+        <svg class="hero__line" fill="none" aria-hidden="true"><path pathLength="1" /></svg>
+        <a class="cue" href="#inicio" aria-label={t.navAbout}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6.5 13.5 12 19l5.5-5.5" /></svg>
+        </a>
+      </section>
+
+      <section class="duo" id="inicio" data-theme="verde" data-scene>
+        <div class="duo__pin">
+          <h1 class="display" data-rise>
+            <Words text={t.h1} />{' '}<span class="hl"><Words text={t.h1Mark} from={t.h1.split(' ').length} /></span>
           </h1>
-          <p class="hero__sub reveal">
-            {t.sub}
-          </p>
-          <form class="subscribe reveal" id="hero-form" action={formAction} method="post" data-form>
-            <label class="sr-only" for="hero-email">{t.email}</label>
-            <input id="hero-email" name="email" type="email" placeholder={t.email} autocomplete="email" required />
-            <button type="submit" class="btn btn--accent">
-              {t.ctaInterview}
-            </button>
+          <Scene>
+            <path class="ln" d={line.drift} pathLength="1" data-draw data-from="0.15" data-to="1" data-head />
+          </Scene>
+        </div>
+        <div class="duo__flow">
+          <p class="big" data-pass>{t.sub}</p>
+          <form class="mail" action={formAction} method="post" data-form data-pass>
+            <label class="sr-only" for="alt-email">{t.email}</label>
+            <input id="alt-email" name="email" type="email" placeholder={t.email} autocomplete="email" required />
+            <button type="submit" class="pill pill--accent">{t.ctaInterview}</button>
           </form>
+          <div data-pass>
+            <p class="note">{t.proof}</p>
+            <ul class="rows">
+              {trust.map((c) => (
+                <li>
+                  <a href={c.href} target="_blank" rel="noopener">
+                    <span class="rows__tile" style={`background:${c.tile}`}><img src={c.img} alt="" width="26" height="26" loading="lazy" /></span>
+                    {c.name}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </section>
 
-      <!-- 1b. EMPRESAS: sección para el nuevo cliente B2B (textos del doc HumanDrives.com) -->
-      <section class="biz grainy" id="empresas">
-        <div class="biz__glow" aria-hidden="true"></div>
-        <div class="wrap biz__inner">
-          <div class="biz__head">
-            <h2 class="biz__title reveal">{t.bizTitle}</h2>
-            <div class="biz__side reveal" style="--d:120ms">
-              <p class="biz__sub">{t.bizSub}</p>
-              <a class="btn btn--accent" href="#contacto">
-                {t.bizCta}
-                <span class="btn__arrow" aria-hidden="true">→</span>
-              </a>
+      <section class="duo duo--biz" id="empresas" data-theme="verde" data-scene>
+        <div class="duo__pin">
+          <h2 class="display" data-rise><Words text={t.bizTitle} /></h2>
+          <Scene>
+            <path class="ln" d={line.calm} pathLength="1" data-draw data-from="0.05" data-to="0.95" data-head />
+          </Scene>
+        </div>
+        <div class="duo__flow">
+          <div data-pass>
+            <p class="big">{t.bizSub}</p>
+            <a class="pill pill--accent biz__cta" href="#contacto">{t.bizCta}</a>
+          </div>
+          {t.biz.map((b) => (
+            <div class="svc" data-pass>
+              <p class="name">{b.name}</p>
+              <p class="svc__tag">{b.tag}</p>
+              <p class="svc__text">{b.text}</p>
+              {b.sectors && <p class="svc__chips">{b.sectors.map((x) => <span>{x}</span>)}</p>}
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section class="intro" id="que-es" data-theme="crema">
+        <h2 class="display display--xl" data-rise><Words text={t.aboutTitle} /></h2>
+        {t.aboutLead && <p class="big intro__lead" data-pass>{t.aboutLead}</p>}
+      </section>
+
+      <section class="duo duo--idea" data-theme="crema" data-scene>
+        <div class="duo__pin">
+          <h3 class="display" data-rise><Words text={t.features[0].title} /></h3>
+          <Scene>
+            <path class="ln" d={line.impulse} pathLength="1" data-draw data-from="0.05" data-to="0.92" data-head />
+          </Scene>
+        </div>
+        <div class="duo__flow"><p class="big" data-pass>{t.features[0].text}</p></div>
+      </section>
+
+      <section class="duo duo--idea" data-theme="crema" data-scene>
+        <div class="duo__pin">
+          <h3 class="display" data-rise><Words text={t.features[1].title} /></h3>
+          <Scene>
+            <path class="ln ln--dots" d={line.wheelGhost} data-fade data-from="0.4" data-to="0.6" />
+            <g data-turn="150" style="transform-origin:720px 280px">
+              <circle class="ln ln--fg" cx="720" cy="280" r="44" pathLength="1" data-draw data-from="0.3" data-to="0.45" />
+              <path class="ln ln--fg" d="M676 280H520" pathLength="1" data-draw data-from="0.38" data-to="0.52" />
+              <path class="ln ln--fg" d="M764 280H920" pathLength="1" data-draw data-from="0.38" data-to="0.52" />
+              <path class="ln ln--fg" d="M720 324V480" pathLength="1" data-draw data-from="0.38" data-to="0.52" />
+            </g>
+            <path class="ln" d={line.wheel} pathLength="1" data-draw data-from="0" data-to="0.95" data-head />
+          </Scene>
+        </div>
+        <div class="duo__flow"><p class="big" data-pass>{t.features[1].text}</p></div>
+      </section>
+
+      <section class="duo duo--idea" data-theme="crema" data-scene>
+        <div class="duo__pin">
+          <h3 class="display" data-rise><Words text={t.features[2].title} /></h3>
+          <Scene>
+            <path class="ln ln--fg" d={line.strandB} pathLength="1" data-draw data-from="0.05" data-to="0.95" />
+            <path class="ln" d={line.strandA} pathLength="1" data-draw data-from="0.05" data-to="0.95" data-head />
+          </Scene>
+        </div>
+        <div class="duo__flow"><p class="big" data-pass>{t.features[2].text}</p></div>
+      </section>
+
+      <section class="duo duo--idea" data-theme="crema" data-scene>
+        <div class="duo__pin">
+          <h3 class="display" data-rise><Words text={t.features[3].title} /></h3>
+          <Scene>
+            <path class="ln" d={line.drift} pathLength="1" data-draw data-from="0.05" data-to="0.95" data-head />
+          </Scene>
+        </div>
+        <div class="duo__flow"><p class="big" data-pass>{t.features[3].text}</p></div>
+      </section>
+
+      <section class="intro" id="para-quien" data-theme="lavanda">
+        <h2 class="display display--xl" data-rise><Words text={t.audienceTitle} /></h2>
+      </section>
+
+      {audience.map((c) => (
+        <section class="who" data-theme="lavanda">
+          <div class="who__left">
+            <h3 class="display who__title" data-rise><Words text={c.tag} /></h3>
+            <figure class="who__panel" data-panel>
+              <img class="who__ink" src={`/img/audience/${c.art}-ink.svg`} alt={c.alt} width="900" height="1200" loading="lazy" />
+              <img class="who__route" src={`/img/audience/${c.art}-route.svg`} alt="" width="900" height="1200" loading="lazy" />
+            </figure>
+          </div>
+          <div class="who__right">
+            <div class="who__text">
+              <p class="big">{c.text}</p>
+              <a class="pill" href="#contacto">{t.cta}</a>
             </div>
           </div>
-          <ul class="biz__grid" role="list">
-            {t.biz.map((b, i) => (
-              <li class="biz-card reveal" style={`--d:${120 + i * 110}ms`}>
-                <span class="biz-card__icon" aria-hidden="true"><Fragment set:html={bizIcons[i]} /></span>
-                <h3 class="biz-card__name">{b.name}</h3>
-                <p class="biz-card__tag">{b.tag}</p>
-                <p class="biz-card__text">{b.text}</p>
-                {b.sectors && (
-                  <p class="biz-card__chips">{b.sectors.map((x) => <span>{x}</span>)}</p>
-                )}
-              </li>
+        </section>
+      ))}
+
+      <section class="duo duo--steps" id="como-funciona" data-theme="crema" data-scene>
+        <div class="duo__pin">
+          <h2 class="display" data-rise><Words text={t.stepsTitle} /></h2>
+          <Scene>
+            <path class="ln ln--dots" d={line.wheelGhost} data-fade data-from="0.2" data-to="0.5" />
+            <path class="ln" d={line.wheel} pathLength="1" data-draw data-from="0" data-to="0.95" data-head />
+          </Scene>
+        </div>
+        <div class="duo__flow">
+          <ol class="steps" data-pass>
+            {t.steps.map((st, i) => (
+              <li><span class="steps__n">{String(i + 1).padStart(2, '0')}</span>{st}</li>
+            ))}
+          </ol>
+          <div data-pass>
+            <p class="note">{t.benefitsTitle}</p>
+            <ul class="steps steps--benefits">
+              {t.benefits.map((b) => <li><span class="steps__n" aria-hidden="true">✓</span>{b}</li>)}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="duo duo--founder" id="quien" data-theme="crema" data-scene>
+        <div class="duo__pin">
+          <blockquote class="display display--quote" data-rise><Words text={t.quote} /></blockquote>
+          <Scene>
+            <path class="ln" d={line.calm} pathLength="1" data-draw data-from="0.1" data-to="1" data-head />
+          </Scene>
+        </div>
+        <div class="duo__flow">
+          <div data-pass>
+            <p class="name">Ignacio Diorio</p>
+            <p class="note">{t.founderRole}</p>
+            <p class="big big--bio">{t.bio('Accenture', 'Korn Ferry', 'Uber', 'Slack', 'TalentCross')}</p>
+          </div>
+          <p class="years" data-pass><span class="years__n">20</span> <span class="years__t">{t.years.toLowerCase()} {t.yearsText}</span></p>
+          <ul class="rows" aria-label={t.ticker} data-pass>
+            {career.map((c) => (
+              <li><a href={c.href} target="_blank" rel="noopener">{c.name}{c.note && <span class="rows__note">{c.note}</span>}</a></li>
             ))}
           </ul>
         </div>
       </section>
 
-      <!-- 2. QUÉ ES -->
-      <section class="about" id="que-es">
-        <div class="wrap about__grid" data-feature>
-          <div class="about__visual grainy mask" aria-hidden="true">
-            <!-- Escena 1: descubrir talentos, se expanden desde la brújula -->
-            <div class="scene scene--talent is-active" data-mock="0">
-              <div class="prof">
-                <div class="prof__head">
-                  <span class="prof__av"><Compass /></span>
-                  <span class="prof__title"><i style="--w:64%"></i><i style="--w:38%"></i></span>
-                </div>
-                <div class="prof__row" style="--v:48%;--i:0"><span class="prof__ico"><svg viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></svg></span><span class="prof__bar"><span></span></span></div>
-                <div class="prof__row" style="--v:70%;--i:1"><span class="prof__ico"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span><span class="prof__bar"><span></span></span></div>
-                <div class="prof__row" style="--v:38%;--i:2"><span class="prof__ico"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><path d="M16 4.8a3.2 3.2 0 0 1 0 6.4M18 14.8c1.9.7 3 2.6 3 5.2"/></svg></span><span class="prof__bar"><span></span></span></div>
-                <div class="prof__row prof__row--found" style="--v:92%;--i:3"><span class="prof__ico"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg></span><span class="prof__bar"><span></span></span><span class="prof__spark"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg></span></div>
-              </div>
-            </div>
-
-            <!-- Escena 2: el volante. La IA traza la ruta (punteada), la persona la maneja (trazo + brújula) -->
-            <div class="scene scene--route" data-mock="2">
-              <div class="route">
-                <div class="route__head">
-                  <span class="route__av"><Compass /></span>
-                  <span class="route__title"><i style="--w:62%"></i><i style="--w:36%"></i></span>
-                  <span class="route__ai"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg></span>
-                </div>
-                <div class="route__map">
-                  <svg viewBox="0 0 200 120" aria-hidden="true">
-                    <path class="route__ghost" d="M16 100 C 52 100, 46 34, 96 42 S 150 102, 184 24" />
-                    <path class="route__line" pathLength="1" d="M16 100 C 52 100, 46 34, 96 42 S 150 102, 184 24" />
-                    <circle class="route__start" cx="16" cy="100" r="6" />
-                    <circle class="route__end" cx="184" cy="24" r="9" />
-                    <circle class="route__end-dot" cx="184" cy="24" r="3.5" />
-                  </svg>
-                  <span class="route__car"><Compass /></span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Escena 3: conversación con el acompañante -->
-            <div class="scene scene--chat" data-mock="1">
-              <div class="chat">
-                <div class="chat__head">
-                  <span class="chat__avatars"><span class="chat__av chat__av--hd"><Compass /></span><span class="chat__av chat__av--b"></span></span>
-                  <span class="chat__title"><i style="--w:96px"></i><i style="--w:60px"></i></span>
-                  <span class="chat__live"></span>
-                </div>
-                <div class="chat__body">
-                  <div class="msg msg--in" style="--i:0"><span class="msg__typing"><b></b><b></b><b></b></span><span class="msg__bubble"><i style="--w:150px"></i><i style="--w:110px"></i></span></div>
-                  <div class="msg msg--out" style="--i:1"><span class="msg__typing"><b></b><b></b><b></b></span><span class="msg__bubble"><i style="--w:120px"></i></span></div>
-                  <div class="msg msg--in" style="--i:2"><span class="msg__typing"><b></b><b></b><b></b></span><span class="msg__bubble"><i style="--w:170px"></i><i style="--w:90px"></i></span></div>
-                  <div class="msg msg--out" style="--i:3"><span class="msg__typing"><b></b><b></b><b></b></span><span class="msg__bubble msg__bubble--accent"><i style="--w:70px"></i><span class="msg__heart"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span></span></div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Escena 4: planificación, la ruta se arma paso a paso -->
-            <div class="scene scene--talent scene--plan" data-mock="3">
-              <div class="prof">
-                <div class="prof__head">
-                  <span class="prof__av"><Compass /></span>
-                  <span class="prof__title"><i style="--w:58%"></i><i style="--w:34%"></i></span>
-                </div>
-                <div class="prof__row" style="--v:100%;--i:0"><span class="prof__ico"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span class="prof__bar"><span></span></span></div>
-                <div class="prof__row" style="--v:100%;--i:1"><span class="prof__ico"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span class="prof__bar"><span></span></span></div>
-                <div class="prof__row" style="--v:64%;--i:2"><span class="prof__ico"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h10M4 17h7"/></svg></span><span class="prof__bar"><span></span></span></div>
-                <div class="prof__row prof__row--found" style="--v:86%;--i:3"><span class="prof__ico"><svg viewBox="0 0 24 24"><path d="M6 21V4M6 4h11l-2 3.5 2 3.5H6"/></svg></span><span class="prof__bar"><span></span></span><span class="prof__spark"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg></span></div>
-              </div>
-            </div>
-          </div>
-
-          <div class="about__copy">
-            <h2 class="h2 reveal">{t.aboutTitle}</h2>
-            {t.aboutLead && <p class="about__lead reveal">{t.aboutLead}</p>}
-
-            <div class="features reveal">
-              {features.map((f, i) => (
-                <div class={`feature${i === 0 ? ' is-active' : ''}`} data-item={i}>
-                  <button class="feature__head" type="button" aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`feat-${i}`}>
-                    <span class="feature__icon"><Fragment set:html={f.icon} /></span>
-                    {f.title}
-                  </button>
-                  <div class="feature__body" id={`feat-${i}`}>
-                    <p>{f.text}</p>
-                  </div>
-                  <span class="feature__progress"><span></span></span>
-                </div>
-              ))}
-            </div>
+      <section class="duo duo--end" id="contacto" data-theme="verde" data-scene>
+        <div class="duo__pin">
+          <h2 class="display" data-rise><Words text={t.closing1} /><br /><Words text={t.closing2} from={5} /></h2>
+          <Scene>
+            <g class="needle" data-needle style="transform-origin:720px 310px">
+              <path d="M720 186 748 310H692Z" fill="#FF6B3D" />
+              <path d="M720 434 748 310H692Z" fill="#FEFAED" />
+            </g>
+            <path class="ln" d={line.arrival} pathLength="1" data-draw data-from="0" data-to="0.8" data-head />
+          </Scene>
+        </div>
+        <div class="duo__flow">
+          <div data-pass>
+            <p class="big">{t.closingText}</p>
+            <form class="mail" action={formAction} method="post" data-form>
+              <label class="sr-only" for="alt-email-2">{t.email}</label>
+              <input id="alt-email-2" name="email" type="email" placeholder={t.email} autocomplete="email" required />
+              <button type="submit" class="pill pill--accent">{t.ctaInterview}</button>
+            </form>
           </div>
         </div>
       </section>
-
-      <!-- 3. PARA QUIÉN -->
-      <section class="audience grainy" id="para-quien" data-theme={paraQuien[0].theme}>
-        <div class="audience__bg" aria-hidden="true"><span data-bg="0"></span><span data-bg="1"></span><span data-bg="2"></span></div>
-        <div class="wrap">
-          <div class="audience__head">
-            <h2 class="h2 reveal">{t.audienceTitle}</h2>
-          </div>
-
-          <div class="slider reveal" data-slider>
-            <div class="slider__tabs">
-              <button class="slider__arrow" type="button" data-prev aria-label={t.prev}>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
-              </button>
-              <div class="slider__tablist" role="tablist" aria-label={t.situations}>
-                {paraQuien.map((c, i) => (
-                  <button
-                    class="slider__tab"
-                    type="button"
-                    role="tab"
-                    id={`tab-${i}`}
-                    aria-controls={`panel-${i}`}
-                    aria-selected={i === 0 ? 'true' : 'false'}
-                    tabindex={i === 0 ? 0 : -1}
-                    aria-label={c.tag}
-                    data-theme={c.theme}
-                  >
-                    <Fragment set:html={c.icon} />
-                  </button>
-                ))}
-              </div>
-              <button class="slider__arrow" type="button" data-next aria-label={t.next}>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
-              </button>
-            </div>
-
-            <div class="slider__card mask">
-              {paraQuien.map((c, i) => (
-                <article
-                  role="tabpanel"
-                  id={`panel-${i}`}
-                  aria-labelledby={`tab-${i}`}
-                  class:list={["slide", { "is-active": i === 0 }]} aria-hidden={i !== 0 ? "true" : "false"} inert={i !== 0}
-                >
-                  <div class="slide__copy">
-                    <p class="slide__tag">
-                      <span class="slide__tag-icon"><Fragment set:html={c.icon} /></span>
-                      {c.tag}
-                    </p>
-                    <p class="slide__text">{c.text}</p>
-                    <a href={ctaHref} class="link-cta">
-                      {t.cta} <span aria-hidden="true">→</span>
-                    </a>
-                  </div>
-                  <div class="slide__art">
-                    <img src={c.img} alt={c.alt} width="1200" height="900" loading="lazy" />
-                  </div>
-                </article>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 3b. CÓMO FUNCIONA (doc Career Design) -->
-      <section class="steps" id="como-funciona">
-        <div class="wrap steps__grid">
-          <div class="steps__side">
-            <h2 class="h2 reveal">{t.stepsTitle}</h2>
-            <div class="benefits grainy reveal" style="--d:120ms">
-              <h3 class="benefits__title">{t.benefitsTitle}</h3>
-              <ul class="benefits__list" role="list">
-                {t.benefits.map((b) => (
-                  <li>
-                    <span class="benefits__check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg></span>
-                    {b}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-          <ol class="steps__list" role="list">
-            {t.steps.map((st, i) => (
-              <li class="step reveal" style={`--d:${80 + i * 90}ms`}>
-                <span class="step__n">{String(i + 1).padStart(2, '0')}</span>
-                <p class="step__text">{st}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      <!-- 6. QUIÉN ESTÁ DETRÁS -->
-      <section class="founder" id="quien">
-        <div class="wrap founder__grid">
-          <div class="founder__visual">
-            <div class="founder__photo grainy mask" aria-hidden="true">
-              <!-- TODO: reemplazar por la foto de Ignacio (pedida al cliente) -->
-              <span class="founder__mono">hd<span class="dot">.</span></span>
-            </div>
-            <div class="idcard reveal" style="--d: 500ms">
-              <!-- TODO: avatar con la foto de Ignacio -->
-              <span class="idcard__avatar" aria-hidden="true">ID</span>
-              <span class="idcard__text">
-                <strong>Ignacio Diorio</strong>
-                <span>{t.founderRole}</span>
-              </span>
-              <span class="idcard__icon" aria-hidden="true"><Compass /></span>
-            </div>
-          </div>
-
-          <div class="founder__copy">
-            <blockquote class="founder__quote reveal">
-              {t.quote}
-            </blockquote>
-            <p class="body body--ink reveal">
-              <Fragment set:html={t.bio(
-                '<a class="co-link" href="https://www.accenture.com" target="_blank" rel="noopener">Accenture</a>',
-                '<a class="co-link" href="https://www.kornferry.com" target="_blank" rel="noopener">Korn Ferry</a>',
-                '<a class="co-link" href="https://www.uber.com" target="_blank" rel="noopener">Uber</a>',
-                '<a class="co-link" href="https://slack.com" target="_blank" rel="noopener">Slack</a>',
-                '<a class="co-link" href="https://talentcross.it" target="_blank" rel="noopener">TalentCross</a>'
-              )} />
-            </p>
-
-            <div class="creds">
-              <div class="cred cred--pulso grainy mask" style="--d: 120ms">
-                <span class="cred__big">20</span>
-                <span class="cred__foot">
-                  <strong>{t.years}</strong>
-                  <span>{t.yearsText}</span>
-                </span>
-              </div>
-              <div class="cred cred--lavanda grainy mask" style="--d: 280ms">
-                <span class="cred__mono cred__mono--logo"><img src="/img/talentcross-symbol.svg" alt="TalentCross" width="40" height="40" loading="lazy" /></span>
-                <span class="cred__foot">
-                  <strong>{t.cofounder}</strong>
-                  <span>TalentCross</span>
-                </span>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="ticker reveal" role="img" aria-label={t.ticker}>
-          <div class="ticker__track" aria-hidden="true">
-            <div class="ticker__group"><span class="logo-item"><svg class="logo-item__mark" viewBox="0 0 24 24" aria-hidden="true"><path d="m.66 16.95 13.242-4.926L.66 6.852V0l22.68 9.132v5.682L.66 24Z"/></svg><span class="logo-item__word">accenture</span></span><span class="logo-item"><span class="logo-item__word logo-item__word--serif">Korn Ferry</span></span><span class="logo-item"><svg class="logo-item__uber" viewBox="0 7.6 24 8.8" role="img" aria-label="Uber"><path d="M0 7.97v4.958c0 1.867 1.302 3.101 3 3.101.826 0 1.562-.316 2.094-.87v.736H6.27V7.97H5.082v4.888c0 1.257-.85 2.106-1.947 2.106-1.11 0-1.946-.827-1.946-2.106V7.971H0zm7.44 0v7.925h1.13v-.725c.521.532 1.257.86 2.06.86a3.006 3.006 0 0 0 3.034-3.01 3.01 3.01 0 0 0-3.033-3.024 2.86 2.86 0 0 0-2.049.861V7.971H7.439zm9.869 2.038c-1.687 0-2.965 1.37-2.965 3 0 1.72 1.334 3.01 3.066 3.01 1.053 0 1.913-.463 2.49-1.233l-.826-.611c-.43.577-.996.847-1.664.847-.973 0-1.753-.7-1.912-1.64h4.697v-.373c0-1.72-1.222-3-2.886-3zm6.295.068c-.634 0-1.098.294-1.381.758v-.713h-1.131v5.774h1.142V12.61c0-.894.544-1.47 1.291-1.47H24v-1.065h-.396zm-6.319.928c.85 0 1.564.588 1.756 1.47H15.52c.203-.882.916-1.47 1.765-1.47zm-6.732.012c1.086 0 1.98.883 1.98 2.004a1.993 1.993 0 0 1-1.98 2.001A1.989 1.989 0 0 1 8.56 13.02a1.99 1.99 0 0 1 1.992-2.004z"/></svg></span><span class="logo-item"><svg class="logo-item__mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.042 15.165a2.528 2.528 0 0 1-2.52 2.523A2.528 2.528 0 0 1 0 15.165a2.527 2.527 0 0 1 2.522-2.52h2.52v2.52zM6.313 15.165a2.527 2.527 0 0 1 2.521-2.52 2.527 2.527 0 0 1 2.521 2.52v6.313A2.528 2.528 0 0 1 8.834 24a2.528 2.528 0 0 1-2.521-2.522v-6.313zM8.834 5.042a2.528 2.528 0 0 1-2.521-2.52A2.528 2.528 0 0 1 8.834 0a2.528 2.528 0 0 1 2.521 2.522v2.52H8.834zM8.834 6.313a2.528 2.528 0 0 1 2.521 2.521 2.528 2.528 0 0 1-2.521 2.521H2.522A2.528 2.528 0 0 1 0 8.834a2.528 2.528 0 0 1 2.522-2.521h6.312zM18.956 8.834a2.528 2.528 0 0 1 2.522-2.521A2.528 2.528 0 0 1 24 8.834a2.528 2.528 0 0 1-2.522 2.521h-2.522V8.834zM17.688 8.834a2.528 2.528 0 0 1-2.523 2.521 2.527 2.527 0 0 1-2.52-2.521V2.522A2.527 2.527 0 0 1 15.165 0a2.528 2.528 0 0 1 2.523 2.522v6.312zM15.165 18.956a2.528 2.528 0 0 1 2.523 2.522A2.528 2.528 0 0 1 15.165 24a2.527 2.527 0 0 1-2.52-2.522v-2.522h2.52zM15.165 17.688a2.527 2.527 0 0 1-2.52-2.523 2.526 2.526 0 0 1 2.52-2.52h6.313A2.527 2.527 0 0 1 24 15.165a2.528 2.528 0 0 1-2.522 2.523h-6.313z"/></svg><span class="logo-item__word">slack</span></span><span class="logo-item"><span class="logo-item__word">TalentCross</span></span></div>
-            <div class="ticker__group"><span class="logo-item"><svg class="logo-item__mark" viewBox="0 0 24 24" aria-hidden="true"><path d="m.66 16.95 13.242-4.926L.66 6.852V0l22.68 9.132v5.682L.66 24Z"/></svg><span class="logo-item__word">accenture</span></span><span class="logo-item"><span class="logo-item__word logo-item__word--serif">Korn Ferry</span></span><span class="logo-item"><svg class="logo-item__uber" viewBox="0 7.6 24 8.8" role="img" aria-label="Uber"><path d="M0 7.97v4.958c0 1.867 1.302 3.101 3 3.101.826 0 1.562-.316 2.094-.87v.736H6.27V7.97H5.082v4.888c0 1.257-.85 2.106-1.947 2.106-1.11 0-1.946-.827-1.946-2.106V7.971H0zm7.44 0v7.925h1.13v-.725c.521.532 1.257.86 2.06.86a3.006 3.006 0 0 0 3.034-3.01 3.01 3.01 0 0 0-3.033-3.024 2.86 2.86 0 0 0-2.049.861V7.971H7.439zm9.869 2.038c-1.687 0-2.965 1.37-2.965 3 0 1.72 1.334 3.01 3.066 3.01 1.053 0 1.913-.463 2.49-1.233l-.826-.611c-.43.577-.996.847-1.664.847-.973 0-1.753-.7-1.912-1.64h4.697v-.373c0-1.72-1.222-3-2.886-3zm6.295.068c-.634 0-1.098.294-1.381.758v-.713h-1.131v5.774h1.142V12.61c0-.894.544-1.47 1.291-1.47H24v-1.065h-.396zm-6.319.928c.85 0 1.564.588 1.756 1.47H15.52c.203-.882.916-1.47 1.765-1.47zm-6.732.012c1.086 0 1.98.883 1.98 2.004a1.993 1.993 0 0 1-1.98 2.001A1.989 1.989 0 0 1 8.56 13.02a1.99 1.99 0 0 1 1.992-2.004z"/></svg></span><span class="logo-item"><svg class="logo-item__mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.042 15.165a2.528 2.528 0 0 1-2.52 2.523A2.528 2.528 0 0 1 0 15.165a2.527 2.527 0 0 1 2.522-2.52h2.52v2.52zM6.313 15.165a2.527 2.527 0 0 1 2.521-2.52 2.527 2.527 0 0 1 2.521 2.52v6.313A2.528 2.528 0 0 1 8.834 24a2.528 2.528 0 0 1-2.521-2.522v-6.313zM8.834 5.042a2.528 2.528 0 0 1-2.521-2.52A2.528 2.528 0 0 1 8.834 0a2.528 2.528 0 0 1 2.521 2.522v2.52H8.834zM8.834 6.313a2.528 2.528 0 0 1 2.521 2.521 2.528 2.528 0 0 1-2.521 2.521H2.522A2.528 2.528 0 0 1 0 8.834a2.528 2.528 0 0 1 2.522-2.521h6.312zM18.956 8.834a2.528 2.528 0 0 1 2.522-2.521A2.528 2.528 0 0 1 24 8.834a2.528 2.528 0 0 1-2.522 2.521h-2.522V8.834zM17.688 8.834a2.528 2.528 0 0 1-2.523 2.521 2.527 2.527 0 0 1-2.52-2.521V2.522A2.527 2.527 0 0 1 15.165 0a2.528 2.528 0 0 1 2.523 2.522v6.312zM15.165 18.956a2.528 2.528 0 0 1 2.523 2.522A2.528 2.528 0 0 1 15.165 24a2.527 2.527 0 0 1-2.52-2.522v-2.522h2.52zM15.165 17.688a2.527 2.527 0 0 1-2.52-2.523 2.526 2.526 0 0 1 2.52-2.52h6.313A2.527 2.527 0 0 1 24 15.165a2.528 2.528 0 0 1-2.522 2.523h-6.313z"/></svg><span class="logo-item__word">slack</span></span><span class="logo-item"><span class="logo-item__word">TalentCross</span></span></div>
-          </div>
-        </div>
-      </section>
-
     </main>
 
-    <!-- 7. CIERRE + CONTACTO + FOOTER: una sola súper sección -->
-    <footer class="finale grainy" id="contacto">
-      <div class="finale__glow" aria-hidden="true"></div>
-      <div class="wrap finale__cta">
-        <Compass class="closing__compass" />
-        <h2 class="closing__title reveal">
-          <span>{t.closing1}</span>
-          <span>{t.closing2}</span>
-        </h2>
-        <p class="closing__text reveal">
-          {t.closingText}
-        </p>
-        <form class="subscribe subscribe--dark reveal" action={formAction} method="post" data-form>
-          <label class="sr-only" for="closing-email">{t.email}</label>
-          <input id="closing-email" name="email" type="email" placeholder={t.email} autocomplete="email" required />
-          <button type="submit" class="btn btn--light">
-            {t.ctaInterview}
-            <span class="btn__arrow" aria-hidden="true">→</span>
-          </button>
-        </form>
-      </div>
-      <div class="finale__land mask">
-        <img class="finale__scene" src="/img/finale-scene.webp" alt="" width="2400" height="1028" loading="lazy" />
-      </div>
-      <div class="wrap finale__brand">
-        <a href="#" class="footer__brand" aria-label={t.backTop}><Logo tone="light" class="footer__logo" /></a>
-        <div class="footer__social">
-          <!-- TODO: URLs reales de LinkedIn e Instagram (pedidas al cliente) -->
-          <a class="footer__pill" href={linkedinHref} target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a>
-          <a class="footer__pill" href={instagramHref} target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="0.6" fill="currentColor"/></svg>Instagram</a>
-        </div>
-      </div>
-      <div class="wrap footer__bottom">
+    <footer class="outro" data-theme="verde" data-outro>
+      <div class="outro__info">
         <p>{t.tagline}</p>
-        <p class="footer__copy">© 2026 Human Drive</p>
+        <p class="outro__social">
+          <a href={linkedinHref}>LinkedIn</a>
+          <a href={instagramHref}>Instagram</a>
+        </p>
+        <p>© 2026 Human Drive</p>
       </div>
     </footer>
 
-    <script>
-      const els = document.querySelectorAll('.reveal, .mask');
-      if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        els.forEach((el) => el.classList.add('is-in'));
-      } else {
-        const io = new IntersectionObserver(
-          (entries) =>
-            entries.forEach((e) => {
-              if (e.isIntersecting) {
-                e.target.classList.add('is-in');
-                io.unobserve(e.target);
-              }
-            }),
-          { rootMargin: '0px 0px -8% 0px' }
-        );
-        els.forEach((el) => io.observe(el));
-      }
-      // Switch de idioma: recuerda la elección (la usa el middleware de geolocalización) y desliza la perilla antes de navegar
-      document.querySelectorAll('.lang__opt').forEach((a) =>
-        a.addEventListener('click', (e) => {
-          const l = a.dataset.lang;
-          document.cookie = `hd_lang=${l}; path=/; max-age=31536000; samesite=lax`;
-          try { localStorage.setItem('hd_lang', l); } catch {}
-          if (a.classList.contains('is-on') || e.metaKey || e.ctrlKey) return;
-          e.preventDefault();
-          a.closest('.lang').classList.add(`is-going-${l}`);
-          setTimeout(() => (location.href = a.href), 320);
-        })
-      );
-      document.querySelectorAll('[data-form]').forEach((form) =>
-        form.addEventListener('submit', (e) => {
-          // Sin endpoint configurado todavía: no enviamos nada.
-          if (!form.getAttribute('action')) e.preventDefault();
-        })
-      );
-      // Acordeón "Qué es" con autoplay
-      const feat = document.querySelector('[data-feature]');
-      if (feat) {
-        const items = [...feat.querySelectorAll('.feature')];
-        // cada card del carrusel mobile lleva su propia copia de la escena
-        items.forEach((it, i) => {
-          const src = feat.querySelector(`.about__visual [data-mock="${i}"]`);
-          if (!src) return;
-          const v = document.createElement('div');
-          v.className = 'feature__visual about__visual grainy';
-          v.setAttribute('aria-hidden', 'true');
-          const cl = src.cloneNode(true);
-          cl.classList.remove('is-active');
-          v.append(cl);
-          it.prepend(v);
-        });
-        const mocks = [...feat.querySelectorAll('[data-mock]')];
-        const DURATION = 6000;
-        const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-        let idx = 0, timer;
-        const show = (n, scroll = true) => {
-          idx = (n + items.length) % items.length;
-          items.forEach((it, i) => {
-            it.classList.toggle('is-active', i === idx);
-            it.querySelector('.feature__head').setAttribute('aria-expanded', String(i === idx));
-          });
-          mocks.forEach((m) => m.classList.toggle('is-active', +m.dataset.mock === idx));
-          if (scroll && mqSlides.matches) {
-            const track = items[0].parentElement;
-            const it = items[idx];
-            syncing = true;
-            track.scrollTo({ left: it.offsetLeft - track.offsetLeft - parseFloat(getComputedStyle(track).paddingLeft), behavior: reduce ? 'auto' : 'smooth' });
-            clearTimeout(syncT); syncT = setTimeout(() => (syncing = false), 700);
-          }
-          clearTimeout(timer);
-          if (!reduce) timer = setTimeout(() => show(idx + 1), DURATION);
-        };
-        // En mobile el acordeón es un slider: al deslizar, la escena sigue a la slide visible
-        const mqSlides = matchMedia('(max-width: 560px)');
-        let syncing = false, syncT, scrollT;
-        const trackEl = items[0].parentElement;
-        trackEl.addEventListener('scroll', () => {
-          if (!mqSlides.matches || syncing) return;
-          clearTimeout(scrollT);
-          scrollT = setTimeout(() => {
-            const mid = trackEl.scrollLeft + trackEl.clientWidth / 2;
-            let best = 0, bd = Infinity;
-            items.forEach((it, i) => { const c = it.offsetLeft - trackEl.offsetLeft + it.offsetWidth / 2; const d = Math.abs(c - mid); if (d < bd) { bd = d; best = i; } });
-            if (best !== idx) show(best, false); else { clearTimeout(timer); if (!reduce) timer = setTimeout(() => show(idx + 1), DURATION); }
-          }, 120);
-        }, { passive: true });
-        feat.style.setProperty('--dur', DURATION + 'ms');
-        items.forEach((it, i) => it.querySelector('.feature__head').addEventListener('click', () => show(i)));
-        new IntersectionObserver(([e], o) => { if (e.isIntersecting) { show(0); o.disconnect(); } }, { threshold: 0.4 }).observe(feat);
-      }
-
-      // Carrusel "Para quién"
-      const slider = document.querySelector('[data-slider]');
-      if (slider) {
-        const tabs = [...slider.querySelectorAll('[role="tab"]')];
-        const panels = [...slider.querySelectorAll('[role="tabpanel"]')];
-        let cur = 0;
-        const go = (n, focus) => {
-          cur = (n + tabs.length) % tabs.length;
-          tabs.forEach((t, i) => {
-            t.setAttribute('aria-selected', String(i === cur));
-            t.tabIndex = i === cur ? 0 : -1;
-          });
-          panels.forEach((p, i) => {
-            const on = i === cur;
-            p.classList.toggle('is-active', on);
-            p.setAttribute('aria-hidden', String(!on));
-            p.inert = !on;
-          });
-          slider.closest('.audience')?.setAttribute('data-theme', tabs[cur].dataset.theme ?? String(cur));
-          if (focus) tabs[cur].focus();
-        };
-        tabs.forEach((t, i) => {
-          t.addEventListener('click', () => go(i));
-          t.addEventListener('keydown', (e) => {
-            if (e.key === 'ArrowRight') go(cur + 1, true);
-            if (e.key === 'ArrowLeft') go(cur - 1, true);
-          });
-        });
-        slider.querySelector('[data-prev]').addEventListener('click', () => go(cur - 1));
-        slider.querySelector('[data-next]').addEventListener('click', () => go(cur + 1));
-      }
-
-
-      // Recorrido del hero: las plataformas se activan en secuencia
-      const journey = document.querySelector('[data-journey]');
-      if (journey) {
-        const stops = [...journey.querySelectorAll('[data-stop]')];
-        let s = 0, jt;
-        const reduceJ = matchMedia('(prefers-reduced-motion: reduce)').matches;
-        const activate = (n) => {
-          s = (n + stops.length) % stops.length;
-          stops.forEach((el, i) => el.classList.toggle('is-active', i === s));
-          pan();
-        };
-        // En mobile el paisaje no entra completo: la cámara se desliza hacia la etapa activa
-        const pan = () => {
-          const W = journey.offsetWidth, vw = document.documentElement.clientWidth;
-          const x = (parseFloat(stops[s].style.getPropertyValue('--x')) / 100) * W;
-          const p = Math.min(0, Math.max(vw - W, vw / 2 - x));
-          journey.style.setProperty('--pan', p.toFixed(1) + 'px');
-        };
-        pan();
-        addEventListener('resize', pan, { passive: true });
-        const loopJ = () => { clearInterval(jt); if (!reduceJ) jt = setInterval(() => activate(s + 1), 3200); };
-        stops.forEach((el, i) => {
-          el.addEventListener('pointerenter', () => { activate(i); clearInterval(jt); });
-          el.addEventListener('pointerleave', loopJ);
-        });
-        loopJ();
-      }
-
-      const nav = document.querySelector('.nav');
-      const onScroll = () => nav?.classList.toggle('is-scrolled', scrollY > 120);
-      addEventListener('scroll', onScroll, { passive: true });
-      onScroll();
-    </script>
+    <script src="../scripts/landing.ts"></script>
   </body>
 </html>

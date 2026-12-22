@@ -1,4 +1,4 @@
-// Movimiento de /alternative: una sola lectura del scroll, suavizada, mueve todo.
+// Movimiento de la landing: una sola lectura del scroll, suavizada, mueve todo.
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const wide = matchMedia('(min-width: 900px)');
 const root = document.documentElement;
