@@ -2974,3 +2974,25 @@ mark {
 .cred.mask.is-in:hover {
   transform: translateY(-4px);
 }
+
+/* ---------- links a empresas en la bio: subrayado menta que se llena al hover ---------- */
+.co-link {
+  color: var(--verde);
+  font-weight: 600;
+  text-decoration: none;
+  padding: 0 0.12em;
+  margin: 0 -0.12em;
+  border-radius: 4px;
+  background-image: linear-gradient(var(--menta-clara), var(--menta-clara));
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 100% 2px;
+  transition:
+    background-size 0.5s var(--ease),
+    color var(--t-fast) var(--ease);
+}
+.co-link:hover,
+.co-link:focus-visible {
+  background-size: 100% 100%;
+  outline: none;
+}
