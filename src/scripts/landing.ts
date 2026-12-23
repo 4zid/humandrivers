@@ -75,7 +75,7 @@ function render(now: number) {
 
   // Fondo: manda la sección que ya pasó la mitad de la pantalla
   let next = 'verde';
-  for (const b of themes) if (b.top - y < H * 0.55) next = b.el.dataset.theme!;
+  for (const b of themes) if (b.top - scrollY < H * 0.55) next = b.el.dataset.theme!;
   if (next !== theme) root.dataset.theme = theme = next;
 
   // Logo: gigante al abrir, chico durante la lectura, gigante otra vez al cerrar
@@ -126,13 +126,16 @@ function render(now: number) {
   }
 }
 
-let busy = false;
+let busy = false, before = 0;
 function tick(now: number) {
+  // suavizado por tiempo, no por cuadro: se siente igual en cualquier pantalla
+  const dt = before ? Math.min(now - before, 200) : 16;
+  before = now;
   const d = scrollY - y;
-  y = reduce || Math.abs(d) < 0.3 ? scrollY : y + d * 0.16;
+  y = reduce || Math.abs(d) < 0.3 ? scrollY : y + d * (1 - Math.exp(-dt / 95));
   render(now);
   if (y !== scrollY || intro < 1) requestAnimationFrame(tick);
-  else busy = false;
+  else { busy = false; before = 0; }
 }
 const wake = () => { if (!busy) { busy = true; requestAnimationFrame(tick); } };
 
