@@ -217,3 +217,20 @@ ul { list-style: none; }
 .steps li:hover { padding-left: 18px; border-color: var(--fg); }
 .steps__n { flex: none; min-width: 2.2em; font-size: 0.6em; font-weight: 700; color: var(--naranja); letter-spacing: 0.02em; }
 .steps--benefits li { font-size: clamp(19px, 1.5vw, 26px); }
+
+/* ---------- cursor de marca ---------- */
+.has-cur, .has-cur * { cursor: none !important; }
+.has-cur.cur-text input, .has-cur.cur-text textarea { cursor: text !important; }
+.cur { position: fixed; top: 0; left: 0; z-index: 100; pointer-events: none; opacity: 0; will-change: transform; }
+.cur-on .cur { opacity: 1; }
+.cur::before { content: ''; position: absolute; border-radius: 50%; translate: -50% -50%; transition: width 0.5s var(--ease), height 0.5s var(--ease), background-color 0.5s var(--ease), border-color 0.9s var(--ease), scale 0.35s var(--ease), opacity 0.4s var(--ease); }
+.cur { transition: opacity 0.4s var(--ease); }
+.cur--dot::before { width: 8px; height: 8px; background: var(--naranja); }
+.cur--ring::before { width: 36px; height: 36px; border: 1.5px solid color-mix(in srgb, var(--fg) 55%, transparent); }
+/* sobre links y botones: el aro crece y se tiñe, el punto se esconde */
+.cur-link .cur--ring::before { width: 58px; height: 58px; border-color: var(--naranja); background-color: color-mix(in srgb, var(--naranja) 14%, transparent); }
+.cur-link .cur--dot::before { scale: 0.5; }
+.cur-down .cur--ring::before { scale: 0.82; }
+.cur-down .cur--dot::before { scale: 1.6; }
+/* en campos de texto vuelve el cursor del sistema */
+.cur-text .cur::before { opacity: 0; }

@@ -159,3 +159,39 @@ $$<HTMLAnchorElement>('[data-lang]').forEach((a) => a.addEventListener('click', 
 $$<HTMLFormElement>('[data-form]').forEach((f) => f.addEventListener('submit', (e) => {
   if (!f.getAttribute('action')) e.preventDefault(); // sin endpoint todavía
 }));
+
+// Cursor de marca: el punto naranja de la línea sigue al mouse al instante y un aro del color del tramo lo acompaña con retardo suave.
+// Solo con mouse (no en táctiles); en campos de texto vuelve el cursor del sistema.
+if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  const ring = document.createElement('div');
+  const dot = document.createElement('div');
+  ring.className = 'cur cur--ring';
+  dot.className = 'cur cur--dot';
+  ring.setAttribute('aria-hidden', 'true');
+  dot.setAttribute('aria-hidden', 'true');
+  document.body.append(ring, dot);
+  root.classList.add('has-cur');
+
+  let mx = -100, my = -100, rx = -100, ry = -100, raf = 0, shown = false;
+  const k = reduce ? 1 : 0.2;
+  const loop = () => {
+    rx += (mx - rx) * k;
+    ry += (my - ry) * k;
+    ring.style.transform = `translate3d(${rx}px, ${ry}px, 0)`;
+    raf = Math.abs(mx - rx) + Math.abs(my - ry) > 0.1 ? requestAnimationFrame(loop) : 0;
+  };
+  const interactive = 'a, button, [role="button"], label, summary, select';
+  addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse') return;
+    mx = e.clientX; my = e.clientY;
+    dot.style.transform = `translate3d(${mx}px, ${my}px, 0)`;
+    if (!shown) { rx = mx; ry = my; shown = true; root.classList.add('cur-on'); }
+    const t = e.target as Element;
+    root.classList.toggle('cur-link', !!t.closest?.(interactive));
+    root.classList.toggle('cur-text', !!t.closest?.('input, textarea, [contenteditable]'));
+    if (!raf) raf = requestAnimationFrame(loop);
+  }, { passive: true });
+  addEventListener('pointerdown', () => root.classList.add('cur-down'), { passive: true });
+  addEventListener('pointerup', () => root.classList.remove('cur-down'), { passive: true });
+  document.documentElement.addEventListener('mouseleave', () => { root.classList.remove('cur-on'); shown = false; });
+}
