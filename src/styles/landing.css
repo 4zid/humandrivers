@@ -129,8 +129,8 @@ ul { list-style: none; }
 .duo__pin .scene { left: -17%; }
 .duo__flow { position: relative; z-index: 1; width: calc(100% - var(--col)); margin-left: var(--col); padding: 92vh var(--pad) 52vh 0; display: grid; gap: 22vh; pointer-events: none; }
 .duo__flow > * { pointer-events: auto; }
-/* el texto tapa la línea cuando pasa por delante */
-.duo__flow > :not(.mail) { background: var(--bg); box-shadow: 0 0 0 18px var(--bg); }
+/* la línea pasa por detrás del texto sin cortarse; un halo del color de fondo en cada letra mantiene la lectura donde se cruzan */
+.duo__flow > :not(.mail) { text-shadow: 0 0 2px var(--bg), 0 0 6px var(--bg), 0 0 12px var(--bg); }
 #inicio .duo__flow { padding-top: 62vh; gap: 16vh; }
 .duo--founder .duo__flow { padding-top: 60vh; }
 .duo--end .duo__flow { padding: 72vh var(--pad) 46vh 0; }
