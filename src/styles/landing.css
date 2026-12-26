@@ -56,6 +56,12 @@ ul { list-style: none; }
 .is-ready .mark { opacity: 1; }
 .mark svg { display: block; width: 100%; height: auto; }
 .mark path:first-child { fill: var(--fg); }
+/* la brújula viaja sola: en los logos de texto queda oculta */
+.mark .logo__compass, .mark-compass .logo__word { visibility: hidden; }
+.mark--big { pointer-events: none; will-change: clip-path; }
+.mark-compass { position: absolute; top: 0; left: 0; overflow: visible; pointer-events: none; opacity: 0; transition: opacity 0.8s var(--ease); will-change: transform; }
+.is-ready .mark-compass { opacity: 1; }
+.mark-compass svg { position: absolute; display: block; height: auto; }
 .top__end { position: absolute; top: 28px; right: var(--pad); display: flex; align-items: center; gap: 28px; font-size: 16px; font-weight: 500; }
 .top__links { display: flex; gap: 28px; }
 .top__links a, .lang a, .outro a { text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat; transition: background-size 0.6s var(--ease); padding: 6px 0; }

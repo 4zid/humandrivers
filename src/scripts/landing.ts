@@ -9,6 +9,11 @@ const smooth = (p: number) => p * p * (3 - 2 * p);
 const num = (el: Element, k: string) => parseFloat((el as SVGElement).dataset[k] ?? '0');
 
 const mark = document.querySelector<HTMLElement>('[data-mark]')!;
+const markBig = document.querySelector<HTMLElement>('[data-mark-big]')!;
+const compass = document.querySelector<HTMLElement>('[data-mark-compass]')!;
+const compassSvg = compass.querySelector('svg')!;
+// Caja de la brújula dentro del logo, en fracciones del ancho/alto (se mide del SVG: no depende de las letras)
+let cf = { x: 0.88, y: 0.66, w: 0.115, h: 0.22 };
 const hero = document.querySelector<HTMLElement>('[data-hero]')!;
 const outro = document.querySelector<HTMLElement>('[data-outro]')!;
 const heroPath = hero.querySelector<SVGPathElement>('path')!;
@@ -48,6 +53,15 @@ function measure() {
   themes.forEach((b) => (b.top = top(b.el)));
   outroTop = top(outro);
 
+  {
+    const svg = mark.querySelector('svg')!, r = svg.getBoundingClientRect();
+    let x0 = Infinity, y0c = Infinity, x1 = -Infinity, y1 = -Infinity;
+    svg.querySelectorAll('.logo__compass').forEach((el) => {
+      const b = el.getBoundingClientRect();
+      x0 = Math.min(x0, b.left); y0c = Math.min(y0c, b.top); x1 = Math.max(x1, b.right); y1 = Math.max(y1, b.bottom);
+    });
+    if (r.width && x1 > x0) cf = { x: (x0 - r.left) / r.width, y: (y0c - r.top) / r.height, w: (x1 - x0) / r.width, h: (y1 - y0c) / r.height };
+  }
   const pad = wide.matches ? Math.max(32, W * 0.033) : 20;
   const w = wide.matches ? Math.min(W * 0.64, (H - 330) / LOGO_RATIO + 60) : W - pad * 2;
   big = { x: pad, y: H - w * LOGO_RATIO - pad, w };
@@ -81,9 +95,35 @@ function render(now: number) {
   // Logo: gigante al abrir, chico durante la lectura, gigante otra vez al cerrar
   const open = 1 - smooth(clamp(y / (H * 0.8))), close = smooth(1 - clamp((outroTop - y) / (H * endRange)));
   const p = Math.max(open, close);
-  const w = mix(small.w, big.w, p);
-  mark.style.width = `${w}px`;
-  mark.style.transform = `translate3d(${mix(small.x, big.x, p)}px, ${mix(small.y, close > open ? endY : big.y, p)}px, 0)`;
+  const t = 1 - p; // 0 = logo grande, 1 = logo chico en la barra
+  const by = close > open ? endY : big.y;
+  // 1) el logo grande se recoge hacia la brújula, de izquierda a derecha
+  const k1 = smooth(clamp(t / 0.32));
+  markBig.style.width = `${big.w}px`;
+  markBig.style.transform = `translate3d(${big.x}px, ${by}px, 0)`;
+  // recorte circular centrado en la brújula: se cierra sobre ella (no depende de cómo estén armadas las letras)
+  const ccx = (cf.x + cf.w / 2) * 100, ccy = (cf.y + cf.h / 2) * 100;
+  const reach = (w0: number) => Math.hypot((cf.x + cf.w / 2) * w0, (cf.y + cf.h / 2) * w0 * LOGO_RATIO) * 1.08;
+  markBig.style.clipPath = `circle(${(reach(big.w) * (1 - k1)).toFixed(1)}px at ${ccx.toFixed(2)}% ${ccy.toFixed(2)}%)`;
+  markBig.style.visibility = k1 < 0.999 ? 'visible' : 'hidden';
+  // 2) la brújula gira y viaja en curva hasta su lugar en la barra
+  const k2 = smooth(clamp((t - 0.12) / 0.6));
+  const bs = cf.w * big.w, ss = cf.w * small.w, size = mix(bs, ss, k2);
+  const ax = big.x + (cf.x + cf.w / 2) * big.w, ay = by + (cf.y + cf.h / 2) * big.w * LOGO_RATIO;
+  const bx = small.x + (cf.x + cf.w / 2) * small.w, byy = small.y + (cf.y + cf.h / 2) * small.w * LOGO_RATIO;
+  const qx = mix(ax, bx, 0.12) + W * 0.06, qy = mix(ay, byy, 0.9);
+  const u = k2, iu = 1 - u;
+  const px = iu * iu * ax + 2 * iu * u * qx + u * u * bx, py = iu * iu * ay + 2 * iu * u * qy + u * u * byy;
+  const logoW = size / cf.w;
+  compassSvg.style.width = `${logoW}px`;
+  compassSvg.style.left = `${-(cf.x + cf.w / 2) * logoW}px`;
+  compassSvg.style.top = `${-(cf.y + cf.h / 2) * logoW * LOGO_RATIO}px`;
+  compass.style.transform = `translate3d(${px}px, ${py}px, 0) rotate(${(-360 * k2).toFixed(1)}deg)`;
+  // 3) desde la brújula se despliega el logo chico, de derecha a izquierda
+  const k3 = smooth(clamp((t - 0.66) / 0.3));
+  mark.style.width = `${small.w}px`;
+  mark.style.transform = `translate3d(${small.x}px, ${small.y}px, 0)`;
+  mark.style.clipPath = k3 > 0.999 ? 'none' : `circle(${(reach(small.w) * k3).toFixed(1)}px at ${ccx.toFixed(2)}% ${ccy.toFixed(2)}%)`;
   const out = 1 - clamp(y / (H * 0.55));
   heroPath.style.strokeDashoffset = String(1 - smooth(intro) * out);
   heroPath.style.visibility = intro * out > 0.002 ? 'visible' : 'hidden';

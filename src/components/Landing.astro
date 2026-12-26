@@ -68,6 +68,9 @@ const career = [
   <body>
     <header class="top">
       <a href="#top" class="mark" aria-label={t.navHome} data-mark><Logo tone="light" /></a>
+      <!-- Apertura: el logo grande se recoge dentro de la brújula, que viaja arriba y despliega el logo chico -->
+      <div class="mark mark--big" aria-hidden="true" data-mark-big><Logo tone="light" /></div>
+      <div class="mark-compass" aria-hidden="true" data-mark-compass><Logo tone="light" /></div>
       <div class="top__end">
         <nav class="top__links" aria-label={t.navSections}>
           <a href="#que-es">{t.navAbout}</a>
