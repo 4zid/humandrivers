@@ -13,6 +13,7 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = strings[lang];
 const paths = { en: '/', es: '/es/' };
+// TODO: pasar a 'https://humandrives.com' cuando el cliente compre el dominio y apunte a este sitio.
 const site = 'https://humandrivers.vercel.app';
 
 // TODO: conectar el formulario (mismo pendiente que la landing principal). Vacío = no envía nada.
@@ -50,7 +51,7 @@ const career = [
     <link rel="alternate" hreflang="es" href={`${site}/es/`} />
     <link rel="alternate" hreflang="x-default" href={`${site}/`} />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Human Drive" />
+    <meta property="og:site_name" content="Human Drives" />
     <meta property="og:locale" content={t.ogLocale} />
     <meta property="og:url" content={`${site}${t.path}`} />
     <meta property="og:title" content={t.ogTitle} />
@@ -208,7 +209,7 @@ const career = [
             <h3 class="display who__title" data-rise><Words text={c.tag} /></h3>
             <figure class="who__panel" data-panel>
               <img class="who__ink" src={`/img/audience/${c.art}-ink.svg`} alt={c.alt} width="900" height="1200" loading="lazy" />
-              <img class="who__route" src={`/img/audience/${c.art}-route.svg`} alt="" width="900" height="1200" loading="lazy" />
+              <img class="who__route" src={`/img/audience/${c.art}-route.svg`} alt="" width="900" height="1200" />
             </figure>
           </div>
           <div class="who__right">
@@ -296,7 +297,7 @@ const career = [
           <a href={linkedinHref}>LinkedIn</a>
           <a href={instagramHref}>Instagram</a>
         </p>
-        <p>© 2026 Human Drive</p>
+        <p>© 2026 Human Drives</p>
       </div>
     </footer>
 

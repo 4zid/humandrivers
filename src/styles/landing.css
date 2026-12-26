@@ -1,4 +1,4 @@
-/* Human Drive · landing. Página lineal: un color plano por tramo, títulos fijos y una línea que avanza. */
+/* Human Drives · landing. Página lineal: un color plano por tramo, títulos fijos y una línea que avanza. */
 @property --bg { syntax: '<color>'; inherits: true; initial-value: #214c3e; }
 @property --fg { syntax: '<color>'; inherits: true; initial-value: #fefaed; }
 

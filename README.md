@@ -1,6 +1,6 @@
-# Human Drive · landing
+# Human Drives · landing
 
-Landing de Human Drive (orientación de carrera y talento). Astro estático, sin dependencias de runtime.
+Landing de Human Drives (orientación de carrera y talento). Astro estático, sin dependencias de runtime.
 
 ```bash
 npm install
