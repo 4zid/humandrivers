@@ -234,3 +234,12 @@ ul { list-style: none; }
 .cur-down .cur--dot::before { scale: 1.6; }
 /* en campos de texto vuelve el cursor del sistema */
 .cur-text .cur::before { opacity: 0; }
+
+/* el halo es solo para texto corrido: botones, chips y formularios quedan nítidos */
+.duo__flow :is(.pill, .mail, .mail *, .svc__chips span, .steps__n) { text-shadow: none; }
+/* en pantallas angostas el formulario se apila para que el placeholder entre completo */
+@media (max-width: 560px) {
+  .mail { flex-direction: column; border-radius: 26px; }
+  .mail input { padding: 14px 18px; }
+  .mail .pill { width: 100%; justify-content: center; }
+}
